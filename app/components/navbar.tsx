@@ -41,7 +41,7 @@ const Navbar: React.FC = () => {
             <div className={styles.slideDivA}>
               <div className={styles.slideText}>
                 <p className={styles.aboutText}>
-                Current Sophomore at The University of Texas at Austin studying Electrical
+                Current Junior at The University of Texas at Austin studying Electrical
                 and Computer Engineering. I was born in 2005 in Cedar Park, Texas, and I have an interest and passion in engineering and programming.
                 </p>
               </div>
@@ -67,6 +67,9 @@ const Navbar: React.FC = () => {
           <button onClick={handleContactClick}><div className={styles.ex}>Extra</div></button>
           {showContactText && (
             <div className={styles.slideText}>
+              <p className={styles.projectsText}>
+                  <Link className={styles.projectsText} href="https://drive.google.com/file/d/1tyvibBXBPmK1svmw-fmEd6FkxRr-DcEv/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</Link>
+                </p>
               <p className={styles.contactText}>
                 Email:&nbsp;
                 <span className={styles.email}>
@@ -85,9 +88,6 @@ const Navbar: React.FC = () => {
                     https://www.linkedin.com/in/mikail-sadic/
                   </Link>
               </p>
-              <p className={styles.projectsText}>
-                  <Link className={styles.projectsText} href="https://drive.google.com/file/d/1tyvibBXBPmK1svmw-fmEd6FkxRr-DcEv/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</Link>
-                </p>
             </div>
           )}
         </li>
