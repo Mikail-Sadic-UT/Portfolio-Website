@@ -116,31 +116,51 @@ ul.main {
   animation-name: slideIn;
 }
 
+.slideTextOut {
+  animation-duration: 0.3s;
+  animation-fill-mode: both;
+  animation-name: slideOut;
+}
 
 @keyframes slideIn {
   0% {
-    transform: translateY(-1rem);
+    transform: translateY(-0.5rem);
     opacity: 0;
   }
 
   100% {
-    transform: translateY(0.5rem);
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  0% {
+    transform: translateY(0);
     opacity: 1;
   }
 
-  0% {
-    transform: translateY(0rem);
+  100% {
+    transform: translateY(-0.5rem);
     opacity: 0;
   }
 }
 
 .slideDivA {
+  overflow: hidden;
   animation-duration: 0.3s;
   animation-fill-mode: both;
-  animation-name: slideDivA;
+  animation-name: slideDivAIn;
 }
 
-@keyframes slideDivA {
+.slideDivAOut {
+  overflow: hidden;
+  animation-duration: 0.3s;
+  animation-fill-mode: both;
+  animation-name: slideDivAClose;
+}
+
+@keyframes slideDivAIn {
   0% {
     height: 0;
     opacity: 0;
@@ -150,31 +170,53 @@ ul.main {
     height: 80px;
     opacity: 1;
   }
+}
 
+@keyframes slideDivAClose {
   0% {
+    height: 80px;
+    opacity: 1;
+  }
+
+  100% {
     height: 0;
     opacity: 0;
   }
 }
 
 .slideDivB {
+  overflow: hidden;
   animation-duration: 0.3s;
   animation-fill-mode: both;
-  animation-name: slideDivB;
+  animation-name: slideDivBIn;
 }
 
-@keyframes slideDivB {
+.slideDivBOut {
+  overflow: hidden;
+  animation-duration: 0.3s;
+  animation-fill-mode: both;
+  animation-name: slideDivBClose;
+}
+
+@keyframes slideDivBIn {
   0% {
     height: 0;
     opacity: 0;
   }
 
   100% {
-    height:64px;
+    height: 64px;
+    opacity: 1;
+  }
+}
+
+@keyframes slideDivBClose {
+  0% {
+    height: 64px;
     opacity: 1;
   }
 
-  0% {
+  100% {
     height: 0;
     opacity: 0;
   }

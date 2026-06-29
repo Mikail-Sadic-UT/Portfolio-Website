@@ -7,18 +7,31 @@
 
 nav.setting {
   margin-top: 0px;
-  margin-right: 32px; 
+  margin-right: 32px;
   display: flex;
   justify-content: right;
   font-size: 1rem;
+}
+
+.settings {
+  position: relative;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  margin-top: 0.5rem;
 }
 
 .list {
   list-style: none;
   padding: 0;
   display: flex;
-  flex-direction: column; 
-  align-items: center; 
+  flex-direction: column;
+  align-items: flex-end;
   text-align: center;
   height: 0px;
 }
@@ -27,6 +40,12 @@ nav.setting {
   animation-duration: 0.3s;
   animation-fill-mode: both;
   animation-name: slideIn;
+}
+
+.slideTextOut {
+  animation-duration: 0.3s;
+  animation-fill-mode: both;
+  animation-name: slideOut;
 }
 
 @media only screen and (max-width: 720px) {
@@ -38,17 +57,22 @@ nav.setting {
 
 @keyframes slideIn {
   0% {
-    transform: translateY(-1rem);
+    transform: translateY(-0.5rem);
     opacity: 0;
   }
-
   100% {
-    transform: translateY(0.5rem);
+    transform: translateY(0);
     opacity: 1;
   }
+}
 
+@keyframes slideOut {
   0% {
-    transform: translateY(0rem);
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-0.5rem);
     opacity: 0;
   }
 }
