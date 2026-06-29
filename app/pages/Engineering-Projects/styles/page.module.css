@@ -93,6 +93,16 @@
   font-size: 1rem;
 }
 
+.projImage {
+  display: block;
+  margin-left: 64px;
+  margin-top: 16px;
+  max-width: 690px;
+  width: calc(100% - 64px);
+  height: auto;
+  border-radius: 4px;
+}
+
 [data-theme="Dark"] .ghubText {
   font-size: 1rem;
   margin-left: 64px;

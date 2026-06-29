@@ -43,8 +43,8 @@ export default function Page() {
         <iframe className={styles.songs} src="https://drive.google.com/file/d/15NPBj_4fa6odwIqPd7iHiJlNhhI3cBBg/preview" width="64" height="64" allow="autoplay"></iframe>
         <iframe className={styles.songs} src="https://drive.google.com/file/d/1ID8F2l48sW5xD2XyrmN4VZ-HOhsQjcDa/preview" width="64" height="64" allow="autoplay"></iframe>
         </div>
-        <p className={styles.projText}>[Return]: This one definitely took me the longest as it's the most complex piece I've made. It's also the one from which I learned the most. I dived deeper into chord progressions, orchestration, and mixing, though I have to say I'm still quite an amateur, haha.</p>
-        <p className={styles.projText}>[Absense]: I made this piece to try to make something slower and more calm, messing around with cool chords I normally wouldn't use. It's sort of like a melancholic menu theme.</p>
+        <p className={styles.projText}>[Return]: This one definitely took me the longest as it's the most complex piece I've made. It's also the one from which I learned the most. I dived deeper into chord progressions, orchestration, and mixing. Though I have to say looking back at it, still have a lot to learn.</p>
+        <p className={styles.projText}>[Absense]: I made this piece to try to make something slower and more calm, messing around with cool chords I normally wouldn't use. It takes inspiration from C418's music.</p>
         <p className={styles.projText}>[Cut]: This piece is almost entirely created using a "release-cut" piano (it's what gives it that glitchy cutoff). I really liked how it sounded, so I made a quick little piece chopping lots of notes together.</p>
         </div>
         <div>
