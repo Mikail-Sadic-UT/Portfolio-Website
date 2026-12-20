@@ -477,6 +477,22 @@ header .preview { top: calc(100% + 2rem); }
   color: var(--accent);
   letter-spacing: .06em;
 }
+@container (width > 900px) {
+  [data-about="true"] header .preview {
+    width: min(46rem, 49cqw);
+    top: calc(100% + .75rem);
+  }
+  [data-about="true"] .preview .about-copy {
+    max-height: calc(50dvh - 5rem + var(--title-lift) + clamp(1rem, 4dvh, 3rem));
+    line-height: 1.4;
+  }
+  [data-about="true"] .preview .about-copy > div + div { margin-top: .65rem; }
+  @media (max-height: 780px) {
+    [data-about="true"] header .preview { font-size: .875rem; }
+    [data-about="true"] .preview .about-copy { line-height: 1.32; }
+    [data-about="true"] .preview .about-copy > div + div { margin-top: .5rem; }
+  }
+}
 .contact-address { user-select: all; animation: appear .25s var(--ease); }
 .contact-action {
   display: flex;
