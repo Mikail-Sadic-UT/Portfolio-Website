@@ -1,8 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 
-import { qualityLevels, usePreferences } from "./settings";
+import { palettes, qualityLevels, usePreferences } from "./settings";
 
-// Both renderers share the same outward-facing engraving.
 const traces = [
   "M2 16 9 9 16 16 9 23Z M16 16H128",
   "M22 16 34 4H55 M30 16 37 9H71L78 16",
@@ -25,41 +24,6 @@ const circuits = {
     nodes: "M30 2 32 0 34 2 32 4Z",
   },
 };
-type Kind = "diamond" | keyof typeof circuits;
-
-// Rasterize only the decorative shapes at the selected resolution.
-function Ornament({ kind, scale }: { kind: Kind; scale: number }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  const { theme } = usePreferences();
-  useLayoutEffect(() => {
-    const canvas = ref.current;
-    if (!canvas) return;
-    const paint = () => {
-      const design = kind === "diamond" ? null : circuits[kind];
-      canvas.width = Math.max(1, Math.round(canvas.clientWidth * scale));
-      canvas.height = Math.max(1, Math.round(canvas.clientHeight * scale));
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      ctx.scale(canvas.width / (design?.width ?? 14), canvas.height / (design?.height ?? 14));
-      const style = getComputedStyle(canvas);
-      ctx.strokeStyle = ctx.fillStyle = style.getPropertyValue("--gold").trim();
-      ctx.lineWidth = Math.max(1.25, .8 / scale);
-      if (design) {
-        ctx.stroke(new Path2D(design.traces));
-        ctx.fill(new Path2D(design.nodes));
-      } else {
-        ctx.stroke(new Path2D("M7 1L13 7 7 13 1 7Z"));
-        ctx.fillRect(5, 5, 4, 4);
-      }
-    };
-    paint();
-    const observer = new ResizeObserver(paint);
-    observer.observe(canvas);
-    return () => observer.disconnect();
-  }, [kind, scale, theme]);
-  return <canvas ref={ref} aria-hidden="true" className={kind === "diamond" ? "mark" : undefined} />;
-}
-
 export function ArrowKey({ direction }: { direction: keyof typeof angles }) {
   return (
     <kbd className="arrow-key">
@@ -71,24 +35,35 @@ export function ArrowKey({ direction }: { direction: keyof typeof angles }) {
 }
 
 export function Diamond() {
-  const { quality } = usePreferences();
-  const scale = qualityLevels[quality].effects;
-  return scale < 1 ? <Ornament kind="diamond" scale={scale} /> : <i />;
+  const { quality, theme, accent } = usePreferences();
+  const color = palettes[accent][theme];
+  const scale = qualityLevels[quality];
+  const ref = useRef<HTMLCanvasElement>(null);
+  const size = Math.round(14 * scale);
+
+  useLayoutEffect(() => {
+    const canvas = ref.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+    ctx.setTransform(size / 14, 0, 0, size / 14, 0, 0);
+    ctx.clearRect(0, 0, 14, 14);
+    ctx.strokeStyle = ctx.fillStyle = color;
+    ctx.lineWidth = Math.max(1.25, .8 / scale);
+    ctx.stroke(new Path2D("M7 1L13 7 7 13 1 7Z"));
+    ctx.fillRect(5, 5, 4, 4);
+  }, [scale, size, color]);
+
+  return scale === 1 ? <i /> : <canvas ref={ref} width={size} height={size} aria-hidden="true" className="mark" />;
 }
 
 export function Circuit({ compact = false }: { compact?: boolean }) {
-  const { quality } = usePreferences();
-  const scale = qualityLevels[quality].graphics;
-  const kind = compact ? "compact" : "circuit";
-  const design = circuits[kind];
+  const design = compact ? circuits.compact : circuits.circuit;
   return (
     <span className={compact ? "circuit compact" : "circuit"} aria-hidden="true">
-      {scale < 1 ? <Ornament kind={kind} scale={scale} /> : (
-        <svg viewBox={`0 0 ${design.width} ${design.height}`}>
-          <path fill="none" stroke="currentColor" d={design.traces} />
-          <path fill="currentColor" d={design.nodes} />
-        </svg>
-      )}
+      <svg viewBox={`0 0 ${design.width} ${design.height}`}>
+        <path fill="none" stroke="currentColor" d={design.traces} />
+        <path fill="currentColor" d={design.nodes} />
+      </svg>
     </span>
   );
 }

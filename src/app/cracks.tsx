@@ -63,9 +63,9 @@ function fissure(line: string, width: number) {
   return `M${near.join(" ")} ${points.slice(-2).join(" ")} ${far.reverse().join(" ")}Z`;
 }
 
-type CrackProps = { scale: number; reducedMotion: boolean; theme: string };
+type CrackProps = { scale: number; reducedMotion: boolean; accent: string };
 
-export function Cracks({ scale, reducedMotion, theme }: CrackProps) {
+export function Cracks({ scale, reducedMotion, accent }: CrackProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const surface = canvas.current;
@@ -74,7 +74,6 @@ export function Cracks({ scale, reducedMotion, theme }: CrackProps) {
 
     const base = document.createElement("canvas");
     const rock = base.getContext("2d")!;
-    const gold = getComputedStyle(surface).getPropertyValue("--gold").trim();
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const fractures = cracks.map(({ anchor, seam, forks, small }) => {
       const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -103,12 +102,12 @@ export function Cracks({ scale, reducedMotion, theme }: CrackProps) {
         ctx.save();
         ctx.setTransform(transform);
         const glow = ctx.createRadialGradient(x, y, 0, x, y, small ? 62 : 104);
-        glow.addColorStop(0, gold);
-        glow.addColorStop(.42, gold + "7a");
-        glow.addColorStop(1, gold + "00");
+        glow.addColorStop(0, accent);
+        glow.addColorStop(.42, accent + "7a");
+        glow.addColorStop(1, accent + "00");
         ctx.fillStyle = glow;
         ctx.globalAlpha = Math.sin(progress * Math.PI) * (small ? .09 : .17);
-        ctx.filter = `blur(${ratio}px) drop-shadow(0 0 ${5 * ratio}px ${gold})`;
+        ctx.filter = `blur(${ratio}px) drop-shadow(0 0 ${5 * ratio}px ${accent})`;
         ctx.fill(shape);
         ctx.restore();
       });
@@ -125,7 +124,7 @@ export function Cracks({ scale, reducedMotion, theme }: CrackProps) {
       surface.height = base.height = Math.round(height * ratio);
       // Position anchors proportionally, but scale both axes of the rock equally.
       const size = Math.min(width / 1000, height / 900);
-      rock.fillStyle = gold;
+      rock.fillStyle = accent;
       rock.filter = `blur(${.75 * size * ratio}px)`;
       for (const crack of fractures) {
         const [x, y] = crack.anchor;
@@ -147,7 +146,7 @@ export function Cracks({ scale, reducedMotion, theme }: CrackProps) {
       reduced.removeEventListener("change", resize);
       cancelAnimationFrame(frame);
     };
-  }, [scale, reducedMotion, theme]);
+  }, [scale, reducedMotion, accent]);
 
   return <canvas className="cracks" aria-hidden="true" ref={canvas}
     style={{ imageRendering: scale < 1 ? "pixelated" : "auto" }} />;

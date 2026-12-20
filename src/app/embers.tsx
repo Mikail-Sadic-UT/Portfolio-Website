@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 
+import type { Palette } from "./settings";
+
 const tau = 2 * Math.PI;
 
 function spark(y = 1) {
@@ -36,10 +38,20 @@ type EmberProps = {
   level: number;
   reducedMotion: boolean;
   scale: number;
+  spawnRate: number;
+  speed: number;
+  palette: Palette;
+  reactivity: number;
 };
 
-export function Embers({ selection, level, reducedMotion, scale }: EmberProps) {
+export function Embers({ selection, level, reducedMotion, scale, spawnRate, speed, palette, reactivity }: EmberProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const response = useRef(reactivity);
+  const drift = useRef(speed);
+  useLayoutEffect(() => {
+    response.current = reactivity;
+    drift.current = speed;
+  }, [reactivity, speed]);
   const field = useRef<ReturnType<typeof spark>[]>([]);
   const pulse = useRef({ x: 0, y: 0, strength: 0 });
   const moving = useRef<ReturnType<typeof track>[]>([]);
@@ -74,9 +86,9 @@ export function Embers({ selection, level, reducedMotion, scale }: EmberProps) {
     glow.width = glow.height = 48;
     const brush = glow.getContext("2d")!;
     const gradient = brush.createRadialGradient(24, 24, 0, 24, 24, 24);
-    gradient.addColorStop(0, "#ffbe54a0");
-    gradient.addColorStop(.3, "#ffad3333");
-    gradient.addColorStop(1, "#ff9a1200");
+    gradient.addColorStop(0, palette.particle + "a0");
+    gradient.addColorStop(.3, palette.glow + "33");
+    gradient.addColorStop(1, palette.glow + "00");
     brush.fillStyle = gradient;
     brush.fillRect(0, 0, 48, 48);
 
@@ -85,7 +97,8 @@ export function Embers({ selection, level, reducedMotion, scale }: EmberProps) {
       const still = reducedMotion || reduced.matches;
       const dt = still ? 0 : Math.min(.05, (now - last) / 1000);
       last = now;
-      time += dt;
+      const travel = dt * drift.current;
+      time += travel;
       ctx.clearRect(0, 0, width, height);
       const wave = pulse.current;
       // Sample actual CSS motion so the wake follows easing and reversals.
@@ -118,8 +131,8 @@ export function Embers({ selection, level, reducedMotion, scale }: EmberProps) {
       for (const p of sparks) {
         // Nearby sparks share currents, with independent drift at each depth.
         const sway = Math.sin(p.x * 18 + p.y * 5 + time * .65);
-        p.x += (sway * 9 + Math.cos(time * 1.3 + p.phase) * 6) * dt / width;
-        p.y -= p.speed * dt / height;
+        p.x += (sway * 9 + Math.cos(time * 1.3 + p.phase) * 6) * travel / width;
+        p.y -= p.speed * travel / height;
         if (p.y < 0) {
           Object.assign(p, spark());
         }
@@ -128,8 +141,8 @@ export function Embers({ selection, level, reducedMotion, scale }: EmberProps) {
 
         const x = p.x * width + left, y = p.y * height;
         const rx = x - pointer.x, ry = y - pointer.y;
-        const push = pointer.strength * Math.max(0, 1 - Math.hypot(rx, ry) / radius);
-        const lift = wave.strength * Math.max(0, 1 - Math.hypot(x - wave.x, y - wave.y) / 245);
+        const push = response.current * pointer.strength * Math.max(0, 1 - Math.hypot(rx, ry) / radius);
+        const lift = response.current * wave.strength * Math.max(0, 1 - Math.hypot(x - wave.x, y - wave.y) / 245);
         p.dx += (push * (rx - ry * .35) - p.dx) * ease;
         p.dy += (push * (ry * .5 - 32) - lift * 44 - p.dy) * ease;
         p.heat += ((push + lift) * 1.5 - p.heat) * ease;
@@ -138,7 +151,7 @@ export function Embers({ selection, level, reducedMotion, scale }: EmberProps) {
         for (const item of text) {
           const u = (x - item.x + item.dx / 2) / item.radiusX;
           const v = (y - item.y + item.dy / 2) / item.radiusY;
-          const weight = .15 * Math.max(0, 1 - u * u - v * v) ** 2;
+          const weight = response.current * .15 * Math.max(0, 1 - u * u - v * v) ** 2;
           p.dx += item.dx * weight;
           p.dy += item.dy * weight;
         }
@@ -155,7 +168,7 @@ export function Embers({ selection, level, reducedMotion, scale }: EmberProps) {
         // The largest embers retain only the diffuse halo.
         if (blur < 1) {
           ctx.globalAlpha *= 1 - blur;
-          ctx.fillStyle = p.heat > .25 ? "#ffe7a4" : "#edb85f";
+          ctx.fillStyle = p.heat > .25 ? palette.highlight : palette.particle;
           ctx.beginPath();
           ctx.arc(px, py, size / 2, 0, tau);
           ctx.fill();
@@ -178,7 +191,8 @@ export function Embers({ selection, level, reducedMotion, scale }: EmberProps) {
       surface.width = Math.round(width * ratio);
       surface.height = Math.round(height * ratio);
       ctx.scale(ratio, ratio);
-      capacity = Math.min(485, Math.max(60, Math.round(width * height / 5180)));
+      const baseCount = Math.min(485, Math.max(60, Math.round(width * height / 5180)));
+      capacity = Math.round(baseCount * spawnRate);
       sparks.length = Math.min(sparks.length, capacity);
       if (reducedMotion || reduced.matches) {
         while (sparks.length < capacity) sparks.push(spark(Math.random()));
@@ -209,7 +223,7 @@ export function Embers({ selection, level, reducedMotion, scale }: EmberProps) {
       document.removeEventListener("visibilitychange", resize);
       reduced.removeEventListener("change", resize);
     };
-  }, [scale, reducedMotion]);
+  }, [scale, reducedMotion, spawnRate, palette]);
 
   return <canvas className="embers" style={{ imageRendering: scale < 1 ? "pixelated" : "auto" }} ref={canvas} aria-hidden="true" />;
 }
