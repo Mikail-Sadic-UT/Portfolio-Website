@@ -30,7 +30,7 @@ export const sections = [
   },
   {
     name: "Settings",
-    description: "Customize the display, motion, and effects.",
+    description: "Change the theme and customize the effects.",
     items: [...options, resetOption],
   },
 ];

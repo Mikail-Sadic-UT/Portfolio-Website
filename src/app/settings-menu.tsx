@@ -1,3 +1,4 @@
+import { Circuit } from "./art";
 import { adjust, options, resetOption, restoreDefaults, usePreferences } from "./settings";
 
 type SettingsProps = {
@@ -47,7 +48,7 @@ export function SettingsMenu({ active, onSelect }: SettingsProps) {
         );
       })}
       <button className="reset" {...row(options.length)} onClick={restoreDefaults}>
-        {resetOption.name}
+        <Circuit compact />{resetOption.name}<Circuit compact />
       </button>
     </>
   );

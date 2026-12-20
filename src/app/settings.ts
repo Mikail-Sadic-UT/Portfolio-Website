@@ -1,17 +1,17 @@
 import { useSyncExternalStore } from "react";
 
 export const options = [
-  { key: "theme", name: "Theme", values: ["Dark", "Light"], description: "Switch between midnight gold and warm parchment." },
-  { key: "quality", name: "Quality", values: ["Cinematic", "High", "Medium", "Low"], description: "Adjust graphics and ember detail while keeping text sharp." },
-  { key: "motion", name: "Motion", values: ["Full", "Reduced"], description: "Reduce motion to disable animations and freeze the embers." },
-  { key: "layout", name: "Display", values: ["Auto", "Phone"], description: "Preview the mobile layout in a portrait frame." },
-  { key: "particles", name: "Particles", checkbox: true, values: ["On", "Off"], description: "Show or hide the background embers." },
-  { key: "intro", name: "Intro", checkbox: true, values: ["On", "Off"], description: "Play the name reveal when the homepage loads." },
+  { key: "theme", name: "Theme", values: ["Dark", "Light"], description: "Switch between dark mode and light mode." },
+  { key: "quality", name: "Quality", values: ["Cinematic", "High", "Medium", "Low"], description: "Adjust the graphics and level of detail." },
+  { key: "motion", name: "Motion", values: ["Full", "Reduced"], description: "Turn off animations with reduced motion." },
+  { key: "layout", name: "Display", values: ["Auto", "Phone"], description: "Preview the site in a phone layout." },
+  { key: "particles", name: "Particles", checkbox: true, values: ["On", "Off"], description: "Show or hide the background particles." },
+  { key: "intro", name: "Intro", checkbox: true, values: ["On", "Off"], description: "Play the intro animation when the homepage loads." },
 ] as const;
 
 export const resetOption = {
   name: "Restore defaults",
-  description: "Reset all display settings on this device.",
+  description: "Put your settings back to their defaults.",
 };
 
 type Preferences = { [O in typeof options[number] as O["key"]]: O["values"][number] };

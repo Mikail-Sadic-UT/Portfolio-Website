@@ -28,13 +28,14 @@ body {
 .display[data-theme="Light"] {
   color-scheme: light;
   color: #2e281f;
-  --muted: #615646;
-  --gold: #835008;
-  & main { background: radial-gradient(ellipse at 50% 42%, #fffdf5, #f1e9d9 68%, #eae0ca); }
+  --muted: #584c3e;
+  --gold: #734609;
+  & main { background: radial-gradient(ellipse at 50% 42%, #efe4d2, #e4d6bf 68%, #dacbb3); }
   & button:not([data-selected="true"]) { color: #524735; }
   & .signature p, & main > .back { color: var(--gold); }
   & kbd { border-color: #59421e66; }
   & .embers { filter: brightness(.55); }
+  & .stone { opacity: 0.5; }
 }
 .display[data-motion="Reduced"] {
   & *, & *::before, & *::after { transition: none !important; animation: none !important; }
@@ -51,6 +52,17 @@ main {
   --bar: clamp(4.75rem, 10svh, 7rem);
   padding: 3rem 0 5rem;
   background: radial-gradient(ellipse at 50% 42%, #1b1915 0%, #101011 37%, #08090a 76%);
+}
+
+.stone {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background: url("/stone.webp") center / cover;
+  mix-blend-mode: soft-light;
+  opacity: .25;
+  mask-image: radial-gradient(ellipse at 50% 44%, #0002 8%, #0008 39%, black 73%);
 }
 
 main::before {
@@ -92,8 +104,9 @@ header {
 }
 
 nav { transform: translateY(6.25rem); transition: transform .65s var(--ease); }
-[data-view="section"] header { left: 29%; }
-[data-view="section"] nav { transform: translateX(22vw); }
+[data-view="section"] { --split-width: min(100cqw, 1920px); }
+[data-view="section"] header { left: calc(50% - var(--split-width) * .21); }
+[data-view="section"] nav { transform: translateX(calc(var(--split-width) * .22)); }
 
 h1 {
   position: relative;
@@ -105,13 +118,6 @@ h1 {
   line-height: 1.1;
 }
 canvas.mark { width: 14px; height: 14px; image-rendering: pixelated; }
-canvas.circuit {
-  aspect-ratio: 110 / 24;
-  image-rendering: pixelated;
-  clip-path: inset(0 100% 0 0);
-  transition: opacity .3s, clip-path .48s var(--ease);
-}
-[data-selected="true"] canvas.circuit { clip-path: inset(0); }
 
 .signature p, footer, .back {
   font: 400 .7rem/1.6 Arial, sans-serif;
@@ -188,22 +194,51 @@ button[data-selected="true"] {
 
 .choice[data-selected="true"] { letter-spacing: .15em; }
 .circuit {
-  width: min(22vw, 108px);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: .9;
+  position: relative;
+  width: min(13.5vw, 128px);
+  aspect-ratio: 128 / 32;
   opacity: 0;
-  transition: opacity .3s;
-  mask-image: linear-gradient(90deg, black 25%, transparent);
+  mask-image: linear-gradient(90deg, black 12%, #000a 53%, transparent);
+  transition: opacity .22s;
 }
 .circuit:first-child { transform: scaleX(-1); }
-.circuit path:first-child {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset .48s var(--ease);
+.circuit > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask: linear-gradient(90deg, black 45%, transparent 54%) 0 0 / 220% 100% no-repeat;
 }
-[data-selected="true"] .circuit { opacity: 1; }
-[data-selected="true"] .circuit path { stroke-dashoffset: 0; }
+.circuit canvas { image-rendering: pixelated; }
+.circuit.compact {
+  width: min(14cqw, 56px);
+  --reveal-time: .55s;
+}
+:is([data-selected="true"], main > .back:is(:hover, :focus-visible)) .circuit {
+  opacity: 1;
+  & > * { animation: circuit-reveal var(--reveal-time, .85s) cubic-bezier(.2,.45,.32,1) backwards; }
+}
+@keyframes circuit-reveal {
+  from { mask-position: 100% 0; }
+}
+/* A narrow thread of light runs along the central trace on both sides. */
+:is([data-selected="true"], main > .back:is(:hover, :focus-visible)) .circuit::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 0;
+  width: 30%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold) 60%, #fff4cd 80%, transparent);
+  filter: drop-shadow(0 0 4px var(--gold));
+  opacity: 0;
+  animation: circuit-flow 3.8s ease-out infinite;
+}
+[data-intro="true"] .circuit > *, [data-intro="true"] .circuit::after { animation-delay: 1.7s; }
+@keyframes circuit-flow {
+  from { transform: translateX(-70%); }
+  5% { opacity: .95; }
+  28%, to { transform: translateX(300%); opacity: 0; }
+}
 
 h2 {
   font-size: 2.55rem;
@@ -214,7 +249,8 @@ h2 {
 }
 
 .back { padding: 1rem; margin-top: 1rem; }
-.back span { font: 1.55rem/0 "Times New Roman", serif; vertical-align: -.08em; }
+.back, .reset { display: flex; align-items: center; gap: .65rem; }
+.back span > span { font: 1.55rem/0 "Times New Roman", serif; vertical-align: -.08em; }
 
 .setting {
   position: relative;
@@ -474,7 +510,7 @@ article p { max-width: 60ch; }
     line-height: 1.45;
   }
   .label { gap: .7rem; }
-  .circuit { width: min(17cqw, 5rem); }
+  .circuit { width: min(15.25cqw, 4.5rem); }
   .setting { width: min(23rem, 90cqw); min-height: 3.1rem; }
   .panel { width: 100%; }
   main[data-settings="true"] { --start: 2rem; }

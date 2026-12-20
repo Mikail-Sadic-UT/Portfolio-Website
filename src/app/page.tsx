@@ -138,6 +138,7 @@ export default function Home() {
         data-intro={intro && !section && prefs.intro === "On" && !reduced}
         data-settings={settings}
       >
+        <div className="stone" aria-hidden="true" />
         <Cracks scale={quality.effects} reducedMotion={reduced} theme={prefs.theme} />
         {prefs.particles === "On" && (
           <Embers selection={page?.name ?? preview?.name ?? "Back"} level={page ? 2 : section ? 1 : 0}
@@ -161,7 +162,8 @@ export default function Home() {
         {section && page ? (
           <>
             <button className="back" onClick={() => openMenu(back)}>
-              <span aria-hidden="true">‹</span> {section.name}
+              <Circuit compact />
+              <span><span aria-hidden="true">‹</span> {section.name}</span>
             </button>
             <article key={page.name} ref={content} tabIndex={-1} aria-labelledby="page-title">
               <h2 id="page-title">{page.name}</h2>
@@ -210,7 +212,9 @@ export default function Home() {
                   onFocus={() => setActive(choices.length)}
                   onPointerEnter={() => setActive(choices.length)}
                   data-selected={active === choices.length}>
-                  <span aria-hidden="true">‹</span> Back
+                  <Circuit compact />
+                  <span><span aria-hidden="true">‹</span> Back</span>
+                  <Circuit compact />
                 </button>
               )}
             </div>
