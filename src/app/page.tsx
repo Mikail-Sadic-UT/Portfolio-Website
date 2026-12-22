@@ -2,6 +2,10 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowKey, Circuit, Diamond } from "./art";
+import Image from "next/image";
+import { projectGroups } from "./projects/data";
+import { GlobeDemo } from "./projects/globe-demo";
+import { PassFail } from "./projects/pass-fail";
 import { Cracks } from "./cracks";
 import { SettingsMenu } from "./settings-menu";
 import { aboutItems, contacts, sections } from "./sections";
@@ -25,9 +29,8 @@ function readPath(hash: string) {
   const settings = section?.name === "Settings";
   const contact = section?.name === "Contact";
   const about = section?.name === "About";
-  const inline = contact || about;
   const itemIndex = section?.items.findIndex(entry => entry.name.toLowerCase() === item) ?? -1;
-  const page = settings || inline ? undefined : section?.items[itemIndex];
+  const page = section?.name === "Projects" ? projectGroups[itemIndex] : undefined;
   const initial = settings ? -1 : itemIndex;
   return { section, page, settings, contact, about, initial };
 }
@@ -81,6 +84,11 @@ export default function Home() {
   const option = settings ? options[active] : undefined;
   const position = option?.values.findIndex(value => value === prefs[option.key]) ?? -1;
   const menuKey = section?.name ?? "";
+
+  function leaveMenu() {
+    setMenuSelections(current => ({ ...current, [menuKey]: 0 }));
+    openMenu("");
+  }
 
   function selectItem(index: number) {
     setActive(index);
@@ -155,7 +163,7 @@ export default function Home() {
           return;
         }
       }
-      if (key === "Escape" && section) {
+      if (key === "Escape" && section && !event.repeat) {
         openMenu(back);
         return;
       }
@@ -263,6 +271,40 @@ export default function Home() {
             <article key={page.name} ref={content} tabIndex={-1} aria-labelledby="page-title">
               <h2 id="page-title">{page.name}</h2>
               <p><GlitchText text={page.description} /></p>
+              {page.projects.map(({ title, context, paragraphs, image, video, links, demo }) => (
+                <section key={title}>
+                  <div className="project" data-demo={demo}>
+                    <div>
+                      <h3>{title}</h3>
+                      <p className="project-context">{context}</p>
+                      {paragraphs.map(text => <p key={text}>{text}</p>)}
+                      {(video || links) && <div className="project-links">
+                        {video && (
+                          <a href={video.href} target="_blank" rel="noopener noreferrer">
+                            {video.label} <span aria-hidden="true">↗</span>
+                          </a>
+                        )}
+                        {Object.entries(links ?? {}).map(([label, href]) => (
+                          <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+                            {label} <span aria-hidden="true">↗</span>
+                          </a>
+                        ))}
+                      </div>}
+                    </div>
+                    {image && (
+                      <a className={video ? "project-video" : undefined} href={video?.href ?? image.src}
+                        target="_blank" rel="noopener noreferrer"
+                        aria-label={video ? `${video.label} for ${title} on YouTube` : `View full-size image of ${title}`}>
+                        <Image src={image} alt={title}
+                          sizes={video ? "(max-width: 540px) 90vw, (max-width: 900px) 480px, 35vw" : "(max-width: 900px) 85vw, 21vw"} />
+                        {video && <span className="project-play" aria-hidden="true">▶</span>}
+                      </a>
+                    )}
+                  </div>
+                  {demo === "globe" && <GlobeDemo />}
+                  {demo === "pass-fail" && <PassFail />}
+                </section>
+              ))}
             </article>
           </>
         ) : (
@@ -322,7 +364,7 @@ export default function Home() {
               )}
               {!section && hint}
               {section && (
-                <button className="back" onClick={() => openMenu("")}
+                <button className="back" onClick={leaveMenu}
                   onFocus={() => setActive(choices.length)}
                   onPointerEnter={() => {
                     action.current?.blur();

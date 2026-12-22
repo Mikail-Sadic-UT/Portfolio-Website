@@ -1,0 +1,43 @@
+.demo, .details {
+  width: min(100%, 48rem);
+  margin-top: 2rem;
+}
+.demo h4, .details summary, .details h4 {
+  font: normal clamp(1.4rem, 2.4cqw, 2rem) "Times New Roman", serif;
+  margin: 0;
+}
+.demo p, .details p { max-width: none; margin-top: .7rem; }
+.screen {
+  margin: 1.25rem 0 1rem;
+  padding: 1.6%;
+  background: #060b12;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+}
+.screen canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: radial-gradient(circle closest-side, black 72%, transparent 100%);
+  mask-size: calc(100% / 144) calc(100% / 72);
+}
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 14ch;
+  align-items: center;
+  gap: .25rem 1rem;
+  font: .9rem var(--font-code), monospace;
+}
+.controls output { text-align: right; color: var(--accent); }
+.details summary, .details a { color: var(--accent); }
+.controls input { width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; height: 2.75rem; }
+.controls button {
+  border: 1px solid var(--accent);
+  min-height: 2.4rem;
+  color: var(--accent);
+}
+.controls button:disabled { opacity: .4; cursor: default; }
+.controls button:enabled:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.demo .note { font-size: .78rem; margin-top: .1rem; }
+.details summary { cursor: pointer; padding-block: .5rem; }
+.details h4 { margin-top: 1.6rem; font-size: 1.35rem; }
+.details a { display: inline-block; margin-top: 1rem; font: .9rem var(--font-code), monospace; }

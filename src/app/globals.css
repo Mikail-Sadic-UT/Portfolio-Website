@@ -647,6 +647,55 @@ article h2 {
   padding-top: clamp(2.5rem, 9svh, 8rem);
 }
 article p { max-width: 60ch; }
+.project {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.project h3 { font-size: clamp(1.65rem, 3cqw, 2.5rem); font-weight: normal; }
+.project p { margin-top: .9rem; }
+.project .project-context { margin-top: .35rem; color: var(--accent); }
+.project > a { flex: 0 0 32%; }
+.project > .project-video {
+  flex: 1 0 40%;
+  position: relative;
+  align-self: center;
+}
+@container (width > 900px) {
+  .project[data-demo="globe"] > .project-video { margin-block-start: 6rem; }
+}
+.project-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  aspect-ratio: 1;
+  border: 1px solid #fff8;
+  border-radius: 50%;
+  background: #111d;
+  color: white;
+}
+.project-video:is(:hover, :focus-visible) .project-play { background: #111; }
+.project img { display: block; width: 100%; height: auto; }
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  margin-top: 1rem;
+  font: .9rem/2 var(--font-code), monospace;
+}
+.project-links a { color: var(--accent); text-underline-offset: .3em; }
+.project-links a:hover { text-decoration: underline; }
+@container (max-width: 900px) {
+  .project { flex-direction: column; gap: 1.25rem; }
+  .project > a { width: min(100%, 24rem); flex: auto; }
+  .project > .project-video { width: min(100%, 30rem); flex: auto; }
+}
 
 @media (max-height: 760px) and (min-width: 901px) {
   main { padding-block: 1rem 3.5rem; }

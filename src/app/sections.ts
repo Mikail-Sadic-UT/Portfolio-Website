@@ -1,4 +1,5 @@
 import { options, resetOption } from "./settings";
+import { projectGroups } from "./projects/data";
 
 export const contacts = [
   { name: "Email", description: "mikail.sadic@utexas.edu" },
@@ -11,17 +12,17 @@ export const aboutItems = [
   {
     name: "Profile",
     entries: [
-      { title: "Background", text: "I'm from Cedar Park, Texas, and I'm a senior studying electrical and computer engineering at UT Austin. My focus is computer architecture and embedded systems." },
-      { title: "What I like to build", text: "What I enjoy most is building a project from the ground up, from the first sketch to getting the hardware and software working together. One of my favorites is a spinning LED globe that draws images as it turns. Currently, my team and I are building a robotic arm controlled through EMG." },
-      { title: "Music", text: "I love making music, playing sax with UT's Saxophone Ensemble, and finding new stuff to listen to. I like bringing the same creativity to the things I build as I do to my hobbies." },
+      { title: "Background", text: "I’m from Cedar Park, Texas, and I’m a senior studying electrical and computer engineering at UT Austin. My focus is computer architecture and embedded systems." },
+      { title: "What I like to build", text: "Most of my projects involve both circuit design and embedded software. A recent example is the spinning LED globe we built for our embedded systems lab. My team is currently working on a robotic arm controlled by electrical signals from muscles (EMG)." },
+      { title: "Music", text: "I play sax with UT’s Saxophone Ensemble and write music in FL Studio. The Personal section includes a few arrangements, compositions, and performances." },
     ],
   },
   {
     name: "Experience",
     entries: [
-      { title: "IBM", text: "I interned on IBM's firmware team the summer before my senior year. I brought up the P12 BMC board in QEMU, where I debugged how the Linux kernel interacted with the emulated hardware. I contributed seven upstream patches, including hardware models and bug fixes. I'll be returning to the firmware team full-time." },
-      { title: "Applied Research Labs", text: "I built a real-time wireless audio and data acquisition system with identical recording nodes. Each node ran on solar and battery power and used Starlink for connectivity and GPS for timing. The timing error between nodes was under 20 µs, which helps locate sound sources by comparing when the sound reached each node." },
-      { title: "Longhorn Racing Solar", text: "I led the vehicle controls and telemetry team for our solar car. I designed multilayer PCBs, wrote STM32 firmware for systems that communicate over CAN, and helped teammates bring up, test, and integrate their boards into the car." },
+      { title: "IBM", text: "I interned on IBM’s firmware team the summer before my senior year, working on P12 BMC board emulation in QEMU. I contributed seven patches upstream and will be returning to the team full-time." },
+      { title: "Applied Research Labs", text: "I built a wireless recording system for comparing when a sound reached different microphones. Each recorder ran on solar and battery power, used GPS for timing, and sent audio and data over Starlink." },
+      { title: "Longhorn Racing Solar", text: "As lead of the vehicle controls and telemetry team, I designed multilayer PCBs and wrote STM32 firmware for our solar car. I also helped teammates test their boards and get them communicating over CAN." },
     ],
   },
   {
@@ -42,13 +43,8 @@ export const aboutItems = [
 export const sections = [
   {
     name: "Projects",
-    description: "Explore my work.",
-    items: [
-      { name: "Hardware", description: "Circuit designs, PCB layouts, and board testing." },
-      { name: "Robotics", description: "Robots, sensors, and the systems that control them." },
-      { name: "CAD", description: "3D models, assemblies, and mechanical drawings." },
-      { name: "Software", description: "Applications, tools, and embedded firmware." },
-    ],
+    description: "A few things I’ve made for school, work, and fun.",
+    items: projectGroups,
   },
   {
     name: "About",

@@ -1,0 +1,235 @@
+.game {
+  width: min(100%, 64rem, max(32rem, 120svh));
+  container-type: inline-size;
+  margin: 2rem auto;
+  font: .85rem/1.5 var(--font-code), monospace;
+}
+.board {
+  --line: color-mix(in srgb, var(--accent) 42%, transparent);
+  --trace: color-mix(in srgb, var(--accent) 21%, transparent);
+  --hole: radial-gradient(circle, #101012 0 3px, var(--accent) 3.5px 5px, transparent 5.5px);
+  display: grid;
+  grid-template-columns: 1fr 54% 1fr;
+  grid-template-areas: "bar bar bar" "stick lcd arrows";
+  align-items: center;
+  gap: 1rem 2%;
+  padding: 1.1rem 3% 2rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background:
+    var(--hole) top left, var(--hole) top right,
+    var(--hole) bottom left, var(--hole) bottom right,
+    color-mix(in srgb, var(--accent) 4%, transparent);
+  background-size: 2rem 2rem;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 5px color-mix(in srgb, var(--accent) 4%, transparent);
+  user-select: none;
+}
+.lcd {
+  grid-area: lcd;
+  background: black;
+  cursor: pointer;
+  border: 5px solid #1e1e20;
+  outline: 1px solid var(--line);
+  box-shadow: 0 2px 8px #0005;
+}
+.lcd canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  outline: none;
+}
+.lcd[data-ready=false] canvas { opacity: 0; }
+.lcd[data-ready=true] canvas { animation: scanIn .45s steps(128, end); }
+@keyframes scanIn {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
+.board:focus-within { border-color: var(--accent); }
+.lcd:focus-within { outline-color: var(--accent); }
+.toolbar, .leds {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.toolbar {
+  grid-area: bar;
+  position: relative;
+  margin-inline: 1rem;
+  padding-bottom: .8rem;
+  border-bottom: 1px solid var(--trace);
+}
+.score {
+  position: absolute;
+  top: calc(100% + .45rem);
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+.score strong {
+  font-size: .95rem;
+  font-weight: normal;
+  letter-spacing: .15em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.leds {
+  margin-left: auto;
+  color: var(--accent);
+  letter-spacing: .1em;
+}
+.leds i {
+  width: clamp(.88rem, 1.85cqw, 1.12rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #ff4949;
+  background: radial-gradient(circle at 37% 30%, #fffd, transparent 36%), currentColor;
+  outline: 2px solid #18181b;
+  opacity: .18;
+}
+.leds i:nth-child(2) { color: #ffca32; }
+.leds i:nth-child(3) { color: #4ade83; }
+.leds i[data-on=true] { opacity: 1; box-shadow: 0 0 .68rem currentColor; }
+.board[data-powered=false] .leds i {
+  transition: opacity .4s ease-out, box-shadow .4s ease-out;
+}
+.game button {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  padding: .55rem .7rem;
+  touch-action: none;
+}
+.game button:hover, .game button:focus-visible, .game button[data-pressed=true] {
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding: .3rem .5rem;
+  border-color: transparent;
+}
+.toolbar button span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 4rem;
+  padding: .18rem .35rem;
+  background: #101012;
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+  color: #c6c2b9;
+  text-transform: uppercase;
+  font-size: .72rem;
+}
+.toolbar button span::before {
+  content: "";
+  width: 1rem;
+  height: 1.18rem;
+  border-radius: .12rem;
+  background: repeating-linear-gradient(90deg, #aaa 0 2px, #888 2px 3px);
+}
+.toolbar button[aria-checked=true] span {
+  flex-direction: row-reverse;
+  color: #f4e7c7;
+  border-color: var(--accent);
+}
+.toolbar button[aria-checked=true] span::before {
+  background: repeating-linear-gradient(90deg, #ebcd91 0 2px, #b18a4f 2px 3px);
+}
+.stick, .arrows {
+  justify-self: center;
+  position: relative;
+  width: min(100%, 10rem);
+  aspect-ratio: 1;
+  touch-action: none;
+}
+.stick::before, .arrows::before {
+  content: "";
+  position: absolute;
+  bottom: 122%;
+  width: 60%;
+  height: clamp(1rem, 5cqw, 3rem);
+  background: linear-gradient(45deg, transparent 30%, var(--trace) 30% 31%, transparent 31% 38%, var(--trace) 38% 39%, transparent 39% 46%, var(--trace) 46% 47%, transparent 47%);
+  pointer-events: none;
+}
+.stick::before { right: 0; transform: scaleY(-1); }
+.arrows::before { left: 0; transform: scale(-1); }
+.stick {
+  grid-area: stick;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  box-shadow: inset 0 0 0 .35rem var(--trace);
+}
+.stick button {
+  width: 70%;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  font-size: clamp(.82rem, 1.9cqw, 1.12rem);
+  letter-spacing: .1em;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  transform: translate(var(--x, 0%), var(--y, 0%));
+  cursor: grab;
+}
+.stick span {
+  display: block;
+  font-size: .8em;
+  letter-spacing: .025em;
+  color: var(--accent);
+}
+.arrows {
+  grid-area: arrows;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  gap: 2%;
+}
+.arrows button { position: relative; padding: 0; font-size: 1.28rem; border-radius: 50%; }
+.arrows button span {
+  position: absolute;
+  top: calc(100% + .25rem);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(.68rem, 1.3cqw, .78rem);
+  line-height: 1.2;
+  color: var(--accent);
+}
+.arrows button:first-child span { top: auto; bottom: calc(100% + .25rem); }
+.arrows button:nth-child(1) { grid-area: 1 / 2; }
+.arrows button:nth-child(2) { grid-area: 2 / 3; }
+.arrows button:nth-child(3) { grid-area: 3 / 2; }
+.arrows button:nth-child(4) { grid-area: 2 / 1; }
+.hint { margin: 1rem auto; color: var(--accent); text-align: center; }
+.game p { margin-inline: auto; font-size: .85rem; }
+@container (max-width: 40rem) {
+  .board {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "bar bar" "lcd lcd" "stick arrows";
+    padding: 1.65rem 5%;
+    gap: 1rem .5rem;
+  }
+  .toolbar { margin: 0 0 1.3rem; font-size: .75rem; gap: .35rem; }
+  .toolbar button { padding-inline: .2rem; gap: .3rem; }
+  .leds { gap: .42rem; }
+  .stick, .arrows { width: min(100%, 8.2rem); }
+  .arrows { margin-block: .7rem; }
+  .stick::before, .arrows::before { display: none; }
+}
+@container (max-width: 50rem) {
+  .arrows::before { display: none; }
+}
+@container (max-width: 24rem) {
+  .toolbar button { flex-direction: column; }
+  .toolbar button span { width: 3.5rem; }
+}
