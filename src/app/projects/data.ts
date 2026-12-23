@@ -1,12 +1,17 @@
 import type { StaticImageData } from "next/image";
+import type { Board } from "./board-model";
 import globe from "./pov-globe.jpg";
-import board from "./CM5.png";
 import game from "./mcu.jpg";
 
 type Project = {
   demo?: "globe" | "pass-fail";
+  board?: Board;
+  // Short projects sit side by side in pairs.
+  short?: boolean;
+  // A line shown above this project.
+  intro?: string;
   title: string;
-  context: string;
+  context?: string;
   paragraphs: string[];
   image?: StaticImageData;
   video?: { label: string; href: string };
@@ -22,7 +27,7 @@ type ProjectGroup = {
 export const projectGroups: ProjectGroup[] = [
   {
     name: "University",
-    description: "Embedded systems projects at UT Austin and a driver display board for Longhorn Racing Solar.",
+    description: "",
     projects: [
       {
         title: "POV Globe",
@@ -32,7 +37,8 @@ export const projectGroups: ProjectGroup[] = [
         video: { label: "Watch the build", href: "https://youtu.be/JPuDUcfGZ3w" },
         paragraphs: [
           "This globe uses a spinning strip of LEDs to display images and GIFs. The LEDs flash one column of the image at a time as the blade turns. At higher speeds, the columns blend together into a sphere through persistence of vision.",
-          "I worked on the firmware and designed the PCB in KiCad, including the circuitry that supplies up to 6 A to the LEDs and the rest of the board. A friend filmed the build and put together the video below.",
+          "I worked on  this together with Jett Vanbrocklin, Matias Sosa, and Anish Agarwal.",
+          "I worked primarily on the firmware, hardware, and part selection. Check out Jett's video on the project.",
         ],
         links: {
           GitHub: "https://github.com/Mikail-Sadic-UT/POV-Globe",
@@ -40,12 +46,36 @@ export const projectGroups: ProjectGroup[] = [
       },
       {
         title: "CM5 Driver Display Board",
+        board: { src: "/cm5-board.glb" },
         context: "2025 · Longhorn Racing Solar",
-        image: board,
         paragraphs: [
-          "The driver display in Longhorn Racing’s solar car runs on a Raspberry Pi Compute Module 5. I designed a daughterboard that steps the car’s 24 V supply down to 5 V and protects against reverse polarity, reverse current, overcurrent, and high or low input voltage.",
-          "The CM5 connects to the car’s CAN bus over SPI. Routing HDMI and USB 3.0 on the same board meant choosing trace widths and spacing to match the impedance requirements of each interface.",
+          "The driver display in Longhorn Racing’s solar car runs on a Raspberry Pi Compute Module 5, and I designed the board it plugs into. It has a 5A buck to get the car’s 24V down to 5V, plus power protection for reverse polarity, reverse current, overvoltage, undervoltage and overcurrent.",
+          "It uses CAN-to-SPI translation to talk to the car, USB 3.0 for the cameras and HDMI for the display.",
+          "It runs a custom Yocto build for our car’s dashboard, which shows the speedometer, car info, faults, cameras and so on.",
+          "Shoutout to Frank and Akshay for helping out with this one.",
         ],
+      },
+      {
+        title: "V1",
+        intro: "These are some other boards I’ve had a hand in.",
+        short: true,
+        context: "Flight computer · Longhorn Rocketry Association",
+        board: { src: "/v1-board.glb", zoom: 1.35 },
+        paragraphs: [
+          "V1 is a flight computer built around an STM32F446. It carries an IMU, barometer, magnetometer, GPS and LoRa radio, with flash and a microSD card for storage.",
+          "Credit goes to Anish Agarwal and Aidan Gonzales of the Longhorn Rocketry Association (LRA). Aidan’s a friend from back home and Anish is my roommate, so I work pretty closely with their team as a hardware reviewer, and I helped out with this one.",
+        ],
+      },
+      {
+        title: "MIKA",
+        short: true,
+        context: "In progress · Longhorn Racing Solar",
+        board: { src: "/mika-board.glb" },
+        paragraphs: [
+          "Yep, that's my nickname: MIKA apparently stands for Main Informatics and Kontrol Apparatus (not my idea I promise). It’s the direct successor to the CM5 board above, and adds Ethernet, an XBee radio and an M.2 PCIe modem.",
+          "Sathvik Yechuri, the VCAT lead after me, is running it, building on the original board and his own earlier designs. It’s still in progress and will go in our next-generation car. I’ve mostly been a reviewer and an extra pair of hands.",
+        ],
+        links: { "Sathvik’s website": "https://www.sathvikyechuri.com/" },
       },
       {
         title: "PASS//FAIL",
@@ -54,9 +84,9 @@ export const projectGroups: ProjectGroup[] = [
         image: game,
         video: { label: "Watch gameplay", href: "https://www.youtube.com/watch?v=lAslunfPq5c" },
         paragraphs: [
-          "Joshua Koshy and I built PASS//FAIL for our ECE 319K final. The premise is that the professor has flown off with the answer key. Getting it back means surviving six phases of a bullet hell boss fight.",
+          "PASS//FAIL was the game I made with Joshua Koshy for the ECE 319K final project. The premise is that the professor has flown off with the answer key. Getting it means surviving six phases of a bullet hell boss fight.",
           "The game runs on a TI Cortex-M0+ microcontroller. Keeping it smooth with dozens of bullets on screen took some work. The game and its drivers came to over 1,800 lines of C, and we used feedback from playtesting to tune the controls and difficulty.",
-          "The demo below was ported to the browser directly from the original C source with help from AI. It plays almost exactly like it did on the board, down to the boss patterns, menus, and sound effects. Flip the power switch below to try it.",
+          "The demo below was ported to the browser directly from the original C source with help from AI. Try it below, it'll save your highscore locally.",
         ],
         links: {
           GitHub: "https://github.com/Mikail-Sadic-UT/ECE-319K-Labs/tree/main/Lab9",

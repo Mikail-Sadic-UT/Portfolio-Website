@@ -7,6 +7,9 @@
   margin: 0;
 }
 .demo p, .details p { max-width: none; margin-top: .7rem; }
+/* The viewer normally sits beside a project's text. Here it takes the full width. */
+.model { --board-shape: 4 / 3; margin-top: 1.25rem; }
+.model > div { width: 100%; margin-left: 0; }
 .screen {
   margin: 1.25rem 0 1rem;
   padding: 1.6%;

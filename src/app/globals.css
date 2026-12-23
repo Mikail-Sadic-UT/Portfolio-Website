@@ -656,6 +656,7 @@ article p { max-width: 60ch; }
   border-top: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
 }
 .project h3 { font-size: clamp(1.65rem, 3cqw, 2.5rem); font-weight: normal; }
+.project[data-board] h3 { margin-block: 0; }
 .project p { margin-top: .9rem; }
 .project .project-context { margin-top: .35rem; color: var(--accent); }
 .project > a { flex: 0 0 32%; }
@@ -695,6 +696,31 @@ article p { max-width: 60ch; }
   .project { flex-direction: column; gap: 1.25rem; }
   .project > a { width: min(100%, 24rem); flex: auto; }
   .project > .project-video { width: min(100%, 30rem); flex: auto; }
+}
+/* Title, then the model, then the text, so paired models line up. */
+.short-project .project > div:first-child { display: contents; }
+.short-project .project h3 { order: -2; }
+.short-project .project > :last-child { order: -1; margin-top: 1.25rem; }
+.short-project .project .project-context { margin-top: 1rem; }
+/* The shared intro takes the divider line for the pair below it. */
+article .projects-intro {
+  max-width: none;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.projects-intro + .short-project .project { margin-top: 1.5rem; padding-top: 0; border-top: 0; }
+@container (width > 600px) {
+  .short-project {
+    --board-shape: 4 / 3;
+    display: inline-block;
+    width: calc(50% - 1rem);
+    vertical-align: top;
+  }
+  .short-project + .short-project { margin-left: 2rem; }
+  .projects-intro + .short-project + .short-project .project { margin-top: 1.5rem; padding-top: 0; border-top: 0; }
+  .short-project .project { flex-direction: column; gap: 0; }
+  .short-project .project > :last-child { flex: none; width: 100%; }
 }
 
 @media (max-height: 760px) and (min-width: 901px) {

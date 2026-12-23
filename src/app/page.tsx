@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowKey, Circuit, Diamond } from "./art";
 import Image from "next/image";
 import { projectGroups } from "./projects/data";
+import { BoardModel } from "./projects/board-model";
 import { GlobeDemo } from "./projects/globe-demo";
 import { PassFail } from "./projects/pass-fail";
 import { Cracks } from "./cracks";
@@ -271,12 +272,14 @@ export default function Home() {
             <article key={page.name} ref={content} tabIndex={-1} aria-labelledby="page-title">
               <h2 id="page-title">{page.name}</h2>
               <p><GlitchText text={page.description} /></p>
-              {page.projects.map(({ title, context, paragraphs, image, video, links, demo }) => (
-                <section key={title}>
-                  <div className="project" data-demo={demo}>
+              {page.projects.map(({ title, context, paragraphs, image, video, links, demo, board, short, intro }) => (
+                <Fragment key={title}>
+                {intro && <p className="projects-intro">{intro}</p>}
+                <section className={short ? "short-project" : undefined}>
+                  <div className="project" data-demo={demo} data-board={board ? "" : undefined}>
                     <div>
                       <h3>{title}</h3>
-                      <p className="project-context">{context}</p>
+                      {context && <p className="project-context">{context}</p>}
                       {paragraphs.map(text => <p key={text}>{text}</p>)}
                       {(video || links) && <div className="project-links">
                         {video && (
@@ -291,6 +294,7 @@ export default function Home() {
                         ))}
                       </div>}
                     </div>
+                    {board && <BoardModel title={title} {...board} />}
                     {image && (
                       <a className={video ? "project-video" : undefined} href={video?.href ?? image.src}
                         target="_blank" rel="noopener noreferrer"
@@ -304,6 +308,7 @@ export default function Home() {
                   {demo === "globe" && <GlobeDemo />}
                   {demo === "pass-fail" && <PassFail />}
                 </section>
+                </Fragment>
               ))}
             </article>
           </>
