@@ -5,7 +5,7 @@ import game from "./mcu.jpg";
 import rayTracer from "./ray-tracer.jpg";
 
 type Project = {
-  demo?: "globe" | "pass-fail" | "ray-tracer";
+  demo?: "globe" | "pass-fail" | "ray-tracer" | "vlsi";
   board?: Board;
   // Short projects sit side by side in pairs.
   short?: boolean;
@@ -92,6 +92,14 @@ export const projectGroups: ProjectGroup[] = [
           "Sathvik Yechuri, the VCAT lead after me, is running it, building on the original board and his own earlier designs. It’s still in progress and will go in our next-generation car. I’ve mostly been a reviewer and an extra pair of hands.",
         ],
         links: { "Sathvik’s website": "https://www.sathvikyechuri.com/" },
+      },
+      {
+        title: "VLSI",
+        demo: "vlsi",
+        context: "Fall 2026 · ECE 460R",
+        paragraphs: [
+          "These are the three labs from my VLSI class, all in a 45 nm process. They went from drawing individual transistors, to building an ALU out of gates, to connecting an accelerator to a processor.",
+        ],
       },
       {
         title: "PASS//FAIL",

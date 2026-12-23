@@ -8,6 +8,7 @@ import { BoardModel } from "./projects/board-model";
 import { GlobeDemo } from "./projects/globe-demo";
 import { PassFail } from "./projects/pass-fail";
 import { RayTracerDemo } from "./projects/ray-tracer-demo";
+import { VlsiLabs } from "./projects/vlsi-labs";
 import { Cracks } from "./cracks";
 import { SettingsMenu } from "./settings-menu";
 import { aboutItems, contacts, sections } from "./sections";
@@ -309,6 +310,7 @@ export default function Home() {
                   {demo === "globe" && <GlobeDemo />}
                   {demo === "pass-fail" && <PassFail />}
                   {demo === "ray-tracer" && <RayTracerDemo />}
+                  {demo === "vlsi" && <VlsiLabs />}
                 </section>
                 </Fragment>
               ))}
