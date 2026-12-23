@@ -1,18 +1,13 @@
 "use client";
 
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowKey, Circuit, Diamond } from "./art";
-import Image from "next/image";
 import { projectGroups } from "./projects/data";
-import { BoardModel } from "./projects/board-model";
-import { GlobeDemo } from "./projects/globe-demo";
-import { PassFail } from "./projects/pass-fail";
-import { ProjectSections } from "./projects/project-sections";
-import { RayTracerDemo } from "./projects/ray-tracer-demo";
-import { VlsiLabs } from "./projects/vlsi-labs";
+import { ProjectDetail } from "./projects/project-detail";
+import { ProjectPicker } from "./projects/project-picker";
 import { Cracks } from "./cracks";
 import { SettingsMenu } from "./settings-menu";
-import { aboutItems, contacts, sections } from "./sections";
+import { aboutItems, contacts, projectItems, sections } from "./sections";
 import { ContactPreview } from "./contact-preview";
 import { GlitchText } from "./glitch-text";
 import { Embers } from "./embers";
@@ -28,15 +23,17 @@ function subscribeToTouch(update: () => void) {
 }
 
 function readPath(hash: string) {
-  const [group, item] = hash.slice(1).split("/");
+  const [group, item, slug] = hash.slice(1).split("/");
   const section = sections.find(s => s.name.toLowerCase() === group);
   const settings = section?.name === "Settings";
   const contact = section?.name === "Contact";
   const about = section?.name === "About";
   const itemIndex = section?.items.findIndex(entry => entry.name.toLowerCase() === item) ?? -1;
   const page = section?.name === "Projects" ? projectGroups[itemIndex] : undefined;
+  const project = page?.projects.find(entry => !entry.planned &&
+    (entry.slug === slug || entry.boards?.some(board => board.slug === slug)));
   const initial = settings ? -1 : itemIndex;
-  return { section, page, settings, contact, about, initial };
+  return { section, page, project, slug, settings, contact, about, initial };
 }
 
 function subscribeToHash(update: () => void) {
@@ -64,7 +61,7 @@ export default function Home() {
   }, []);
 
   const hash = useSyncExternalStore(subscribeToHash, () => location.hash, () => "");
-  const { section, page, settings, contact, about, initial } = readPath(hash);
+  const { section, page, project, slug, settings, contact, about, initial } = readPath(hash);
   const prefs = usePreferences();
   const touch = useSyncExternalStore(subscribeToTouch, () => matchMedia(touchQuery).matches, () => false);
   const twoTap = touch || prefs.layout === "Phone";
@@ -78,11 +75,13 @@ export default function Home() {
   const [active, setActive] = useState(0);
   const [menuSelections, setMenuSelections] = useState<Record<string, number>>({});
   const menu = useRef<HTMLElement>(null);
-  const biography = useRef<HTMLDivElement>(null);
+  const previewRegion = useRef<HTMLDivElement>(null);
   const action = useRef<HTMLElement | null>(null);
   const [actionFocused, setActionFocused] = useState(false);
   const content = useRef<HTMLElement>(null);
-  const back = section && page ? section.name.toLowerCase() : "";
+  const categoryPath = page ? `projects/${page.name.toLowerCase()}` : "";
+  const back = project ? categoryPath : page ? "projects" : "";
+  const [lastProject, setLastProject] = useState<Record<string, string>>({});
   const choices = section?.items ?? sections;
   const preview = choices[active];
   const option = settings ? options[active] : undefined;
@@ -103,6 +102,9 @@ export default function Home() {
 
   const [lastHash, setLastHash] = useState(hash);
   if (hash !== lastHash) {
+    if (project && lastProject[categoryPath] !== project.slug) {
+      setLastProject({ ...lastProject, [categoryPath]: project.slug });
+    }
     const next = initial >= 0 ? initial : menuSelections[menuKey];
     if (initial >= 0 && menuSelections[menuKey] !== initial) {
       setMenuSelections({ ...menuSelections, [menuKey]: initial });
@@ -115,8 +117,10 @@ export default function Home() {
   }
 
   useEffect(() => {
+    if (!project) return;
     content.current?.focus({ preventScroll: true });
-  }, [hash]);
+    if (slug !== project.slug) document.getElementById(`board-${slug}`)?.scrollIntoView({ block: "start" });
+  }, [project, slug]);
 
   useEffect(() => {
     if (!intro) return;
@@ -138,7 +142,7 @@ export default function Home() {
     function navigate(event: KeyboardEvent) {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       const key = event.key;
-      if (event.target === biography.current) {
+      if (event.target === previewRegion.current) {
         if (key === "Escape") menu.current?.querySelectorAll<HTMLButtonElement>(".choice")[active]?.focus();
         return;
       }
@@ -198,15 +202,20 @@ export default function Home() {
   const enterLabel = actionFocused ? (contacts[active]?.href ? "Open" : "Copy") : option ? "Toggle" : "Select";
   const nextTheme = prefs.theme === "Dark" ? "Light" : "Dark";
   const contactPreview = contact && contacts[active] && (
-    <div className="contact-preview" onFocus={() => setActionFocused(true)} onBlur={() => setActionFocused(false)}>
-      <ContactPreview key={active} item={contacts[active]} selected={actionFocused || twoTap}
+    <div className="contact-preview" key={active} onFocus={() => setActionFocused(true)} onBlur={() => setActionFocused(false)}>
+      <ContactPreview item={contacts[active]} selected={actionFocused || twoTap}
         actionRef={node => { action.current = node; }} />
     </div>
   );
-  const aboutItem = aboutItems[twoTap ? selected ?? active : active];
-  const inlinePreview = about && aboutItem ? (
-    <div className="about-copy" key={aboutItem.name} ref={biography} tabIndex={0} role="region" aria-label={aboutItem.name}>
-      {aboutItem.entries.map(({ title, text }) => (
+  const categories = section?.name === "Projects" && !page;
+  const previewIndex = twoTap ? selected ?? active : active;
+  const category = categories ? projectItems[previewIndex] : undefined;
+  const chapter = category && <span className="chapter" key={category.name}>{category.chapter}</span>;
+  const item = about ? aboutItems[previewIndex] : category;
+  const inlinePreview = item ? (
+    <div className="menu-copy" key={item.name} ref={previewRegion} tabIndex={0} role="region" aria-label={item.name}>
+      {twoTap && chapter && <div className="divider">{chapter}</div>}
+      {item.entries.map(({ title, text }) => (
         <div key={title || text}>
           {title && <h3><GlitchText text={title} /></h3>}
           <p>{text}</p>
@@ -214,7 +223,7 @@ export default function Home() {
       ))}
     </div>
   ) : contactPreview;
-  const hint = contact || about ? (
+  const hint = contact || about || categories ? (
     !twoTap && <div className="preview">{inlinePreview}</div>
   ) : preview && (
     <p className="preview" aria-hidden="true">
@@ -222,15 +231,19 @@ export default function Home() {
     </p>
   );
 
+  const showingIntro = intro && !section && prefs.intro === "On" && !reduced;
+  const highlighted = twoTap && !about ? selected : actionFocused ? null : active;
+  const visibleSelection = showingIntro ? null : highlighted;
+
   return (
     <div className="display" data-layout={prefs.layout} data-theme={prefs.theme} data-motion={prefs.motion}
       style={{ "--accent": accent, "--glow": palette.glow, "--highlight": palette.highlight } as React.CSSProperties}>
       <main
         data-view={page ? "detail" : section ? "section" : "home"}
-        data-intro={intro && !section && prefs.intro === "On" && !reduced}
+        data-intro={showingIntro}
         data-settings={settings}
         data-contact={contact}
-        data-about={about}
+        data-long-preview={about || categories}
       >
         <button className="theme-toggle" type="button" aria-label={`Switch to ${nextTheme.toLowerCase()} mode`}
           title={`Switch to ${nextTheme.toLowerCase()} mode`} onClick={() => adjust(options[0])}>
@@ -247,7 +260,7 @@ export default function Home() {
         <div className="stone" aria-hidden="true" />
         <Cracks scale={quality} reducedMotion={reduced} accent={accent} />
         {prefs.particles === "On" && (
-          <Embers selection={page?.name ?? preview?.name ?? "Back"} level={page ? 2 : section ? 1 : 0}
+          <Embers selection={project?.title ?? page?.name ?? preview?.name ?? "Back"} level={page ? 2 : section ? 1 : 0}
             reducedMotion={reduced} scale={quality} palette={palette} speed={prefs.speed / 100}
             spawnRate={prefs.spawnRate / 100} reactivity={.75 * (prefs.reactivity / 100)} />
         )}
@@ -261,7 +274,7 @@ export default function Home() {
           </h1>
           <div className="signature" aria-hidden={!!page}>
             <p>Electrical &amp; Computer Engineer</p>
-            <div className="divider" aria-hidden="true"><Diamond /></div>
+            <div className="divider">{!twoTap && chapter ? chapter : <Diamond />}</div>
           </div>
           {section && !page && hint}
         </header>
@@ -270,52 +283,12 @@ export default function Home() {
           <>
             <button className="back" onClick={() => openMenu(back)}>
               <Circuit compact />
-              <span><span aria-hidden="true">‹</span> {section.name}</span>
+              <span><span aria-hidden="true">‹</span> {project ? page.name : section.name}</span>
             </button>
-            <article key={page.name} ref={content} tabIndex={-1} aria-labelledby="page-title">
-              <h2 id="page-title">{page.name}</h2>
-              <p><GlitchText text={page.description} /></p>
-              {page.projects.map(({ title, context, paragraphs, image, video, links, demo, board, short, intro, sections: parts }) => (
-                <Fragment key={title}>
-                {intro && <p className="projects-intro">{intro}</p>}
-                <section className={short ? "short-project" : undefined}>
-                  <div className="project" data-demo={demo} data-board={board ? "" : undefined} data-sections={parts ? "" : undefined}>
-                    <div>
-                      <h3>{title}</h3>
-                      {context && <p className="project-context">{context}</p>}
-                      {paragraphs.map(text => <p key={text}>{text}</p>)}
-                      {(video || links) && <div className="project-links">
-                        {video && (
-                          <a href={video.href} target="_blank" rel="noopener noreferrer">
-                            {video.label} <span aria-hidden="true">↗</span>
-                          </a>
-                        )}
-                        {Object.entries(links ?? {}).map(([label, href]) => (
-                          <a key={label} href={href} target="_blank" rel="noopener noreferrer">
-                            {label} <span aria-hidden="true">↗</span>
-                          </a>
-                        ))}
-                      </div>}
-                    </div>
-                    {board && <BoardModel title={title} {...board} />}
-                    {image && (
-                      <a className={video ? "project-video" : undefined} href={video?.href ?? image.src}
-                        target="_blank" rel="noopener noreferrer"
-                        aria-label={video ? `${video.label} for ${title} on YouTube` : `View full-size image of ${title}`}>
-                        <Image src={image} alt={title}
-                          sizes={video ? "(max-width: 540px) 90vw, (max-width: 900px) 480px, 35vw" : "(max-width: 900px) 85vw, 30vw"} />
-                        {video && <span className="project-play" aria-hidden="true">▶</span>}
-                      </a>
-                    )}
-                  </div>
-                  {parts && <ProjectSections sections={parts} />}
-                  {demo === "globe" && <GlobeDemo />}
-                  {demo === "pass-fail" && <PassFail />}
-                  {demo === "ray-tracer" && <RayTracerDemo />}
-                  {demo === "vlsi" && <VlsiLabs />}
-                </section>
-                </Fragment>
-              ))}
+            <article key={slug ?? page.name} ref={content} tabIndex={-1} aria-labelledby="page-title" data-picker={!project}>
+              {project ? <ProjectDetail project={project} /> : (
+                <ProjectPicker group={page} path={categoryPath} initialSlug={lastProject[categoryPath]} />
+              )}
             </article>
           </>
         ) : (
@@ -328,7 +301,7 @@ export default function Home() {
                 <button
                   key={name}
                   className="choice"
-                  data-selected={twoTap && !about ? selected === index : active === index && !actionFocused}
+                  data-selected={visibleSelection === index}
                   aria-label={name}
                   aria-describedby={name}
                   onPointerDown={event => {
@@ -344,7 +317,7 @@ export default function Home() {
                   }}
                   onClick={() => {
                     if (about) {
-                      const copy = biography.current;
+                      const copy = previewRegion.current;
                       if (active === index && copy && copy.scrollHeight > copy.clientHeight) copy.focus();
                       selectItem(index);
                       setSelected(index);
@@ -368,12 +341,12 @@ export default function Home() {
               ))}
               {twoTap && !settings && (
                 <div className="summary" aria-live="polite">
-                  {about ? inlinePreview : selected !== null && choices[selected] && (contact ? contactPreview : (
-                    <GlitchText key={selected} text={choices[selected].description} />
+                  {about ? inlinePreview : visibleSelection !== null && choices[visibleSelection] && (contact || categories ? inlinePreview : (
+                    <GlitchText key={visibleSelection} text={choices[visibleSelection].description} />
                   ))}
                 </div>
               )}
-              {!section && hint}
+              {!section && visibleSelection !== null && hint}
               {section && (
                 <button className="back" onClick={leaveMenu}
                   onFocus={() => setActive(choices.length)}
@@ -390,11 +363,11 @@ export default function Home() {
             </div>
           </nav>
         )}
-        {!page && (
+        {!project && (
           <footer>
             <span>
               <ArrowKey direction="up" /><ArrowKey direction="down" />
-              {contact && <><ArrowKey direction="left" /><ArrowKey direction="right" /></>}
+              {(contact || page) && <><ArrowKey direction="left" /><ArrowKey direction="right" /></>}
               Navigate
             </span>
             {option && !("checkbox" in option) ? (

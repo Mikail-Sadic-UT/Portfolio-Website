@@ -5,6 +5,13 @@ import aclNode from "./acl-node.webp";
 import globe from "./pov-globe.jpg";
 import game from "./mcu.jpg";
 import rayTracer from "./ray-tracer.jpg";
+import earth from "./earth.png";
+import cm5 from "./cm5-cover.webp";
+import v1 from "./v1-cover.webp";
+import mika from "./mika-cover.webp";
+import layout from "./vlsi-lab3-tinyml.webp";
+import battle from "./battle.png";
+import waveform from "./return.png";
 
 export type ProjectSection = {
   title: string;
@@ -14,13 +21,25 @@ export type ProjectSection = {
   diagram?: "acl";
 };
 
-type Project = {
-  demo?: "globe" | "pass-fail" | "ray-tracer" | "vlsi";
-  board?: Board;
-  // Short projects sit side by side in pairs.
-  short?: boolean;
-  // A line shown above this project.
-  intro?: string;
+type BoardDesign = {
+  title: string;
+  slug: string;
+  cover: StaticImageData;
+  board: Board;
+  context: string;
+  paragraphs: string[];
+  links?: Record<string, string>;
+};
+
+export type Project = {
+  slug: string;
+  date?: string;
+  planned?: boolean;
+  subtitle: string;
+  summary: string;
+  cover?: StaticImageData;
+  demo?: "globe" | "pass-fail" | "ray-tracer" | "vlsi" | "music";
+  boards?: BoardDesign[];
   title: string;
   context?: string;
   paragraphs: string[];
@@ -31,21 +50,65 @@ type Project = {
   links?: Record<string, string>;
 };
 
-type ProjectGroup = {
+export type ProjectGroup = {
   name: string;
-  description: string;
+  chapter: string;
   projects: Project[];
 };
+
+const boards: BoardDesign[] = [
+  {
+    title: "CM5 Driver Display Board",
+    slug: "cm5",
+    cover: cm5,
+    board: { src: "/cm5-board.glb" },
+    context: "2025 · Longhorn Racing Solar",
+    paragraphs: [
+      "The driver display in Longhorn Racing’s solar car runs on a Raspberry Pi Compute Module 5, and I designed the board it plugs into. It has a 5A buck to get the car’s 24V down to 5V, plus power protection for reverse polarity, reverse current, overvoltage, undervoltage and overcurrent.",
+      "It uses CAN-to-SPI translation to talk to the car, USB 3.0 for the cameras and HDMI for the display.",
+      "It runs a custom Yocto build for our car’s dashboard, which shows the speedometer, car info, faults, cameras and so on.",
+      "Shoutout to Frank and Akshay for helping out with this one.",
+    ],
+  },
+  {
+    title: "V1 Flight Computer",
+    slug: "v1",
+    cover: v1,
+    context: "Longhorn Rocketry Association",
+    board: { src: "/v1-board.glb", zoom: 1.35 },
+    paragraphs: [
+      "V1 is a flight computer built around an STM32F446. It carries an IMU, barometer, magnetometer, GPS and LoRa radio, with flash and a microSD card for storage.",
+      "Credit goes to Anish Agarwal and Aidan Gonzales of the Longhorn Rocketry Association (LRA). Aidan’s a friend from back home and Anish is my roommate, so I work pretty closely with their team as a hardware reviewer, and I helped out with this board along with a few others.",
+    ],
+  },
+  {
+    title: "MIKA",
+    slug: "mika",
+    cover: mika,
+    context: "In progress · Longhorn Racing Solar",
+    board: { src: "/mika-board.glb" },
+    paragraphs: [
+      "Yep, that's my nickname: MIKA apparently stands for Main Informatics and Kontrol Apparatus (not my idea I promise). It’s the direct successor to the CM5 driver display board, and adds Ethernet, an XBee radio and an M.2 PCIe modem.",
+      "Sathvik Yechuri, the VCAT lead after me, is running it, building on the original board and his own earlier designs. It’s still in progress and will go in our next-generation car. I’ve mostly been a reviewer and an extra pair of hands.",
+    ],
+    links: { "Sathvik’s website": "https://www.sathvikyechuri.com/" },
+  },
+];
 
 export const projectGroups: ProjectGroup[] = [
   {
     name: "University",
-    description: "Projects I've made for classes and student organizations.",
+    chapter: "Main Story",
     projects: [
       {
         title: "POV Globe",
+        slug: "pov-globe",
+        date: "2026",
+        subtitle: "Spinning LED display",
+        summary: "A spinning strip of LEDs draws a globe one column at a time.",
+        cover: earth,
         demo: "globe",
-        context: "2026 · 1st place in the embedded lab competition",
+        context: "1st place in the embedded lab competition",
         image: globe,
         video: { label: "Watch the build", href: "https://youtu.be/JPuDUcfGZ3w" },
         paragraphs: [
@@ -59,8 +122,12 @@ export const projectGroups: ProjectGroup[] = [
       },
       {
         title: "Hybrid Ray Tracer",
+        slug: "ray-tracer",
+        date: "Fall 2026",
+        subtitle: "C++ and CUDA",
+        summary: "A renderer that splits the work between the CPU and GPU.",
         demo: "ray-tracer",
-        context: "Fall 2026 · ECE 379K",
+        context: "ECE 379K",
         image: rayTracer,
         paragraphs: [
           "This is a ray tracer written in C++ and CUDA that splits the work between the CPU and GPU. The CPU gets the scene ready across all of its cores, then the GPU traces every pixel at once.",
@@ -73,50 +140,36 @@ export const projectGroups: ProjectGroup[] = [
         },
       },
       {
-        title: "CM5 Driver Display Board",
-        board: { src: "/cm5-board.glb" },
-        context: "2025 · Longhorn Racing Solar",
-        paragraphs: [
-          "The driver display in Longhorn Racing’s solar car runs on a Raspberry Pi Compute Module 5, and I designed the board it plugs into. It has a 5A buck to get the car’s 24V down to 5V, plus power protection for reverse polarity, reverse current, overvoltage, undervoltage and overcurrent.",
-          "It uses CAN-to-SPI translation to talk to the car, USB 3.0 for the cameras and HDMI for the display.",
-          "It runs a custom Yocto build for our car’s dashboard, which shows the speedometer, car info, faults, cameras and so on.",
-          "Shoutout to Frank and Akshay for helping out with this one.",
-        ],
-      },
-      {
-        title: "V1",
-        intro: "These are some other boards I’ve had a hand in.",
-        short: true,
-        context: "Flight computer · Longhorn Rocketry Association",
-        board: { src: "/v1-board.glb", zoom: 1.35 },
-        paragraphs: [
-          "V1 is a flight computer built around an STM32F446. It carries an IMU, barometer, magnetometer, GPS and LoRa radio, with flash and a microSD card for storage.",
-          "Credit goes to Anish Agarwal and Aidan Gonzales of the Longhorn Rocketry Association (LRA). Aidan’s a friend from back home and Anish is my roommate, so I work pretty closely with their team as a hardware reviewer, and I helped out with this board along with a few others.",
-        ],
-      },
-      {
-        title: "MIKA",
-        short: true,
-        context: "In progress · Longhorn Racing Solar",
-        board: { src: "/mika-board.glb" },
-        paragraphs: [
-          "Yep, that's my nickname: MIKA apparently stands for Main Informatics and Kontrol Apparatus (not my idea I promise). It’s the direct successor to the CM5 board above, and adds Ethernet, an XBee radio and an M.2 PCIe modem.",
-          "Sathvik Yechuri, the VCAT lead after me, is running it, building on the original board and his own earlier designs. It’s still in progress and will go in our next-generation car. I’ve mostly been a reviewer and an extra pair of hands.",
-        ],
-        links: { "Sathvik’s website": "https://www.sathvikyechuri.com/" },
+        title: "PCB Design",
+        slug: "pcbs",
+        date: "2025–2026",
+        subtitle: "CM5 · V1 · MIKA",
+        summary: "Three boards for a solar car and a rocket, all in 3D.",
+        boards,
+        paragraphs: [],
       },
       {
         title: "VLSI",
+        slug: "vlsi",
+        date: "Fall 2026",
+        subtitle: "45 nm chip design",
+        summary: "Three chip design labs, from transistors to a TinyML accelerator.",
+        cover: layout,
         demo: "vlsi",
-        context: "Fall 2026 · ECE 460R",
+        context: "ECE 460R",
         paragraphs: [
           "These are the three labs from my VLSI class, all in a 45 nm process. They went from drawing individual transistors, to building an ALU out of gates, to connecting an accelerator to a processor.",
         ],
       },
       {
         title: "PASS//FAIL",
+        slug: "pass-fail",
+        date: "April 2024",
+        subtitle: "Embedded arcade game",
+        summary: "A bullet hell game for a microcontroller. Play it here.",
+        cover: battle,
         demo: "pass-fail",
-        context: "April 2024 · ECE 319K · 1st in class, 5th overall",
+        context: "ECE 319K · 1st in class, 5th overall",
         image: game,
         video: { label: "Watch gameplay", href: "https://www.youtube.com/watch?v=lAslunfPq5c" },
         paragraphs: [
@@ -128,15 +181,28 @@ export const projectGroups: ProjectGroup[] = [
           GitHub: "https://github.com/Mikail-Sadic-UT/ECE-319K-Labs/tree/main/Lab9",
         },
       },
+      {
+        title: "EMG Robotic Arm",
+        slug: "emg-arm",
+        date: "2026–Present",
+        subtitle: "Coming soon",
+        summary: "An arm controlled by muscle signals. Coming soon.",
+        paragraphs: [
+          "My team is working on a robotic arm controlled by electrical signals from our muscles. We’re using electromyography (EMG) to pick up those signals and turn them into movement.",
+        ],
+      },
     ],
   },
   {
     name: "Internships",
-    description: "Board emulation at IBM and underwater audio streaming at Applied Research Labs.",
+    chapter: "DLC",
     projects: [
       {
         title: "P12 BMC Board Emulation",
-        context: "Summer 2026 · IBM · Firmware",
+        slug: "p12-bmc",
+        date: "Summer 2026",
+        subtitle: "IBM · Firmware",
+        summary: "Booting and debugging IBM’s POWER12 firmware in QEMU.",
         paragraphs: [
           "The BMC is a small computer inside a server that looks after the rest of it. It handles things like power, temperatures and starting up the main processors. At IBM I got the one for POWER12 running in QEMU, which pretends to be the hardware in software, so the firmware can be booted and debugged without a real board.",
           "The team already had a simulator for this, but booting and debugging in QEMU turned out a lot faster. A lot of the job was building the firmware with Yocto, booting it, seeing where it got stuck, and working out whether the problem was in the firmware, the kernel or the emulated hardware.",
@@ -181,7 +247,10 @@ export const projectGroups: ProjectGroup[] = [
       },
       {
         title: "Underwater Acoustic Livestream",
-        context: "2025 – 2026 · Applied Research Labs",
+        slug: "acoustic-livestream",
+        date: "2025–2026",
+        subtitle: "Applied Research Labs",
+        summary: "A pair of wireless recorders that helped us locate sounds in Lake Travis.",
         image: aclNode,
         paragraphs: [
           "Underwater recorders usually get dropped off and picked up months later, and nobody hears anything until then. We built ones that stream live from anywhere with a view of the sky. Each one has four underwater microphones, runs on solar and battery power, and sends its audio to a cloud server over Starlink.",
@@ -232,54 +301,51 @@ export const projectGroups: ProjectGroup[] = [
   },
   {
     name: "Personal",
-    description: "A VR-controlled RC car, this website, and a collection of arrangements, recordings, and original music.",
+    chapter: "Side Quests",
     projects: [
       {
         title: "FPV RC Car",
-        context: "2024 · Basement Builders Club",
+        slug: "fpv-rc-car",
+        date: "2024",
+        subtitle: "Basement Builders Club",
+        summary: "An RC car prototype with a live camera feed and a steering wheel in VR.",
         paragraphs: [
-          "A few friends and I started prototyping an RC car you could drive in VR. The idea was to steer with a virtual wheel while watching live video from the car’s camera. The project involved custom CAD models and PCBs, embedded C firmware, and VR controls in Unity and C#.",
+          "I got a few friends together to see if we could drive an RC car in VR. The idea was to put a camera on the car and steer with a virtual wheel while looking out through the windshield.",
+          "We wanted to build as much of it ourselves as we could. We prototyped the mechanical parts and PCBs, wrote the firmware in C and worked on the VR controls in Unity with C#.",
         ],
         links: { GitHub: "https://github.com/Basement-Builders-Club" },
       },
       {
         title: "Portfolio Website",
-        context: "Started January 2024",
-        paragraphs: ["The first version of this portfolio was one of my earliest engineering projects. I built it with Next.js, React, HTML, and CSS."],
+        slug: "portfolio",
+        date: "Jan 2024–Present",
+        subtitle: "Next.js and React",
+        summary: "How this site grew from one of my first projects into a place to try the others.",
+        paragraphs: [
+          "I started this site so I’d have somewhere to put my projects. At the time, the website itself was one of my first big projects.",
+          "The original was built with Next.js and React. This version still uses both, but now you can do things like flip a PCB over to see the routing or play PASS//FAIL right here in the browser.",
+        ],
         links: { GitHub: "https://github.com/Mikail-Sadic-UT/Portfolio-Website" },
       },
       {
-        title: "Sheet Music",
-        context: "Arrangements",
-        paragraphs: ["These arrangements started as a way to study how the different parts of songs I liked fit together. Both scores are linked below, with recordings on MuseScore."],
-        links: {
-          "Score 1": "https://drive.google.com/file/d/1giSplN0qk6hIXWgs7Ko7nNWbwRsKBKDh/preview",
-          "Score 2": "https://drive.google.com/file/d/1eiKmMs6nFXgGLW19w0vjJMv4vssDkNWs/preview",
-          MuseScore: "https://musescore.com/user/31952355",
-        },
-      },
-      {
-        title: "Electronic Compositions",
-        context: "FL Studio",
+        title: "Music",
+        slug: "music",
+        date: "2023–2024",
+        subtitle: "Compositions and saxophone",
+        summary: "Tracks I made in FL Studio, sheet music and saxophone performances.",
+        cover: waveform,
+        demo: "music",
         paragraphs: [
-          "Return was the most involved of the three pieces. I spent most of the time working out the chord progressions, orchestration, and mix in FL Studio.",
-          "Absense takes some inspiration from C418’s music. The slower tempo gave me room to try chords I wouldn’t normally use.",
-          "Cut uses a release-cut piano for almost the entire piece. The way each note cuts off gives it that glitchy sound.",
+          "I grew up playing sax in school band. In high school I started arranging songs I liked to figure out how the parts fit together. Eventually I tried writing some of my own in FL Studio.",
         ],
-        links: {
-          "Play Return": "https://drive.google.com/file/d/10Uh9OkBTE4xvArhpdp3FbxecaT_pfBig/preview",
-          "Play Absense": "https://drive.google.com/file/d/15NPBj_4fa6odwIqPd7iHiJlNhhI3cBBg/preview",
-          "Play Cut": "https://drive.google.com/file/d/1ID8F2l48sW5xD2XyrmN4VZ-HOhsQjcDa/preview",
-        },
       },
       {
-        title: "Saxophone Performances",
-        context: "Seattle and Austin",
-        paragraphs: ["Two performances from the Western International Band Clinic in Seattle and the UT Saxophone Ensemble in Austin. I’m playing bari sax on the far right in the first video and on the far left for Holst’s Jupiter."],
-        links: {
-          "Watch WIBC": "https://youtu.be/qJL3ZRxNpnE?t=450",
-          "Watch Jupiter": "https://drive.google.com/file/d/1Lsxy2UBw7-k_vzwtfRezsLpMWbwdEYAQ/view?usp=sharing",
-        },
+        title: "Nixie Divergence Meter",
+        slug: "nixie-divergence-meter",
+        planned: true,
+        subtitle: "Planned",
+        summary: "Planned.",
+        paragraphs: [],
       },
     ],
   },

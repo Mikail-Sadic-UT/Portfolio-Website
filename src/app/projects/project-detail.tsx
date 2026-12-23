@@ -1,0 +1,77 @@
+import Image from "next/image";
+import { BoardModel } from "./board-model";
+import { GlobeDemo } from "./globe-demo";
+import { Music } from "./music";
+import { PassFail } from "./pass-fail";
+import { ProjectSections } from "./project-sections";
+import { RayTracerDemo } from "./ray-tracer-demo";
+import { VlsiLabs } from "./vlsi-labs";
+import type { Project } from "./data";
+
+function ProjectLinks({ video, links }: Pick<Project, "video" | "links">) {
+  if (!video && !links) return null;
+  return (
+    <div className="project-links">
+      {video && (
+        <a href={video.href} target="_blank" rel="noopener noreferrer">
+          {video.label} <span aria-hidden="true">↗</span>
+        </a>
+      )}
+      {Object.entries(links ?? {}).map(([label, href]) => (
+        <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+          {label} <span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+export function ProjectDetail({ project }: { project: Project }) {
+  const { boards, date, image, video, demo, sections: parts } = project;
+  const [design, ...extras] = boards ?? [];
+  const { title, paragraphs, links } = design ?? project;
+  return (
+    <>
+      <div className="project" id={design && `board-${design.slug}`} data-demo={demo} data-sections={parts ? "" : undefined}>
+        <div>
+          <h2 id="page-title">{title}</h2>
+          <p className="project-context">{design ? design.context : `${date} · ${project.context ?? project.subtitle}`}</p>
+          {paragraphs.map(text => <p key={text}>{text}</p>)}
+          <ProjectLinks video={video} links={links} />
+        </div>
+        {design && <BoardModel title={title} {...design.board} />}
+        {image && (
+          <a className={video ? "project-video" : undefined} href={video?.href ?? image.src}
+            target="_blank" rel="noopener noreferrer"
+            aria-label={video ? `${video.label} for ${title} on YouTube` : `View full-size image of ${title}`}>
+            <Image src={image} alt={title}
+              sizes={video ? "(max-width: 540px) 90vw, (max-width: 900px) 480px, 35vw" : "(max-width: 900px) 85vw, 30vw"} />
+            {video && <span className="project-play" aria-hidden="true">▶</span>}
+          </a>
+        )}
+      </div>
+      {extras.length > 0 && (
+        <section className="board-extras">
+          <h3>Other boards I helped with</h3>
+          <div className="board-pair">
+            {extras.map(board => (
+              <section key={board.slug} id={`board-${board.slug}`}>
+                <h4>{board.title}</h4>
+                <BoardModel title={board.title} {...board.board} />
+                <p className="project-context">{board.context}</p>
+                {board.paragraphs.map(text => <p key={text}>{text}</p>)}
+                <ProjectLinks links={board.links} />
+              </section>
+            ))}
+          </div>
+        </section>
+      )}
+      {parts && <ProjectSections sections={parts} />}
+      {demo === "globe" && <GlobeDemo />}
+      {demo === "pass-fail" && <PassFail />}
+      {demo === "ray-tracer" && <RayTracerDemo />}
+      {demo === "vlsi" && <VlsiLabs />}
+      {demo === "music" && <Music />}
+    </>
+  );
+}

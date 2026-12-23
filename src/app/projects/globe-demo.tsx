@@ -129,12 +129,14 @@ function Scan() {
 export function GlobeDemo() {
   return (
     <>
-      <Scan />
-      <div className={styles.demo}>
-        <h4>The full assembly</h4>
-        <p>This is the CAD model of the whole globe. Electronics are located inside of the base. Credit to Jett Vanbrocklin for carrying the mechanical side of this project.</p>
-        <div className={styles.model}>
-          <BoardModel title="the POV Globe assembly" src="/pov-globe.glb" zoom={.92} />
+      <div className={styles.pair}>
+        <Scan />
+        <div className={styles.demo}>
+          <h4>The full assembly</h4>
+          <p>This is the CAD model of the whole globe. Electronics are located inside of the base. Credit to Jett Vanbrocklin for carrying the mechanical side of this project.</p>
+          <div className={styles.model}>
+            <BoardModel title="the POV Globe assembly" src="/pov-globe.glb" zoom={.92} />
+          </div>
         </div>
       </div>
       <details className={styles.details}>

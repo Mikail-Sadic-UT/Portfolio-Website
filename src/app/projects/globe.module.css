@@ -7,6 +7,20 @@
   margin: 0;
 }
 .demo p, .details p { max-width: none; margin-top: .7rem; }
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  column-gap: 2rem;
+}
+/* Align the two viewers even when their introductions wrap differently. */
+.pair .demo {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 5;
+  align-items: start;
+}
+.pair .model { grid-row: 3 / -1; }
+.pair .controls { width: 100%; }
 /* The viewer normally sits beside a project's text. Here it takes the full width. */
 .model { --board-shape: 4 / 3; margin-top: 1.25rem; }
 .model > div { width: 100%; margin-left: 0; }

@@ -1,0 +1,202 @@
+.picker {
+  width: min(100%, 78rem);
+  margin: auto;
+  padding-block: .5rem 1rem;
+}
+.picker h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  font-size: clamp(1.85rem, 3.8cqw, 3.6rem);
+  margin-bottom: clamp(1rem, 2.5svh, 2rem);
+}
+.picker h2::before, .picker h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 65%, transparent));
+}
+.picker h2::after { transform: scaleX(-1); }
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.3svh, 1.5rem);
+}
+.grid:where(:has(> :last-child:is(:nth-child(2), :nth-child(4)))) {
+  max-width: 60rem;
+  margin: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: .45rem;
+  min-height: clamp(11rem, 23svh, 15rem);
+  padding: clamp(1rem, 1.6cqw, 1.6rem);
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  color: #f4eee2;
+  background: #101013;
+  text-decoration: none;
+  scroll-margin-block: 1rem;
+  animation: deal .46s var(--ease) backwards;
+  transition: border-color .3s, box-shadow .3s;
+}
+.card[aria-disabled="true"] {
+  cursor: default;
+  background: color-mix(in srgb, var(--accent) 5%, #101013);
+}
+@keyframes deal {
+  from { opacity: 0; transform: translateY(1rem); }
+}
+.art, .card::before, .card::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.art {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  container-type: inline-size;
+  background: radial-gradient(ellipse at top, #37332e, #100f0f);
+  filter: saturate(.68) brightness(.8);
+  transition: filter .38s;
+}
+.art img { object-fit: cover; transition: transform .7s var(--ease); }
+.card::before {
+  content: "";
+  z-index: 0;
+  background: linear-gradient(0deg, #070709, #09090cec 17%, #09090c99 39%, transparent 65%, #070709b8);
+}
+.date {
+  position: relative;
+  margin-bottom: auto;
+  color: #f4eee2;
+  font: .75rem/1.3 var(--font-code), monospace;
+  text-shadow: 0 1px 4px #000, 0 0 8px #000;
+}
+.title, .subtitle { position: relative; text-shadow: 0 1px 5px #000; }
+.title { font-size: clamp(1.45rem, 1.95cqw, 2rem); line-height: 1.06; }
+.subtitle { font: .78rem/1.35 var(--font-code), monospace; color: #e2dccf; }
+.marker {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  background: #0a0a0bd9;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity .25s;
+}
+.marker i {
+  width: .65rem;
+  height: .65rem;
+  transform: rotate(45deg);
+  border: 1px solid var(--highlight);
+  background: var(--highlight) content-box;
+  padding: 2px;
+}
+.card::after {
+  content: "";
+  z-index: 1;
+  inset: -5px;
+  border: 2px solid var(--accent);
+  mask: linear-gradient(90deg, black 13px, transparent 13px calc(100% - 13px), black 0),
+    linear-gradient(black 13px, transparent 13px calc(100% - 13px), black 0);
+  mask-composite: intersect;
+  opacity: 0;
+  transition: opacity .25s, transform .32s var(--ease);
+  transform: scale(1.035);
+}
+.card:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 25px color-mix(in srgb, var(--glow) 16%, transparent);
+}
+.card:focus::after, .card:focus .marker { opacity: 1; transform: none; }
+.card:focus .art { filter: none; }
+.card:focus img { transform: scale(1.05); }
+.card:focus .subtitle { color: var(--highlight); }
+@media (forced-colors: active) {
+  .card:focus { outline: 2px solid Highlight; }
+}
+
+/* Artwork from the demos and the site's own title screen. */
+.art[data-art="pcbs"] { grid-template-columns: repeat(3, 1fr); }
+.board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform: skewX(-12deg);
+  border-right: 1px solid #101013;
+}
+.board img { transform: skewX(12deg) scale(1.45); }
+.card:focus .board img { transform: skewX(12deg) scale(1.55); }
+.art[data-art="emg-arm"] {
+  background: repeating-linear-gradient(0deg, #a3f0db12 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at center, #20433d, #07100f);
+}
+.art[data-art="emg-arm"] span {
+  font: 18cqw var(--font-code), monospace;
+  letter-spacing: .16em;
+  padding-left: .16em;
+  color: #94d0bb;
+  text-shadow: 0 0 18px #5dd3a95c;
+  translate: 0 -30%;
+}
+.art[data-art="pov-globe"] {
+  background: radial-gradient(ellipse, #103552, #040913 75%);
+}
+.art[data-art="pov-globe"] img {
+  image-rendering: pixelated;
+  mask: radial-gradient(circle, black 44%, transparent 65%) 0 0 / 5px 5px;
+}
+.art[data-art="pass-fail"] img { image-rendering: pixelated; object-position: 50% 67%; }
+.art[data-art="music"] img { object-fit: contain; translate: 0 -14%; }
+.art[data-art="p12-bmc"] { background: radial-gradient(ellipse at top, #194783, #071122); }
+.art[data-art="p12-bmc"] span {
+  font: 900 17cqw Arial, sans-serif;
+  color: #bddfff;
+  mask: repeating-linear-gradient(black 0 5px, transparent 5px 8px);
+  translate: 0 -30%;
+}
+.art[data-art="portfolio"] {
+  background: linear-gradient(#16130d66, #100e0bd9), url("/stone.webp") center / cover;
+}
+.art[data-art="portfolio"] span {
+  font-size: 12cqw;
+  font-variant: small-caps;
+  letter-spacing: .08em;
+  padding-bottom: 4cqw;
+  border-bottom: 1px solid var(--highlight);
+  translate: 0 -32%;
+}
+.art[data-art="fpv-rc-car"] {
+  background: linear-gradient(125deg, #19130d 15%, transparent 90%),
+    repeating-conic-gradient(#bfa786 0 25%, #251e1b 0 50%) center / 4rem 4rem;
+}
+.art[data-art="fpv-rc-car"]::after {
+  content: "";
+  position: absolute;
+  inset: -50% 45% -50% 44%;
+  transform: skew(-32deg);
+  background: #bb4528;
+  border-right: .45rem solid #f2c79b;
+}
+@container (max-width: 1000px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 620px) {
+  .picker .grid { grid-template-columns: minmax(0, 1fr); }
+  .card { min-height: clamp(10rem, 48cqw, 14rem); }
+}
