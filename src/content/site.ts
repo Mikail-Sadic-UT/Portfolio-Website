@@ -26,11 +26,11 @@ export const about = [
       },
       {
         title: "What I like to build",
-        text: "Most of my projects involve both circuit design and embedded software. A recent example is the spinning LED globe we built for our embedded systems lab. My team is currently working on a robotic arm controlled by electrical signals from muscles (EMG).",
+        text: "What I enjoy most is building a project from the ground up, from circuitry to software. A recent example is the spinning LED globe we built for our embedded systems lab, and my team is currently working on a robotic arm controlled by electrical signals from muscles as our senior design project.",
       },
       {
         title: "Music",
-        text: "I play sax with UT’s Saxophone Ensemble and write music in FL Studio. The Personal section includes a few arrangements, compositions, and performances.",
+        text: "I play sax with UT’s Saxophone Ensemble and enjoy creating music. The Personal section includes a few arrangements, compositions, and performances.",
       },
     ],
   },
@@ -47,7 +47,7 @@ export const about = [
       },
       {
         title: "Longhorn Racing Solar",
-        text: "As lead of the vehicle controls and telemetry team, I designed multilayer PCBs and wrote STM32 firmware for our solar car. I also helped teammates test their boards and get them communicating over CAN.",
+        text: "As lead of the vehicle controls and telemetry team, I designed multilayer PCBs and wrote STM32 firmware for our solar car. I also helped teammates build and test their boards.",
       },
     ],
   },

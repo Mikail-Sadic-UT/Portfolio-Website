@@ -15,8 +15,8 @@ export const passFail: Project = {
   video: { label: "Watch gameplay", href: "https://www.youtube.com/watch?v=lAslunfPq5c" },
   paragraphs: [
     "PASS//FAIL was the game I made with Joshua Koshy for the ECE 319K final project. The premise is that the professor has flown off with the answer key. Getting it means surviving six phases of a bullet hell boss fight.",
-    "The game runs on a TI Cortex-M0+ microcontroller. Keeping it smooth with dozens of bullets on screen took some work. The game and its drivers came to over 1,800 lines of C, and we used feedback from playtesting to tune the controls and difficulty.",
-    "The demo below was ported to the browser directly from the original C source with help from AI. Try it below, it'll save your highscore locally.",
+    "The game runs on a TI Cortex-M0+ microcontroller. Keeping it smooth with dozens of bullets on screen took some work. The game and its drivers came to over 1,800 lines of C (in the before times), and I used a lot of feedback from playtesting to tune the controls and difficulty.",
+    "The demo below was ported to the browser directly from the original C source with help from AI. Give it a try, it’ll save your high score locally.",
   ],
   links: {
     GitHub: "https://github.com/Mikail-Sadic-UT/ECE-319K-Labs/tree/main/Lab9",
@@ -34,7 +34,7 @@ export const passFail: Project = {
         title: "Six phases, three attacks",
         paragraphs: [
           "The first few shots go straight toward your position. As the boss loses health, it mixes in three-shot spreads and rings of 16 bullets. Each attack has its own timer. Below roughly 10% health the other attacks stop, and a new ring goes out every 11 ticks.",
-          "Warp recharges about every five seconds. You can jump through a ring, but you still have to land somewhere safe. Each hit on the boss earns one point, plus up to three bonus points for unused pauses. A perfect No hit run scores 100.",
+          "Warp recharges about every five seconds. You can jump through a ring, but you still have to land somewhere safe. Each hit on the boss earns one point, plus up to three bonus points for unused pauses. A perfect no-hit run scores 100.",
         ],
       },
       {

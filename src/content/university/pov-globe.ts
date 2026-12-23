@@ -34,7 +34,7 @@ export const povGlobe: Project = {
       {
         title: "Why there are 143 LEDs",
         paragraphs: [
-          "The blade originally had 144 SK9822 LEDs, 72 on each side. One near the hub broke, so we removed it and left the matching LED on the other side off. That left 143 LEDs in the chain and 71 usable positions per side.",
+          "The blade originally had 144 SK9822 LEDs, 72 on each side. One near the hub broke the night before the showcase, at like 2 a.m. It was the first LED in the line, so none of them worked, which definitely had us freaking out. We removed it and left the matching LED on the other side off. That left 143 LEDs in the chain and 71 usable positions per side.",
           "The two sides of the blade display opposite sides of the map. When one shows column 12, the other shows column 82. Since the strip doubles back at the tip, the Python conversion script reverses the pixel order on one side to keep the image upright.",
         ],
       },

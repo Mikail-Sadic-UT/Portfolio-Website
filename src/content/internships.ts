@@ -13,9 +13,9 @@ export const internships: ProjectGroup = {
       subtitle: "IBM · Firmware",
       summary: "Booting and debugging IBM’s POWER12 firmware in QEMU.",
       paragraphs: [
-        "The BMC is a small computer inside a server that looks after the rest of it. It handles things like power, temperatures and starting up the main processors. At IBM I got the one for POWER12 running in QEMU, which pretends to be the hardware in software, so the firmware can be booted and debugged without a real board.",
-        "The team already had a simulator for this, but booting and debugging in QEMU turned out a lot faster. A lot of the job was building the firmware with Yocto, booting it, seeing where it got stuck, and working out whether the problem was in the firmware, the kernel or the emulated hardware.",
-        "I added the pieces that were missing, like the storage controller, the power sequencer and the link to the main processors, until it booted all the way to a login prompt.",
+        "The BMC is a small computer inside a server that looks after the rest of it. It handles things like power, temps and starting up the main processors. At IBM I got the one for POWER12 running in QEMU, which pretends to be the hardware in software, so the firmware can be booted and debugged without a real board.",
+        "The team already had a simulator for this, but booting and debugging in QEMU would turn out to be a lot faster. A lot of the job was building the firmware with Yocto, booting it, seeing where it got stuck, and working out whether the problem was in the firmware, the kernel or the emulated hardware.",
+        "I added the pieces that were missing, like the storage controller, the power sequencer and the link to the main processors, until it booted all the way to a login prompt and reached the state [BMC Ready] on its own.",
       ],
       links: {
         "Patch series": "https://lore.kernel.org/qemu-devel/20260813193040.669533-1-mikail.sadic@ibm.com/",
@@ -26,7 +26,7 @@ export const internships: ProjectGroup = {
           title: "Getting it to boot",
           paragraphs: [
             "The bug that got me early on was just getting the thing to boot. The kernel would start up fine, but right around when it handed off to user space, where you’d normally see all the [ OK ] messages scroll by, everything slowed to a crawl and it never reached a login prompt.",
-            "I had a feeling it was an interrupt problem, but no proof. Then I noticed that each console message was taking almost exactly 10.24 seconds. A number that consistent looked like a timeout, as if the console was waiting on an interrupt that never came and only moved on once it gave up.",
+            "I had a feeling it was an interrupt problem, but no proof. Then I noticed that each console message was taking almost exactly 10.24 seconds. A number that consistent looked like a power-of-two timeout, as if the console was waiting on an interrupt that never came and only moved on once it gave up.",
             "That led me to a bug in the kernel’s interrupt driver for the BMC chip. The chip has two kinds of interrupt controller. One gives each device its own line, and the other shares a single line between up to 32 of them. The driver only really handled the shared kind, and used that same code for both.",
             "It was already fixed in the 6.18 kernel, which handles the two separately. The move to that was in the works anyway, so I did the update myself and built everything else on top of it.",
           ],
@@ -59,21 +59,22 @@ export const internships: ProjectGroup = {
       slug: "acoustic-livestream",
       date: "2025–2026",
       subtitle: "Applied Research Labs",
-      summary: "A pair of wireless recorders that helped us locate sounds in Lake Travis.",
+      summary: "A pair of wireless recorders that helped us locate sounds in Lake Travis & beyond.",
       image: aclNode,
       paragraphs: [
         "Underwater recorders usually get dropped off and picked up months later, and nobody hears anything until then. We built ones that stream live from anywhere with a view of the sky. Each one has four underwater microphones, runs on solar and battery power, and sends its audio to a cloud server over Starlink.",
         "I mainly worked on the whole recording system, so everything on the recorders and the server. I set up the architecture, put the parts together, wrote the code and got it all running.",
-        "Rob Taylor was my manager and mentor, and did most of the data and analysis side. Chandana Dubakula was my apprentice and helped a lot with the scripts, code and ideas. Mike Lee wrote the basics of the recording code, which gave me a good foundation to work from. Thomas Jerome helped Rob with the data and pitched in wherever we needed it.",
+        "Rob Taylor was my manager and mentor, and did most of the data and analysis side, along with the early project setup. Chandana Dubakula was my apprentice and helped a lot with the scripts, code and ideas. Mike Lee wrote the basics of the recording code, which gave me a good foundation to work from. Thomas Jerome helped Rob with the data and pitched good ideas.",
         "We’ve written it up as a paper and are working on publishing it in the IEEE Journal of Oceanic Engineering.",
+        "After the internship I continued working on it part-time, upgrading it to be more powerful and useful going forward. More on that below.",
       ],
       sections: [
         {
           title: "The pipeline",
           paragraphs: [
             "On each recorder, a mini PC runs Python code that collects the audio, timestamps it and queues it up to send. Every five seconds, another 2 MB chunk goes out over Starlink. The server turns those into WAV files and puts them on a website, where we can check on the recorders and grab the audio.",
-            "It’s all on a private network, so we can start and stop recordings or push new code without driving out to the recorder.",
-            "Power was the other big thing to plan around. Each recorder uses about 30 W, and roughly 25 W of that is just the Starlink dish. On a sunny day, two solar panels about break even.",
+            "It’s all on a private network, through the Tailscale VPN, so it’s secure, and we can start and stop recordings or push new code without driving out to the recorder.",
+            "Power was the other big thing to plan around. Everything is running on batteries, and extended periods of low sunlight or high power usage would make the project, well, not very useful. Each recorder uses about 30 W, and roughly 25 W of that is just the Starlink dish. On a sunny day, two solar panels about break even. We were able to optimize it so that, barring a long stretch of low sunlight, the system could run indefinitely.",
           ],
           diagram: "acl",
         },
@@ -81,14 +82,14 @@ export const internships: ProjectGroup = {
           title: "Keeping the clocks together",
           paragraphs: [
             "To work out where a sound came from, you compare when it reached each recorder. Sound covers about 15 m of water in 10 ms, so even a small clock error throws the answer off, and normal computer clocks can drift by over a second a day.",
-            "We fixed that with GPS. The Starlink dish gives each mini PC the time to within about 10 ms, and a GPS clock drives the audio sampling directly and starts each recording right on the second. That keeps the two recorders within 20 µs of each other, which is a single audio sample.",
-            "To check it, we put a microphone from each recorder side by side on the pavement and clanked a piece of metal next to them. The sound showed up at the same moment in both streams.",
+            "We fixed that with GPS. The Starlink dish gives each mini PC the time to within about 10 ms, and a GPS clock drives the audio sampling directly and starts each recording right on the second. That keeps the two recorders within 20 µs of each other, which is a single audio sample. (It’s probably even closer, but we never tested it, since anything smaller than one sample would be undetectable.)",
+            "To check it, we put a microphone from each recorder side by side on the pavement and clanked a piece of metal next to them. The sound showed up at the same moment in both streams even though both nodes were completely disconnected from each other and streaming/timestamping what they heard.",
           ],
         },
         {
           title: "Lake Travis test",
           paragraphs: [
-            "For the real test, we put the recorders on two barges on Lake Travis, about 170 m apart, and played a sound underwater. Using only the streamed audio, we located it to within about 2 m.",
+            "For the real test, we put the recorders on two barges on Lake Travis, about 170 m apart, and played a sound underwater. Using only the streamed audio, we were able to locate it to within about 2 m.",
           ],
           figure: {
             image: aclLocalization,
@@ -102,6 +103,7 @@ export const internships: ProjectGroup = {
             "After my internship, I got called back to help use the system to record a SpaceX launch. The idea was to get time-aligned recordings of how the sound travels through the ground, water and air, and what effect it has on the environment.",
             "I spent Fridays in spring 2026 getting it ready. We added another recorder, and went from just hydrophones to also using a microphone for the air and a geophone, which picks up vibrations in the ground. I also made the code more robust, added features, and added cameras that could record and livestream alongside the audio.",
             "The launch was in the middle of the fall semester. The team went down to South Padre to set everything up, and I joined for the last couple of days to fix some last-minute bugs before liftoff. It all came together pretty well.",
+            // TODO: add more about the launch once I have access to the presentation.
           ],
         },
       ],

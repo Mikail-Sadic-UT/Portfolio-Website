@@ -27,7 +27,7 @@ export const labs: Lab[] = [
     alt: "Layout of the 4-bit memory cell with rulers, 6.98 µm long and 0.965 µm tall",
     wide: true,
     paragraphs: [
-      "For the first lab I drew a 4-bit memory cell by hand, transistor by transistor. The goal was to make it as small as possible without breaking any of the spacing rules. I laid out two bits so they could share as much as possible, then mirrored them to get all four. It ended up at 6.98 × 0.965 µm.",
+      "For the first lab I drew a 4-bit memory cell by hand, transistor by transistor. The goal was to make it as small as possible without breaking any of the spacing rules. I laid out two bits so they could share as much as possible, then mirrored them to get all four. It ended up at 6.98 × 0.965 µm (top 5% of the class in a competition for the smallest area).",
       "After that I simulated the slowest path through a 1K memory, with the wire delays included. That read took 0.389 ns.",
     ],
   },
