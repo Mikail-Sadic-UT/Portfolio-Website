@@ -293,7 +293,7 @@ export default function Home() {
           </>
         ) : (
           <nav ref={menu} aria-label={section?.name ?? "Main menu"}>
-            <div key={section?.name ?? "home"} className="panel">
+            <div key={section?.name ?? "home"} className={section ? "panel section-menu" : "panel"}>
               {section && <h2 aria-live="polite">{section.name}</h2>}
               {settings ? (
                 <SettingsMenu active={active} onSelect={selectItem} />

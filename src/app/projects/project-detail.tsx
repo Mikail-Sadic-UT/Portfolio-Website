@@ -30,12 +30,13 @@ export function ProjectDetail({ project }: { project: Project }) {
   const { boards, date, image, video, demo, sections: parts } = project;
   const [design, ...extras] = boards ?? [];
   const { title, paragraphs, links } = design ?? project;
+  const context = design?.context ?? [date, project.context ?? project.subtitle].filter(Boolean).join(" · ");
   return (
     <>
       <div className="project" id={design && `board-${design.slug}`} data-demo={demo} data-sections={parts ? "" : undefined}>
         <div>
           <h2 id="page-title">{title}</h2>
-          <p className="project-context">{design ? design.context : `${date} · ${project.context ?? project.subtitle}`}</p>
+          <p className="project-context">{context}</p>
           {paragraphs.map(text => <p key={text}>{text}</p>)}
           <ProjectLinks video={video} links={links} />
         </div>

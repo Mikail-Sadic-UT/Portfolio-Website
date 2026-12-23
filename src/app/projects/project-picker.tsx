@@ -14,7 +14,6 @@ function Cover({ project }: { project: Project }) {
           <Image src={board.cover} alt="" fill sizes="(max-width: 620px) 36vw, 18vw" />
         </span>
       ))}
-      {project.slug === "emg-arm" && <span>EMG</span>}
       {project.slug === "p12-bmc" && <span>POWER12</span>}
       {project.slug === "portfolio" && <span>Mikail Sadic</span>}
     </span>

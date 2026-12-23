@@ -142,18 +142,6 @@
 }
 .board img { transform: skewX(12deg) scale(1.45); }
 .card:focus .board img { transform: skewX(12deg) scale(1.55); }
-.art[data-art="emg-arm"] {
-  background: repeating-linear-gradient(0deg, #a3f0db12 0 1px, transparent 1px 4px),
-    radial-gradient(ellipse at center, #20433d, #07100f);
-}
-.art[data-art="emg-arm"] span {
-  font: 18cqw var(--font-code), monospace;
-  letter-spacing: .16em;
-  padding-left: .16em;
-  color: #94d0bb;
-  text-shadow: 0 0 18px #5dd3a95c;
-  translate: 0 -30%;
-}
 .art[data-art="pov-globe"] {
   background: radial-gradient(ellipse, #103552, #040913 75%);
 }

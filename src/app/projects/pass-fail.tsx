@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Lab9, buttons, movement, readInput, type Button, type Cue, type Screen } from "./pass-fail-engine";
 import { renderLCD } from "./pass-fail-display";
 import styles from "./pass-fail.module.css";
-import project from "./globe.module.css";
+import { ProjectDetails } from "./project-details";
 
 const directions = ["↑", "→", "↓", "←"];
 const actions = ["Pause", "Fire", "Speed", "Warp"];
@@ -306,8 +306,7 @@ export function PassFail() {
   return (
     <>
       <Playfield />
-      <details className={project.details}>
-        <summary>How the game works</summary>
+      <ProjectDetails title="How the game works">
         <h4>One shot at a time</h4>
         <p>The ship aims at the boss automatically, but only one shot can be on screen at a time. Getting closer cuts down the travel time, so you can fire faster. The catch is that touching the boss ends the run, even at full health.</p>
         <h4>Six phases, three attacks</h4>
@@ -317,7 +316,7 @@ export function PassFail() {
         <p>On the original board, a 30 Hz timer interrupt reads both axes of the analog joystick and the buttons, moves the ships and bullets, and checks for collisions. The main loop draws the changes on a 160 × 128 ST7735 LCD. Three LEDs on the board show the last three lives.</p>
         <p>The boss reuses a pool of 64 bullets. To aim a shot, the code divides each component of the direction vector by the sum of the absolute horizontal and vertical distances. That keeps the math in integers and gives the expanding rings their diamond shape.</p>
         <p>The browser version uses the original LCD font, menus, sprites, and sound samples. It runs the game at 30 Hz and shows the three life LEDs above the display.</p>
-      </details>
+      </ProjectDetails>
     </>
   );
 }

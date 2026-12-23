@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { useState } from "react";
+import { ProjectDetails } from "./project-details";
 import shared from "./globe.module.css";
 import styles from "./ray-tracer.module.css";
 
@@ -53,8 +54,7 @@ export function RayTracerDemo() {
   return (
     <>
       <Scenes />
-      <details className={shared.details}>
-        <summary>How the ray tracer works</summary>
+      <ProjectDetails title="How the ray tracer works">
         <h4>Skipping most of the scene</h4>
         <p>Every pixel sends a ray into the scene and keeps the closest thing it hits. Checking a million objects for every ray would take forever, so we group nearby objects into boxes inside bigger boxes, called a bounding volume hierarchy (BVH). If a ray misses a box, it skips everything inside.</p>
         <p>The CPU builds the BVH in parallel with OpenMP. It sorts the objects along a curve that keeps neighbors close together, then builds the tree from that order.</p>
@@ -66,7 +66,7 @@ export function RayTracerDemo() {
         <p>For the million-object scene, the GPU draws a frame 7.7× faster than 72 CPU threads. Count the time to build the BVH and copy it over, and the lead drops to 2.8×. Rendering is only 3.9 ms of the 14.8 ms total, so most of what’s left is preparation on the CPU.</p>
         <p>Profiling with Nsight showed the GPU was mostly waiting around. Capping each thread at 64 registers and using smaller 8 × 16 blocks let more threads stay loaded at once, which cut the render time by about a third.</p>
         <p className={shared.note}>House: “interior (20)” by dasy444 on Sketchfab. Map: “Among Us Map 3D Free” by marcos.driguez on Sketchfab, CC BY 4.0.</p>
-      </details>
+      </ProjectDetails>
     </>
   );
 }

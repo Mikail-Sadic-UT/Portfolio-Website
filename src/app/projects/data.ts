@@ -103,7 +103,7 @@ export const projectGroups: ProjectGroup[] = [
       {
         title: "POV Globe",
         slug: "pov-globe",
-        date: "2026",
+        date: "Spring 2026",
         subtitle: "Spinning LED display",
         summary: "A spinning strip of LEDs draws a globe one column at a time.",
         cover: earth,
@@ -184,6 +184,7 @@ export const projectGroups: ProjectGroup[] = [
       {
         title: "EMG Robotic Arm",
         slug: "emg-arm",
+        planned: true,
         date: "2026–Present",
         subtitle: "Coming soon",
         summary: "An arm controlled by muscle signals. Coming soon.",
@@ -330,7 +331,6 @@ export const projectGroups: ProjectGroup[] = [
       {
         title: "Music",
         slug: "music",
-        date: "2023–2024",
         subtitle: "Compositions and saxophone",
         summary: "Tracks I made in FL Studio, sheet music and saxophone performances.",
         cover: waveform,

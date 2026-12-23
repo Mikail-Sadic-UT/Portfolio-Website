@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { BoardModel } from "./board-model";
+import { ProjectDetails } from "./project-details";
 import earth from "./earth.png";
 import styles from "./globe.module.css";
 
@@ -139,8 +140,7 @@ export function GlobeDemo() {
           </div>
         </div>
       </div>
-      <details className={styles.details}>
-        <summary>How the globe works</summary>
+      <ProjectDetails title="How the globe works">
         <h4>Keeping the image steady</h4>
         <p>If the LEDs update at a fixed rate and the motor slows down, each column appears a little too early. Over several turns, the map starts to drift around the globe.</p>
         <p>A Hall sensor measures the time it takes the motor to make one turn. The TM4C123 uses the gear ratio to calculate the blade’s rotation time and divides it by 140, the number of columns on the physical globe. Timer4A advances the image by one column every 2.57°. At 10 rev/s, that leaves about 714 µs per update.</p>
@@ -154,7 +154,7 @@ export function GlobeDemo() {
         <p>The Earth map uses a palette of 256 colors. Each LED needs just one byte to select a color, which works out to 140 × 143 = 20,020 bytes for one image. Playing a GIF requires room for a second frame so it can load while the first is on display.</p>
         <p>For GIFs, we reduced the palette to 16 colors so two pixels fit in a byte. Each column takes 72 bytes, including half a byte of padding. Two frames come to 20,160 bytes, just 140 bytes more than the original map. The firmware reads the next frame from the SD card and swaps frames at the start of a rotation.</p>
         <a href="https://github.com/Mikail-Sadic-UT/POV-Globe/blob/main/Firmware/src/main_sd.c" target="_blank" rel="noopener noreferrer">Read the firmware ↗</a>
-      </details>
+      </ProjectDetails>
     </>
   );
 }

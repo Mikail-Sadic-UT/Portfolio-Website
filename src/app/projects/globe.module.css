@@ -55,6 +55,33 @@
 .controls button:disabled { opacity: .4; cursor: default; }
 .controls button:enabled:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .demo .note { font-size: .78rem; margin-top: .1rem; }
-.details summary { cursor: pointer; padding-block: .5rem; }
+.details summary { cursor: pointer; padding-block: .5rem; list-style: none; }
+.details summary::-webkit-details-marker { display: none; }
+.details summary::before {
+  content: "";
+  display: inline-block;
+  width: .36em;
+  height: .36em;
+  margin: 0 .6em .14em .08em;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+  transition: transform .25s var(--ease);
+}
+.details[open] summary::before { transform: rotate(135deg); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="Full"] .details::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows .32s var(--ease), opacity .22s ease,
+      content-visibility .32s allow-discrete;
+  }
+  [data-motion="Full"] .details[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .details > div { min-height: 0; overflow: clip; }
+}
 .details h4 { margin-top: 1.6rem; font-size: 1.35rem; }
 .details a { display: inline-block; margin-top: 1rem; font: .9rem var(--font-code), monospace; }
