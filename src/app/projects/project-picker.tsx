@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useLayoutEffect, useRef, type KeyboardEvent } from "react";
 import { Diamond } from "../art";
-import type { Project, ProjectGroup } from "./data";
+import type { Project, ProjectGroup } from "./types";
 import styles from "./project-picker.module.css";
 
 function Cover({ project }: { project: Project }) {

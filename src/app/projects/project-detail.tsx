@@ -1,12 +1,13 @@
 import Image from "next/image";
 import { BoardModel } from "./board-model";
 import { GlobeDemo } from "./globe-demo";
+import { HowItWorks } from "./how-it-works";
 import { Music } from "./music";
 import { PassFail } from "./pass-fail";
 import { ProjectSections } from "./project-sections";
 import { RayTracerDemo } from "./ray-tracer-demo";
 import { VlsiLabs } from "./vlsi-labs";
-import type { Project } from "./data";
+import type { Project } from "./types";
 
 function ProjectLinks({ video, links }: Pick<Project, "video" | "links">) {
   if (!video && !links) return null;
@@ -73,6 +74,7 @@ export function ProjectDetail({ project }: { project: Project }) {
       {demo === "ray-tracer" && <RayTracerDemo />}
       {demo === "vlsi" && <VlsiLabs />}
       {demo === "music" && <Music />}
+      {project.details && <HowItWorks {...project.details} />}
     </>
   );
 }

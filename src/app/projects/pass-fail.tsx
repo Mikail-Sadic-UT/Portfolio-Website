@@ -1,8 +1,8 @@
+import { controls } from "@/content/university/pass-fail";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Lab9, buttons, movement, readInput, type Button, type Cue, type Screen } from "./pass-fail-engine";
 import { renderLCD } from "./pass-fail-display";
 import styles from "./pass-fail.module.css";
-import { ProjectDetails } from "./project-details";
 
 const directions = ["↑", "→", "↓", "←"];
 const actions = ["Pause", "Fire", "Speed", "Warp"];
@@ -32,7 +32,7 @@ const hints: Record<Screen, string> = {
   telang: "Press an arrow to continue",
 };
 
-function Playfield() {
+export function PassFail() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const runtime = useRef<Lab9 | null>(null);
   const held = useRef(new Set<string>());
@@ -297,26 +297,7 @@ function Playfield() {
         </div>
       </div>
       <div id="pass-hint" className={styles.hint} role="status">{powered ? hints[panel.screen] : "Switch on Power to play"}</div>
-      <p id="pass-controls">Click anywhere on the board to use the keyboard. Move with WASD, press the joystick with Space, and use the arrow keys for the four buttons. On touchscreens, drag the stick or tap its center. Esc exits and resets the game.</p>
+      <p id="pass-controls">{controls}</p>
     </div>
-  );
-}
-
-export function PassFail() {
-  return (
-    <>
-      <Playfield />
-      <ProjectDetails title="How the game works">
-        <h4>One shot at a time</h4>
-        <p>The ship aims at the boss automatically, but only one shot can be on screen at a time. Getting closer cuts down the travel time, so you can fire faster. The catch is that touching the boss ends the run, even at full health.</p>
-        <h4>Six phases, three attacks</h4>
-        <p>The first few shots go straight toward your position. As the boss loses health, it mixes in three-shot spreads and rings of 16 bullets. Each attack has its own timer. Below roughly 10% health the other attacks stop, and a new ring goes out every 11 ticks.</p>
-        <p>Warp recharges about every five seconds. You can jump through a ring, but you still have to land somewhere safe. Each hit on the boss earns one point, plus up to three bonus points for unused pauses. A perfect No hit run scores 100.</p>
-        <h4>Running on the MSPM0G3507</h4>
-        <p>On the original board, a 30 Hz timer interrupt reads both axes of the analog joystick and the buttons, moves the ships and bullets, and checks for collisions. The main loop draws the changes on a 160 × 128 ST7735 LCD. Three LEDs on the board show the last three lives.</p>
-        <p>The boss reuses a pool of 64 bullets. To aim a shot, the code divides each component of the direction vector by the sum of the absolute horizontal and vertical distances. That keeps the math in integers and gives the expanding rings their diamond shape.</p>
-        <p>The browser version uses the original LCD font, menus, sprites, and sound samples. It runs the game at 30 Hz and shows the three life LEDs above the display.</p>
-      </ProjectDetails>
-    </>
   );
 }

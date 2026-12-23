@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mikail Sadic’s portfolio
 
-## Getting Started
+## Editing the site
 
-First, run the development server:
+Start in [src/content](src/content). Search that folder for a phrase from the page, or use the links below. The files are TypeScript, but most edits only need the text between quotes.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+| What you want to change | File |
+| --- | --- |
+| Name, tagline, browser description, home menu, About, Contact and résumé link | [site.ts](src/content/site.ts) |
+| University chapter label and card order | [university.ts](src/content/university.ts) |
+| University writeups, demos and dropdowns | [POV Globe](src/content/university/pov-globe.ts) · [Ray Tracer](src/content/university/ray-tracer.ts) · [PCBs](src/content/university/pcbs.ts) · [VLSI](src/content/university/vlsi.ts) · [PASS//FAIL](src/content/university/pass-fail.ts) · [EMG Arm](src/content/university/emg-arm.ts) |
+| IBM and Applied Research Labs, including figures and captions | [internships.ts](src/content/internships.ts) |
+| RC car, website, Nixie meter and Personal card order | [personal.ts](src/content/personal.ts) |
+| Music intro, recordings, scores and performances | [music.ts](src/content/music.ts) |
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Project fields
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `summary` is the sentence under the project title in the category preview.
+- `subtitle` and `date` appear on the card. Omit `date` to hide it. The project page uses `context` if present, otherwise `subtitle`.
+- `paragraphs` is the main writeup. Each quoted string is a separate paragraph. Keep the comma after each entry. Curly quotes like “this” work inside a string.
+- `sections` holds longer writeups. `details` holds the expandable “How it works” text.
+- `planned: true` shows a placeholder card. Remove that line when the page is ready.
+- `slug` is the link address. Keep it stable when renaming a project. Category names also form part of the URL.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+For PCB Design, the first board supplies the main heading and writeup. The others appear below it. Music tracks use separate titles and file paths so you can edit the title freely.
 
-## Learn More
+## Preview and checks
 
-To learn more about Next.js, take a look at the following resources:
+Run `npm.cmd ci` on a fresh checkout, then `npm.cmd run dev`. Open [localhost:3000](http://localhost:3000) and save your edits to see them update. You can open a project directly, for example [POV Globe](http://localhost:3000/#projects/university/pov-globe). Refreshing returns to the home menu.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Before committing, run `npm.cmd run lint`, `npm.cmd run build` and `node --test tests/pass-fail.test.mjs`.

@@ -2,18 +2,17 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowKey, Circuit, Diamond } from "./art";
-import { projectGroups } from "./projects/data";
+import { contacts, name, tagline } from "@/content/site";
 import { ProjectDetail } from "./projects/project-detail";
 import { ProjectPicker } from "./projects/project-picker";
 import { Cracks } from "./cracks";
 import { SettingsMenu } from "./settings-menu";
-import { aboutItems, contacts, projectItems, sections } from "./sections";
+import { aboutItems, projectGroups, projectItems, sections } from "./sections";
 import { ContactPreview } from "./contact-preview";
 import { GlitchText } from "./glitch-text";
 import { Embers } from "./embers";
 import { adjust, options, palettes, qualityLevels, usePreferences } from "./settings";
 
-const name = "Mikail Sadic";
 const touchQuery = "(max-width: 900px), (hover: none), (pointer: coarse)";
 
 function subscribeToTouch(update: () => void) {
@@ -273,7 +272,7 @@ export default function Home() {
             ))}
           </h1>
           <div className="signature" aria-hidden={!!page}>
-            <p>Electrical &amp; Computer Engineer</p>
+            <p>{tagline}</p>
             <div className="divider">{!twoTap && chapter ? chapter : <Diamond />}</div>
           </div>
           {section && !page && hint}

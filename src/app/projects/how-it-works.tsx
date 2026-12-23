@@ -1,0 +1,21 @@
+import { Fragment } from "react";
+import type { Project } from "./types";
+import styles from "./globe.module.css";
+
+export function HowItWorks({ title, sections, note, link }: NonNullable<Project["details"]>) {
+  return (
+    <details className={styles.details}>
+      <summary>{title}</summary>
+      <div>
+        {sections.map(section => (
+          <Fragment key={section.title}>
+            <h4>{section.title}</h4>
+            {section.paragraphs.map(text => <p key={text}>{text}</p>)}
+          </Fragment>
+        ))}
+        {note && <p className={styles.note}>{note}</p>}
+        {link && <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>}
+      </div>
+    </details>
+  );
+}

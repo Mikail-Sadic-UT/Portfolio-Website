@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Circuit } from "./art";
 import { GlitchText } from "./glitch-text";
-import type { contacts } from "./sections";
+import type { contacts } from "@/content/site";
 
 type ContactProps = {
   item: typeof contacts[number];

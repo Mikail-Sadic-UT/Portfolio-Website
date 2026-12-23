@@ -1,0 +1,51 @@
+import type { StaticImageData } from "next/image";
+import type { Board } from "./board-model";
+
+export type ProjectSection = {
+  title: string;
+  paragraphs?: string[];
+  items?: [name: string, text: string][];
+  figure?: { image: StaticImageData; alt: string; caption: string };
+  diagram?: "acl";
+};
+
+export type BoardDesign = {
+  title: string;
+  slug: string;
+  cover: StaticImageData;
+  board: Board;
+  context: string;
+  paragraphs: string[];
+  links?: Record<string, string>;
+};
+
+export type Project = {
+  slug: string;
+  date?: string;
+  planned?: boolean;
+  subtitle: string;
+  summary: string;
+  cover?: StaticImageData;
+  demo?: "globe" | "pass-fail" | "ray-tracer" | "vlsi" | "music";
+  boards?: BoardDesign[];
+  title: string;
+  context?: string;
+  paragraphs: string[];
+  image?: StaticImageData;
+  // Titled parts shown at full width below the main text.
+  sections?: ProjectSection[];
+  details?: {
+    title: string;
+    sections: { title: string; paragraphs: string[] }[];
+    note?: string;
+    link?: { label: string; href: string };
+  };
+  video?: { label: string; href: string };
+  links?: Record<string, string>;
+};
+
+export type ProjectGroup = {
+  name: string;
+  chapter: string;
+  projects: Project[];
+};

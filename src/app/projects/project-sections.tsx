@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { AclPipeline } from "./acl-pipeline";
-import type { ProjectSection } from "./data";
+import type { ProjectSection } from "./types";
 import styles from "./project-sections.module.css";
 
 export function ProjectSections({ sections }: { sections: ProjectSection[] }) {

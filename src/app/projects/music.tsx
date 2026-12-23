@@ -1,51 +1,17 @@
 import { useRef } from "react";
 import styles from "./music.module.css";
-
-const tracks = [
-  {
-    title: "Return",
-    text: "This one took me the longest. I spent a lot of time on the chord progressions, figuring out which instruments should play each part and getting the mix right.",
-  },
-  {
-    title: "Absense",
-    text: "I wanted to try something slower and play around with chords I wouldn’t normally use. A lot of the inspiration came from C418.",
-  },
-  {
-    title: "Cut",
-    text: "Almost everything you hear is a release-cut piano. I liked the glitchy sound it made when I let go of a key, so I wrote a short piece around it.",
-  },
-];
-
-const scores = [
-  { title: "AnimA", id: "1giSplN0qk6hIXWgs7Ko7nNWbwRsKBKDh" },
-  { title: "Bad Piggies Sax", id: "1eiKmMs6nFXgGLW19w0vjJMv4vssDkNWs" },
-];
-
-const performances = [
-  {
-    title: "Western International Band Clinic",
-    text: "Seattle. I’m playing bari sax on the far right.",
-    src: "https://www.youtube-nocookie.com/embed/qJL3ZRxNpnE?start=450",
-    href: "https://youtu.be/qJL3ZRxNpnE?t=450",
-  },
-  {
-    title: "Jupiter · Gustav Holst",
-    text: "UT Saxophone Ensemble in Austin. This time I’m on the far left.",
-    src: "https://drive.google.com/file/d/1Lsxy2UBw7-k_vzwtfRezsLpMWbwdEYAQ/preview",
-    href: "https://drive.google.com/file/d/1Lsxy2UBw7-k_vzwtfRezsLpMWbwdEYAQ/view",
-  },
-];
+import { tracks, scores, performances } from "@/content/music";
 
 function Recordings() {
   const playing = useRef<HTMLAudioElement | null>(null);
 
-  return tracks.map(({ title, text }) => (
+  return tracks.map(({ title, text, src }) => (
     <div className={styles.track} key={title}>
       <div>
         <h5>{title}</h5>
         <p>{text}</p>
       </div>
-      <audio controls preload="none" aria-label={title} src={`/music/${title.toLowerCase()}.mp3`}
+      <audio controls preload="none" aria-label={title} src={src}
         onPlay={({ currentTarget }) => {
           if (playing.current !== currentTarget) playing.current?.pause();
           playing.current = currentTarget;

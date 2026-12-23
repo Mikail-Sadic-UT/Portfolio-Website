@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { name, description } from "@/content/site";
 import "./globals.css";
 
 const firaCode = localFont({
@@ -9,8 +10,8 @@ const firaCode = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Mikail Sadic | Portfolio",
-  description: "Electrical and computer engineering portfolio of Mikail Sadic.",
+  title: `${name} | Portfolio`,
+  description,
   icons: { icon: "/sigil.svg" },
 };
 
