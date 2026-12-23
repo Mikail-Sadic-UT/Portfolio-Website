@@ -20,7 +20,7 @@ export const aboutItems = [
   {
     name: "Experience",
     entries: [
-      { title: "IBM", text: "I interned on IBM’s firmware team the summer before my senior year, working on P12 BMC board emulation in QEMU. I contributed seven patches upstream and will be returning to the team full-time." },
+      { title: "IBM", text: "I interned on IBM’s firmware team the summer before my senior year, working on P12 BMC board emulation in QEMU. I sent seven patches to QEMU and will be returning to the team full-time." },
       { title: "Applied Research Labs", text: "I built a wireless recording system for comparing when a sound reached different microphones. Each recorder ran on solar and battery power, used GPS for timing, and sent audio and data over Starlink." },
       { title: "Longhorn Racing Solar", text: "As lead of the vehicle controls and telemetry team, I designed multilayer PCBs and wrote STM32 firmware for our solar car. I also helped teammates test their boards and get them communicating over CAN." },
     ],

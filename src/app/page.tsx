@@ -7,6 +7,7 @@ import { projectGroups } from "./projects/data";
 import { BoardModel } from "./projects/board-model";
 import { GlobeDemo } from "./projects/globe-demo";
 import { PassFail } from "./projects/pass-fail";
+import { ProjectSections } from "./projects/project-sections";
 import { RayTracerDemo } from "./projects/ray-tracer-demo";
 import { VlsiLabs } from "./projects/vlsi-labs";
 import { Cracks } from "./cracks";
@@ -274,11 +275,11 @@ export default function Home() {
             <article key={page.name} ref={content} tabIndex={-1} aria-labelledby="page-title">
               <h2 id="page-title">{page.name}</h2>
               <p><GlitchText text={page.description} /></p>
-              {page.projects.map(({ title, context, paragraphs, image, video, links, demo, board, short, intro }) => (
+              {page.projects.map(({ title, context, paragraphs, image, video, links, demo, board, short, intro, sections: parts }) => (
                 <Fragment key={title}>
                 {intro && <p className="projects-intro">{intro}</p>}
                 <section className={short ? "short-project" : undefined}>
-                  <div className="project" data-demo={demo} data-board={board ? "" : undefined}>
+                  <div className="project" data-demo={demo} data-board={board ? "" : undefined} data-sections={parts ? "" : undefined}>
                     <div>
                       <h3>{title}</h3>
                       {context && <p className="project-context">{context}</p>}
@@ -302,11 +303,12 @@ export default function Home() {
                         target="_blank" rel="noopener noreferrer"
                         aria-label={video ? `${video.label} for ${title} on YouTube` : `View full-size image of ${title}`}>
                         <Image src={image} alt={title}
-                          sizes={video ? "(max-width: 540px) 90vw, (max-width: 900px) 480px, 35vw" : "(max-width: 900px) 85vw, 21vw"} />
+                          sizes={video ? "(max-width: 540px) 90vw, (max-width: 900px) 480px, 35vw" : "(max-width: 900px) 85vw, 30vw"} />
                         {video && <span className="project-play" aria-hidden="true">▶</span>}
                       </a>
                     )}
                   </div>
+                  {parts && <ProjectSections sections={parts} />}
                   {demo === "globe" && <GlobeDemo />}
                   {demo === "pass-fail" && <PassFail />}
                   {demo === "ray-tracer" && <RayTracerDemo />}

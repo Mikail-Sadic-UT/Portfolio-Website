@@ -667,7 +667,7 @@ article p { max-width: 60ch; }
 }
 @container (width > 900px) {
   .project[data-demo="globe"] > .project-video { margin-block-start: 6rem; }
-  .project[data-demo="ray-tracer"] > a { flex-basis: 44%; align-self: center; }
+  .project:is([data-demo="ray-tracer"], [data-sections]) > a { flex-basis: 44%; align-self: center; }
 }
 .project-play {
   position: absolute;
