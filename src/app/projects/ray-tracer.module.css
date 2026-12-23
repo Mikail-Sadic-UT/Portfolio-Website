@@ -1,0 +1,31 @@
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 .75rem; }
+.tabs button {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  color: var(--muted);
+  font: .9rem var(--font-code), monospace;
+}
+.tabs button:hover { color: var(--accent); }
+.tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+.media {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: black;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+}
+.times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 2.25rem;
+  margin: 1.1rem 0 .4rem;
+  font: .9rem/1.6 var(--font-code), monospace;
+}
+.times dt { color: var(--muted); font-size: .78rem; }
+.times dd { margin: 0; color: var(--accent); }

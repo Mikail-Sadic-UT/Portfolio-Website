@@ -2,9 +2,10 @@ import type { StaticImageData } from "next/image";
 import type { Board } from "./board-model";
 import globe from "./pov-globe.jpg";
 import game from "./mcu.jpg";
+import rayTracer from "./ray-tracer.jpg";
 
 type Project = {
-  demo?: "globe" | "pass-fail";
+  demo?: "globe" | "pass-fail" | "ray-tracer";
   board?: Board;
   // Short projects sit side by side in pairs.
   short?: boolean;
@@ -27,7 +28,7 @@ type ProjectGroup = {
 export const projectGroups: ProjectGroup[] = [
   {
     name: "University",
-    description: "",
+    description: "Projects I've made for classes and student organizations.",
     projects: [
       {
         title: "POV Globe",
@@ -37,11 +38,26 @@ export const projectGroups: ProjectGroup[] = [
         video: { label: "Watch the build", href: "https://youtu.be/JPuDUcfGZ3w" },
         paragraphs: [
           "This globe uses a spinning strip of LEDs to display images and GIFs. The LEDs flash one column of the image at a time as the blade turns. At higher speeds, the columns blend together into a sphere through persistence of vision.",
-          "I worked on  this together with Jett Vanbrocklin, Matias Sosa, and Anish Agarwal.",
+          "I worked on this together with Jett Vanbrocklin, Matias Sosa, and Anish Agarwal.",
           "I worked primarily on the firmware, hardware, and part selection. Check out Jett's video on the project.",
         ],
         links: {
           GitHub: "https://github.com/Mikail-Sadic-UT/POV-Globe",
+        },
+      },
+      {
+        title: "Hybrid Ray Tracer",
+        demo: "ray-tracer",
+        context: "Fall 2026 · ECE 379K",
+        image: rayTracer,
+        paragraphs: [
+          "This is a ray tracer written in C++ and CUDA that splits the work between the CPU and GPU. The CPU gets the scene ready across all of its cores, then the GPU traces every pixel at once.",
+          "I worked on this together with Jett Vanbrocklin, Arek Plate, and Po Han Ai. I mainly did the CUDA renderer, the code that finds what each ray hits, and the benchmarking on TACC’s Vista supercomputer.",
+          "With a million spheres and triangles at 1080p, one CPU core took 2.3 seconds. All 72 cores took 41 ms, and adding the GPU brought it down to 15 ms.",
+        ],
+        links: {
+          GitHub: "https://github.com/Mikail-Sadic-UT/Ray-Tracer",
+          "Final report": "https://github.com/Mikail-Sadic-UT/Ray-Tracer/blob/main/docs/report/final-report.pdf",
         },
       },
       {
@@ -63,7 +79,7 @@ export const projectGroups: ProjectGroup[] = [
         board: { src: "/v1-board.glb", zoom: 1.35 },
         paragraphs: [
           "V1 is a flight computer built around an STM32F446. It carries an IMU, barometer, magnetometer, GPS and LoRa radio, with flash and a microSD card for storage.",
-          "Credit goes to Anish Agarwal and Aidan Gonzales of the Longhorn Rocketry Association (LRA). Aidan’s a friend from back home and Anish is my roommate, so I work pretty closely with their team as a hardware reviewer, and I helped out with this one.",
+          "Credit goes to Anish Agarwal and Aidan Gonzales of the Longhorn Rocketry Association (LRA). Aidan’s a friend from back home and Anish is my roommate, so I work pretty closely with their team as a hardware reviewer, and I helped out with this board along with a few others.",
         ],
       },
       {

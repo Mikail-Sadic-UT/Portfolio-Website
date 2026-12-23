@@ -7,6 +7,7 @@ import { projectGroups } from "./projects/data";
 import { BoardModel } from "./projects/board-model";
 import { GlobeDemo } from "./projects/globe-demo";
 import { PassFail } from "./projects/pass-fail";
+import { RayTracerDemo } from "./projects/ray-tracer-demo";
 import { Cracks } from "./cracks";
 import { SettingsMenu } from "./settings-menu";
 import { aboutItems, contacts, sections } from "./sections";
@@ -307,6 +308,7 @@ export default function Home() {
                   </div>
                   {demo === "globe" && <GlobeDemo />}
                   {demo === "pass-fail" && <PassFail />}
+                  {demo === "ray-tracer" && <RayTracerDemo />}
                 </section>
                 </Fragment>
               ))}
