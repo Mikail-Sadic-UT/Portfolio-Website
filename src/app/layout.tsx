@@ -12,7 +12,6 @@ const firaCode = localFont({
 export const metadata: Metadata = {
   title: `${name} | Portfolio`,
   description,
-  icons: { icon: "/sigil.svg" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
