@@ -3,7 +3,10 @@ import { BoardModel } from "./board-model";
 import { GlobeDemo } from "./globe-demo";
 import { HowItWorks } from "./how-it-works";
 import { Music } from "./music";
+import { P12Board } from "./p12-board";
 import { PassFail } from "./pass-fail";
+import { PortfolioLayers } from "./portfolio-layers";
+import { PastPortfolio } from "./past-portfolio";
 import { ProjectSections } from "./project-sections";
 import { RayTracerDemo } from "./ray-tracer-demo";
 import { VlsiLabs } from "./vlsi-labs";
@@ -39,6 +42,7 @@ export function ProjectDetail({ project }: { project: Project }) {
       <p className="project-context">{context}</p>
       {paragraphs.map(text => <p key={text}>{text}</p>)}
       <ProjectLinks video={video} links={links} />
+      {project.slug === "portfolio" && <PastPortfolio />}
     </div>
   );
   if (demo === "music") return <Music>{intro}</Music>;
@@ -47,6 +51,8 @@ export function ProjectDetail({ project }: { project: Project }) {
       <div className="project" id={design && `board-${design.slug}`} data-project={project.slug}
         data-demo={demo} data-sections={parts ? "" : undefined}>
         {intro}
+        {project.slug === "portfolio" && <PortfolioLayers />}
+        {project.slug === "p12-bmc" && <P12Board />}
         {model && <BoardModel title={title} {...model} />}
         {image && (
           <a className={video ? "project-video" : undefined} href={video?.href ?? image.src}

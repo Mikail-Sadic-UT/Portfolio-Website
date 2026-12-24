@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { AclPipeline } from "./acl-pipeline";
+import { LocalizationDemo } from "./localization-demo";
 import type { ProjectSection } from "./types";
 import styles from "./project-sections.module.css";
 
@@ -14,6 +15,7 @@ export function ProjectSections({ sections }: { sections: ProjectSection[] }) {
         </dl>
       )}
       {diagram === "acl" && <AclPipeline />}
+      {diagram === "localization" && <LocalizationDemo />}
       {figure && (
         <figure>
           <a href={figure.image.src} target="_blank" rel="noopener noreferrer" aria-label={`View full-size figure for ${title}`}>

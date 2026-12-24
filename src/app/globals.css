@@ -28,7 +28,7 @@ body {
   color-scheme: light;
   color: #2e281f;
   --muted: #584c3e;
-  & main { background: radial-gradient(ellipse at 50% 42%, #efe4d2, #e4d6bf 68%, #dacbb3); }
+  & :is(main, .home-backdrop) { background: radial-gradient(ellipse at 50% 42%, #efe4d2, #e4d6bf 68%, #dacbb3); }
   & button:not([data-selected="true"]) { color: #524735; }
   & .signature p, & main > .back { color: var(--accent); }
   & kbd { border-color: #59421e66; }
@@ -49,6 +49,9 @@ main {
   --gutter: clamp(1.25rem, 6vw, 8rem);
   --bar: clamp(4.75rem, 10svh, 7rem);
   padding: 3rem 0 5rem;
+}
+
+main, .home-backdrop {
   background: radial-gradient(ellipse at 50% 42%, #1b1915 0%, #101011 37%, #08090a 76%);
 }
 
@@ -63,7 +66,7 @@ main {
   mask-image: radial-gradient(ellipse at 50% 44%, #0002 8%, #0008 39%, black 73%);
 }
 
-main::before {
+main::before, .home-backdrop::before {
   content: "";
   position: absolute;
   inset: 0;

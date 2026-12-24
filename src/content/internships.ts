@@ -88,6 +88,7 @@ export const internships: ProjectGroup = {
         },
         {
           title: "Lake Travis test",
+          diagram: "localization",
           paragraphs: [
             "For the real test, we put the recorders on two barges on Lake Travis, about 170 m apart, and played a sound underwater. Using only the streamed audio, we were able to locate it to within about 2 m.",
           ],

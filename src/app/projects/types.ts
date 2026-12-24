@@ -6,7 +6,7 @@ export type ProjectSection = {
   paragraphs?: string[];
   items?: [name: string, text: string][];
   figure?: { image: StaticImageData; alt: string; caption: string };
-  diagram?: "acl";
+  diagram?: "acl" | "localization";
 };
 
 export type BoardDesign = {

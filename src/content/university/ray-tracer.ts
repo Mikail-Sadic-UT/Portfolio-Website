@@ -61,9 +61,9 @@ export const scenes: Render[] = [
   { name: "House", file: "house", size: "2.1 million triangles", cpu: 231.8, gpu: 25.2,
     text: "A walk through an imported house model. The scene only gets prepared once, then each frame just moves the camera." },
   { name: "Materials", file: "materials", size: "6 balls on a checkered floor", cpu: 61.2, gpu: 7.1,
-    text: "Mirrors, colored glass, highlights and tinted shadows. Rays can bounce up to four times here, so it takes a while to render even though the scene is tiny." },
+    text: "Mirrors, colored glass, highlights and tinted shadows." },
   { name: "Among Us", file: "crew", still: true, size: "3 million triangles", cpu: 106.2, gpu: 13.1,
-    text: "Our biggest scene, an Among Us map with a full crew. The visors are mirrors, so you can see the room in them." },
+    text: "Sus." },
   { name: "Fortnite", file: "bus", still: true, size: "946 thousand triangles",
-    text: "The Battle Bus. Our renderer only does flat colors, so we baked the texture into small triangles that each get their own color." },
+    text: "Fortnite battle bus." },
 ];

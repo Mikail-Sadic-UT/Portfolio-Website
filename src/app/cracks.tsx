@@ -63,9 +63,9 @@ function fissure(line: string, width: number) {
   return `M${near.join(" ")} ${points.slice(-2).join(" ")} ${far.reverse().join(" ")}Z`;
 }
 
-type CrackProps = { scale: number; reducedMotion: boolean; accent: string };
+type CrackProps = { scale: number; reducedMotion: boolean; accent: string; preview?: boolean };
 
-export function Cracks({ scale, reducedMotion, accent }: CrackProps) {
+export function Cracks({ scale, reducedMotion, accent, preview }: CrackProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const surface = canvas.current;
@@ -131,7 +131,7 @@ export function Cracks({ scale, reducedMotion, accent }: CrackProps) {
         crack.transform = new DOMMatrix().scale(ratio)
           .translate(width * x / 1600, height * y / 900).scale(size).translate(-x, -y);
         rock.setTransform(crack.transform);
-        rock.globalAlpha = crack.small ? .033 : .048;
+        rock.globalAlpha = (crack.small ? .033 : .048) * (preview ? 7 : 1);
         rock.fill(crack.shape);
       }
       draw(performance.now());
@@ -146,7 +146,7 @@ export function Cracks({ scale, reducedMotion, accent }: CrackProps) {
       reduced.removeEventListener("change", resize);
       cancelAnimationFrame(frame);
     };
-  }, [scale, reducedMotion, accent]);
+  }, [scale, reducedMotion, accent, preview]);
 
   return <canvas className="cracks" aria-hidden="true" ref={canvas}
     style={{ imageRendering: scale < 1 ? "pixelated" : "auto" }} />;
