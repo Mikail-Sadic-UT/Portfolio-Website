@@ -55,15 +55,17 @@ export const rayTracer: Project = {
 
 // Prepared-frame times at 3840 × 2160 on a Vista GH200 node, from docs/RESULTS.md
 // in Mikail-Sadic-UT/Ray-Tracer. The house times are medians over its 240 frames.
-type Render = { name: string; file: string; still?: boolean; size: string; cpu?: number; gpu?: number; text: string };
+type Render = { name: string; file: string; still?: boolean; size: string; cpu?: number; gpu?: number; text: string; credit?: string };
 
 export const scenes: Render[] = [
   { name: "House", file: "house", size: "2.1 million triangles", cpu: 231.8, gpu: 25.2,
-    text: "A walk through an imported house model. The scene only gets prepared once, then each frame just moves the camera." },
+    text: "A walk through an imported house model. The scene only gets prepared once, then each frame just moves the camera.",
+    credit: "House model by dasy444 on Sketchfab" },
   { name: "Materials", file: "materials", size: "6 balls on a checkered floor", cpu: 61.2, gpu: 7.1,
     text: "Mirrors, colored glass, highlights and tinted shadows." },
   { name: "Among Us", file: "crew", still: true, size: "3 million triangles", cpu: 106.2, gpu: 13.1,
-    text: "Sus." },
+    text: "Sus.",
+    credit: "Map by marcos.driguez on Sketchfab, CC BY 4.0" },
   { name: "Fortnite", file: "bus", still: true, size: "946 thousand triangles",
     text: "Fortnite battle bus." },
 ];

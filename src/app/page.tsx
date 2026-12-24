@@ -327,10 +327,8 @@ export default function Home() {
                       selectItem(index);
                       return;
                     }
-                    if (contact) {
-                      if (twoTap || (actionFocused && active === index)) action.current?.click();
-                      else action.current?.focus();
-                    } else if (intro) pendingMenu.current = name;
+                    if (contact) action.current?.focus();
+                    else if (intro) pendingMenu.current = name;
                     else openMenu(section ? section.name + "/" + name : name);
                   }}
                 >

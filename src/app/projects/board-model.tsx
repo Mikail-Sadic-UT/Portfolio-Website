@@ -9,9 +9,9 @@ const moves: Record<string, [number, number, number]> = {
 };
 
 // zoom above 1 starts the camera closer.
-export type Board = { src: string; zoom?: number; exposure?: number };
+export type Board = { src: string; zoom?: number; exposure?: number; credit?: string };
 
-export function BoardModel({ title, src, zoom = 1, exposure }: Board & { title: string }) {
+export function BoardModel({ title, src, zoom = 1, exposure, credit }: Board & { title: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [board, setBoard] = useState<BoardScene | null>(null);
   const [failed, setFailed] = useState(false);
@@ -59,8 +59,9 @@ export function BoardModel({ title, src, zoom = 1, exposure }: Board & { title: 
         {!board && <span role="status">{failed ? "The 3D model couldn’t load." : "Loading model…"}</span>}
       </div>
       <div className={styles.actions}>
+        {credit && <span className={styles.credit}>{credit}</span>}
         <span>Drag to rotate. Click, then scroll or pinch to zoom.</span>
-        <button type="button" disabled={!board} onClick={() => board?.reset()}>Reset view</button>
+        <button className="text-link" type="button" disabled={!board} onClick={() => board?.reset()}>Reset view</button>
       </div>
     </div>
   );

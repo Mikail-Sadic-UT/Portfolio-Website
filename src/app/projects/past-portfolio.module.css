@@ -1,15 +1,46 @@
 .travel {
-  display: inline-flex;
-  align-items: center;
-  gap: .7rem;
-  margin-top: 1.35rem;
-  padding: .55rem 1rem;
-  color: var(--accent);
+  display: flex;
+  align-items: stretch;
+  width: min(100%, 25rem);
+  margin-top: 1.5rem;
+  padding: 0;
+  text-align: left;
   font: .9rem/1.5 var(--font-code), monospace;
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  transition: border-color .3s, box-shadow .3s;
 }
-.travel span { font: 1.45rem/1 serif; }
-.travel:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.travel:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  box-shadow: 0 0 1.25rem color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.thumbnail {
+  position: relative;
+  flex: 0 0 44%;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #101010;
+  color: white;
+  font: .95rem/1.3 monospace;
+  text-align: center;
+}
+.thumbnail img {
+  object-fit: cover;
+  filter: brightness(.45);
+  transition: filter .3s, transform .6s var(--ease);
+}
+.travel:is(:hover, :focus-visible) img { filter: brightness(.7); transform: scale(1.05); }
+.thumbnail > span { position: relative; }
+.thumbnail small { display: block; color: #aaa; font-size: .65rem; }
+.caption {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: .5rem 1.1rem;
+  color: var(--accent);
+}
+.caption small { color: var(--muted); font-size: .75rem; }
 .archive {
   position: fixed;
   inset: 0;

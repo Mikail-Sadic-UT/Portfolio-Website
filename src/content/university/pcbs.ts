@@ -22,7 +22,7 @@ const boards: BoardDesign[] = [
     slug: "v1",
     cover: v1,
     context: "Longhorn Rocketry Association",
-    board: { src: "/v1-board.glb", zoom: 1.35 },
+    board: { src: "/v1-board.glb", zoom: 1.35, credit: "Board by Anish Agarwal and Aidan Gonzales" },
     paragraphs: [
       "V1 is a flight computer built around an STM32F446. It carries an IMU, barometer, magnetometer, GPS and LoRa radio, with flash and a microSD card for storage.",
       "Credit goes to Anish Agarwal and Aidan Gonzales of the Longhorn Rocketry Association (LRA). Aidan’s a friend from back home and Anish is my roommate, so I work pretty closely with their team as a hardware reviewer, and I helped out with this board along with a few others.",
@@ -33,7 +33,7 @@ const boards: BoardDesign[] = [
     slug: "mika",
     cover: mika,
     context: "In progress · Longhorn Racing Solar",
-    board: { src: "/mika-board.glb" },
+    board: { src: "/mika-board.glb", credit: "Board by Sathvik Yechuri" },
     paragraphs: [
       "Yep, that's my nickname: MIKA apparently stands for Main Informatics and Kontrol Apparatus (not my idea I promise). It’s the direct successor to the CM5 driver display board, and adds Ethernet, an XBee radio and an M.2 PCIe modem.",
       "Sathvik Yechuri, the VCAT lead after me, is running it, building on the original board and his own earlier designs. It’s still in progress and will go in our next-generation car. I’ve mostly been a reviewer and an extra pair of hands.",

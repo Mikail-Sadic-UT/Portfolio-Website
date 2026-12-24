@@ -1,0 +1,57 @@
+.adder {
+  container-type: inline-size;
+  margin: 0;
+  color: var(--accent);
+  font: .85rem/1.55 var(--font-code), monospace;
+}
+.frame {
+  padding: 2cqw;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 10%, transparent), transparent 76%);
+}
+.frame svg { display: block; width: 100%; }
+.row { display: grid; grid-template-columns: repeat(17, 1fr); place-items: center; }
+.row > * {
+  display: grid;
+  place-items: center;
+  width: 86%;
+  aspect-ratio: 1;
+  padding: 0;
+  font: clamp(.7rem, 2.7cqw, .95rem)/1 var(--font-code), monospace;
+}
+.row + .row { margin-top: .6cqw; }
+.row button {
+  color: var(--muted);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  transition: color .2s, border-color .2s, background .2s;
+}
+.row button[aria-pressed="true"] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.row button:is(:hover, :focus-visible) { border-color: var(--accent); }
+.partial span { color: var(--muted); opacity: .55; }
+.sum { border-top: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); padding-top: .6cqw; }
+.sum span { color: var(--muted); }
+.sum [data-on="true"] { color: var(--accent); }
+.node { fill: light-dark(#e4d6bf, #101012); stroke-opacity: .5; }
+.lit { stroke-width: 1.8; animation: light .3s ease-out backwards; }
+.carry { fill: var(--accent); filter: drop-shadow(0 0 3px var(--glow)); }
+@keyframes light {
+  from { opacity: 0; }
+}
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .9rem; }
+.actions output { flex: 1 0 auto; font-size: .9rem; }
+@container (max-width: 480px) {
+  .actions output { flex-basis: 100%; }
+  .actions button { flex: 1; padding: 0; }
+}
+.adder figcaption { margin-top: .8rem; color: var(--muted); }
+@container (max-width: 900px) {
+  .adder { width: min(100%, 36rem); order: 1; }
+}
+/* Float beside the introduction so the first lab can start right below it. */
+@container (width > 900px) {
+  .adder { float: right; width: 46%; margin: 0 0 1.5rem 2rem; }
+}

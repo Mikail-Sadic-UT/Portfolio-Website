@@ -7,7 +7,7 @@ import { palettes, qualityLevels, usePreferences } from "../settings";
 import styles from "./portfolio-layers.module.css";
 
 const initialView = { pitch: -18, yaw: -42 };
-const initialSpacing = 80;
+const initialSpacing = 67;
 const layers = ["Stone", "Cracks", "Embers", "Title", "Menu"];
 
 export function PortfolioLayers() {
@@ -80,6 +80,7 @@ export function PortfolioLayers() {
         </div>
       </div>
       <div className={styles.layers}>
+        <button aria-pressed={selected === null} onClick={() => setSelected(null)}>All</button>
         {layers.map(layer => (
           <button key={layer} aria-pressed={selected === layer}
             onClick={() => setSelected(selected === layer ? null : layer)}>
@@ -96,7 +97,7 @@ export function PortfolioLayers() {
       </label>
       <div className={styles.help}>
         Drag to rotate. Select a layer to isolate it.
-        <button onClick={() => {
+        <button className="text-link" onClick={() => {
           setSpacing(initialSpacing);
           setView(initialView);
           setSelected(null);

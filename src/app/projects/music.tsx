@@ -49,11 +49,11 @@ export function Music({ children }: { children: ReactNode }) {
         ))}
 
         <h4>Sheet music</h4>
-        <p>You can listen to both arrangements on <a href="https://musescore.com/user/31952355" target="_blank" rel="noopener noreferrer">MuseScore ↗</a>.</p>
+        <p>You can listen to both arrangements on <a className="text-link" href="https://musescore.com/user/31952355" target="_blank" rel="noopener noreferrer">MuseScore ↗</a>.</p>
         <div className={styles.pair}>
           {scores.map(({ title, id }) => (
             <div key={id}>
-              <h5><a href={`https://drive.google.com/file/d/${id}/view`} target="_blank" rel="noopener noreferrer">{title} ↗</a></h5>
+              <h5><a className="text-link" href={`https://drive.google.com/file/d/${id}/view`} target="_blank" rel="noopener noreferrer">{title} ↗</a></h5>
               <iframe className={styles.score} title={`${title} sheet music`} loading="lazy"
                 src={`https://drive.google.com/file/d/${id}/preview`} allowFullScreen />
             </div>
@@ -65,7 +65,7 @@ export function Music({ children }: { children: ReactNode }) {
           {performances.map(({ title, text, src, href }) => (
             <div key={title}>
               <iframe className={styles.video} title={title} src={src} loading="lazy" allowFullScreen />
-              <h5><a href={href} target="_blank" rel="noopener noreferrer">{title} ↗</a></h5>
+              <h5><a className="text-link" href={href} target="_blank" rel="noopener noreferrer">{title} ↗</a></h5>
               <p>{text}</p>
             </div>
           ))}

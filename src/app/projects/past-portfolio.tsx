@@ -1,6 +1,8 @@
+import Image from "next/image";
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { contacts, name } from "@/content/site";
 import { Engineering, Hobby } from "./past-projects";
+import background from "./background.jpg";
 import styles from "./past-portfolio.module.css";
 
 const resume = contacts.find(contact => contact.name === "Resume")!;
@@ -100,7 +102,14 @@ export function PastPortfolio() {
         setOpen(true);
         dialog.current?.showModal();
       }}>
-        <span aria-hidden="true">↶</span> Go to the past
+        <span className={styles.thumbnail} aria-hidden="true">
+          <Image src={background} alt="" fill sizes="12rem" />
+          <span>{name}<small>Student</small></span>
+        </span>
+        <span className={styles.caption}>
+          <span>Go to the past</span>
+          <small>See the original site</small>
+        </span>
       </button>
       <dialog className={styles.archive} ref={dialog} aria-label="Original portfolio"
         onClose={() => setOpen(false)} onKeyDown={event => event.stopPropagation()}>

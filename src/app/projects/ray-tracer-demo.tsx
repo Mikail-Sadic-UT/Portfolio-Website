@@ -6,14 +6,14 @@ import styles from "./ray-tracer.module.css";
 
 export function RayTracerDemo() {
   const [index, setIndex] = useState(0);
-  const { name, file, still, size, cpu, gpu, text } = scenes[index];
+  const { name, file, still, size, cpu, gpu, text, credit } = scenes[index];
 
   return (
     <div className={shared.demo}>
       <h4>Some of our renders</h4>
       <div className={styles.tabs} role="group" aria-label="Scene">
         {scenes.map((scene, i) => (
-          <button key={scene.file} type="button" aria-pressed={i === index} onClick={() => setIndex(i)}>{scene.name}</button>
+          <button className="control" key={scene.file} type="button" aria-pressed={i === index} onClick={() => setIndex(i)}>{scene.name}</button>
         ))}
       </div>
       {still ? (
@@ -21,6 +21,7 @@ export function RayTracerDemo() {
           alt={`${name} scene rendered by the ray tracer`} />
       ) : <video key={file} className={styles.media} src={`/ray-tracer/${file}.mp4`} poster={`/ray-tracer/${file}.webp`}
         width={1280} height={720} controls loop muted playsInline preload="none" aria-label={`${name} scene rendered by the ray tracer`} />}
+      {credit && <p className={styles.credit}>{credit}</p>}
       <p>{text}</p>
       <dl className={styles.times}>
         <div><dt>Scene</dt><dd>{size}</dd></div>

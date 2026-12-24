@@ -40,12 +40,11 @@
   font: .72rem/1.8 var(--font-code), monospace;
 }
 .actions span { width: 100%; color: var(--muted); }
+.actions .credit { color: var(--accent); }
 .actions :is(a, button) {
   padding: 0;
   color: var(--accent);
   font: inherit;
-  text-decoration: underline;
-  text-underline-offset: .3em;
 }
 .actions button:disabled { opacity: .4; cursor: default; }
 @container (max-width: 900px) {

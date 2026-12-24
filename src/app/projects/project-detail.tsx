@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AdderDemo } from "./adder-demo";
 import { BoardModel } from "./board-model";
 import { GlobeDemo } from "./globe-demo";
 import { HowItWorks } from "./how-it-works";
@@ -17,12 +18,12 @@ function ProjectLinks({ video, links }: Pick<Project, "video" | "links">) {
   return (
     <div className="project-links">
       {video && (
-        <a href={video.href} target="_blank" rel="noopener noreferrer">
+        <a className="text-link" href={video.href} target="_blank" rel="noopener noreferrer">
           {video.label} <span aria-hidden="true">↗</span>
         </a>
       )}
       {Object.entries(links ?? {}).map(([label, href]) => (
-        <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+        <a className="text-link" key={label} href={href} target="_blank" rel="noopener noreferrer">
           {label} <span aria-hidden="true">↗</span>
         </a>
       ))}
@@ -41,8 +42,8 @@ export function ProjectDetail({ project }: { project: Project }) {
       <h2 id="page-title">{title}</h2>
       <p className="project-context">{context}</p>
       {paragraphs.map(text => <p key={text}>{text}</p>)}
-      <ProjectLinks video={video} links={links} />
       {project.slug === "portfolio" && <PastPortfolio />}
+      <ProjectLinks video={video} links={links} />
     </div>
   );
   if (demo === "music") return <Music>{intro}</Music>;
@@ -50,6 +51,7 @@ export function ProjectDetail({ project }: { project: Project }) {
     <>
       <div className="project" id={design && `board-${design.slug}`} data-project={project.slug}
         data-demo={demo} data-sections={parts ? "" : undefined}>
+        {demo === "vlsi" && <AdderDemo />}
         {intro}
         {project.slug === "portfolio" && <PortfolioLayers />}
         {project.slug === "p12-bmc" && <P12Board />}

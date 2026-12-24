@@ -22,7 +22,7 @@ export const personal: ProjectGroup = {
       title: "FPV RC Car",
       slug: "fpv-rc-car",
       cover: carCover,
-      model: { src: "/fpv-rc-car.glb", exposure: .33 },
+      model: { src: "/fpv-rc-car.glb", exposure: .33, credit: "Model by Austin Jia" },
       date: "2024–2025",
       subtitle: "Basement Builders Club",
       summary: "An RC car prototype with a live camera feed and a steering wheel in VR.",

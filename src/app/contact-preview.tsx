@@ -34,11 +34,11 @@ export function ContactPreview({ item, actionRef, selected }: ContactProps) {
       <div className="contact-action" data-selected={selected}>
         <Circuit compact />
         {item.href ? (
-          <a ref={actionRef} href={item.href} target="_blank" rel="noopener noreferrer">
+          <a className="text-link" ref={actionRef} href={item.href} target="_blank" rel="noopener noreferrer">
             <GlitchText text={`Open ${item.name} ↗`} />
           </a>
         ) : (
-          <button ref={actionRef} type="button" onClick={copyEmail} aria-live="polite">
+          <button className="text-link" ref={actionRef} type="button" onClick={copyEmail} aria-live="polite">
             {!feedback ? <GlitchText text="Copy email" /> : feedback.phase === "error" ? "Select the address to copy" : (
               <span className="copy-label" data-phase={feedback.phase} key={feedback.phase + feedback.id}>
                 {feedback.phase === "copied" ? "Copied!" : "Copy email"}

@@ -14,7 +14,7 @@ export function HowItWorks({ title, sections, note, link }: NonNullable<Project[
           </Fragment>
         ))}
         {note && <p className={styles.note}>{note}</p>}
-        {link && <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>}
+        {link && <a className="text-link" href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>}
       </div>
     </details>
   );

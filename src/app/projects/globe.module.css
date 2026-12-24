@@ -41,19 +41,13 @@
   display: grid;
   grid-template-columns: 1fr 14ch;
   align-items: center;
-  gap: .25rem 1rem;
+  gap: .55rem 1rem;
   font: .9rem var(--font-code), monospace;
 }
 .controls output { text-align: right; color: var(--accent); }
 .details summary, .details a { color: var(--accent); }
 .controls input { width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; height: 2.75rem; }
-.controls button {
-  border: 1px solid var(--accent);
-  min-height: 2.4rem;
-  color: var(--accent);
-}
-.controls button:disabled { opacity: .4; cursor: default; }
-.controls button:enabled:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.controls svg { width: .8rem; height: .8rem; fill: currentColor; }
 .demo .note { font-size: .78rem; margin-top: .1rem; }
 .details summary { cursor: pointer; padding-block: .5rem; list-style: none; }
 .details summary::-webkit-details-marker { display: none; }

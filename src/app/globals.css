@@ -266,7 +266,8 @@ button[data-selected="true"] {
   width: min(14cqw, 56px);
   --reveal-time: .55s;
 }
-:is([data-selected="true"], main > .back:is(:hover, :focus-visible)) .circuit {
+:is([data-selected="true"], main > .back:is(:hover, :focus-visible),
+  .contact-action:has(:is(a, button):hover)) .circuit {
   opacity: 1;
   & > * { animation: circuit-reveal var(--reveal-time, .85s) cubic-bezier(.2,.45,.32,1) backwards; }
   /* A narrow thread of light runs along the central trace on both sides. */
@@ -556,17 +557,11 @@ header .preview { top: calc(100% + 2rem); }
   font-size: .8rem;
 }
 .contact-action :is(a, button) {
-  color: var(--accent);
-  text-decoration: none;
   padding: .7rem 0;
+  background-origin: content-box;
 }
 @media (forced-colors: none) {
   .contact-action :is(a, button):focus { outline: none; }
-}
-.contact-action :is(a, button):is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: .3rem;
-  text-shadow: 0 0 12px color-mix(in srgb, var(--glow) 44%, transparent);
 }
 .contact-preview:focus-within .contact-address { color: var(--accent); }
 .contact-action button { min-width: 10.5ch; }
@@ -746,6 +741,7 @@ article p { max-width: 60ch; }
     margin-top: calc(1.1 * var(--project-title-size) + 1rem);
     --board-shape: 6 / 5;
   }
+  .project[data-demo="vlsi"] { display: block; }
   .project:is([data-demo="ray-tracer"], [data-sections]) > a { flex-basis: 44%; align-self: center; }
 }
 .project-play {
@@ -770,8 +766,58 @@ article p { max-width: 60ch; }
   margin-top: 1rem;
   font: .9rem/2 var(--font-code), monospace;
 }
-.project-links a { color: var(--accent); text-underline-offset: .3em; }
-.project-links a:hover { text-decoration: underline; }
+.project-links a { line-height: 1.6; }
+.control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  min-height: 2.6rem;
+  padding: 0 1.1rem;
+  color: var(--muted);
+  font: .9rem var(--font-code), monospace;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  background: linear-gradient(105deg, transparent 30%, color-mix(in srgb, var(--highlight) 22%, transparent), transparent 70%) -100% 0 / 50% 100% no-repeat;
+  transition: color .25s, border-color .25s, background-color .25s;
+}
+.control:is(:hover, :focus-visible, [aria-pressed="true"]):not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+/* The light crosses once on the way in and resets unseen on the way out. */
+.control:is(:hover, :focus-visible):not(:disabled) {
+  background-color: color-mix(in srgb, var(--accent) 7%, transparent);
+  background-position: 200% 0;
+  transition: color .25s, border-color .25s, background-color .25s, background-position .7s var(--ease);
+}
+.control:is([aria-pressed="true"], :active):not(:disabled) { background-color: color-mix(in srgb, var(--accent) 13%, transparent); }
+.control:disabled { opacity: .4; cursor: default; }
+/* The underline draws in from the left, followed by the same thread of light as the menu circuits. */
+.text-link {
+  color: var(--accent);
+  text-decoration: none;
+  padding-bottom: .12em;
+  background:
+    linear-gradient(90deg, transparent, var(--accent) 45%, var(--highlight) 75%, transparent) -70% 100% / 40% 2px,
+    linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1px,
+    linear-gradient(color-mix(in srgb, var(--accent) 35%, transparent) 0 0) 0 100% / 100% 1px;
+  background-repeat: no-repeat;
+  transition: background-size .45s var(--ease), text-shadow .35s;
+}
+.text-link:is(:hover, :focus-visible):not(:disabled) {
+  background-size: 40% 2px, 100% 1px, 100% 1px;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--glow) 44%, transparent);
+  animation: link-flow 2.4s ease-out .15s infinite;
+}
+@keyframes link-flow {
+  from { background-position: -70% 100%, 0 100%, 0 100%; }
+  45%, to { background-position: 170% 100%, 0 100%, 0 100%; }
+}
+.text-link > [aria-hidden] { display: inline-block; transition: transform .35s var(--ease); }
+.text-link:is(:hover, :focus-visible) > [aria-hidden] { transform: translate(.15em, -.15em); }
+@media (forced-colors: active) {
+  .text-link { text-decoration: underline; }
+}
 @container (max-width: 900px) {
   .project { flex-direction: column; gap: 1.25rem; }
   .project > a { width: min(100%, 24rem); flex: auto; }

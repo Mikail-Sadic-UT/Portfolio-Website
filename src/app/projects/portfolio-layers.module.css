@@ -48,7 +48,9 @@
   position: absolute;
   inset: 0;
   isolation: isolate;
+  filter: brightness(calc(1 + .5 * var(--spread)));
 }
+:global([data-theme="Light"]) .backdrop { filter: none; }
 .plane canvas {
   position: absolute;
   inset: 0;
@@ -106,7 +108,7 @@
 .spacing { margin-top: 1rem; color: var(--accent); gap: 1rem; }
 .spacing input { min-width: 0; flex: 1; accent-color: var(--accent); cursor: pointer; }
 .help { font-size: .75rem; margin-top: .25rem; }
-.help button { white-space: nowrap; text-decoration: underline; text-underline-offset: .25em; }
+.help button { white-space: nowrap; background-origin: content-box; }
 @container (max-width: 900px) {
   .viewer { width: min(100%, 36rem); flex: auto; margin: 0; }
 }

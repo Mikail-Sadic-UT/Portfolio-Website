@@ -120,7 +120,10 @@ function Scan() {
         <input id="globe-speed" type="range" value={speed} min="0" max="100"
           aria-valuetext={original ? "Original image" : `${rate.toFixed(1)} revolutions per second`}
           onChange={event => setSpeed(event.target.valueAsNumber)} />
-        <button disabled={original} onClick={() => setPlaying(!playing)}>{playing ? "Pause" : "Play"}</button>
+        <button className="control" disabled={original} onClick={() => setPlaying(!playing)}>
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d={playing ? "M2 1h3v10H2zM7 1h3v10H7z" : "M2 0 11.5 6 2 12z"} /></svg>
+          {playing ? "Pause" : "Play"}
+        </button>
       </div>
       <p className={styles.note}>144 columns × 72 LEDs · Simulated afterglow</p>
     </div>
@@ -135,7 +138,7 @@ export function GlobeDemo() {
         <h4>{assembly.title}</h4>
         <p>{assembly.text}</p>
         <div className={styles.model}>
-          <BoardModel title="the POV Globe assembly" src="/pov-globe.glb" zoom={.92} />
+          <BoardModel title="the POV Globe assembly" src="/pov-globe.glb" zoom={.92} credit={assembly.credit} />
         </div>
       </div>
     </div>

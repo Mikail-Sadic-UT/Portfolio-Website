@@ -65,4 +65,5 @@ export const scan = {
 export const assembly = {
   title: "The full assembly",
   text: "This is the CAD model of the whole globe. Electronics are located inside of the base. Credit to Jett Vanbrocklin for carrying the mechanical side of this project.",
+  credit: "CAD by Jett Vanbrocklin",
 };
