@@ -16,6 +16,22 @@ const nodes = [
 ].join(" ");
 const angles = { up: 0, right: 90, down: 180, left: 270 };
 
+export function Saxophone() {
+  return (
+    <svg viewBox="0 0 216 160" fill="currentColor">
+      <path d="M5 53 23 40C46 9 58 -9 80 27L139 124C154 146 179 135 177 110
+        C186 142 153 159 134 130L77 29C59 -3 47 12 26 43Z" />
+      <path d="M64 22 126 129C144 160 178 152 190 129C182 154 143 165 123 131Z" />
+      <path d="M97 44 137 110C149 130 165 128 164 104Q161 72 132 55
+        C154 63 168 86 170 104C171 133 147 134 135 112Z" />
+      <path d="M182 121C184 91 169 70 180 45Q164 65 182 121Z" />
+      <ellipse cx="155" cy="48" rx="26" ry="5" transform="rotate(-12 155 48)"
+        fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="m74 53 4 1-1 4-4-1zm9 16 4 1-1 4-4-1zm9 16 4 1-1 4-4-1zm9 16 4 1-1 4-4-1z" />
+    </svg>
+  );
+}
+
 const circuits = {
   circuit: { width: 128, height: 32, traces, nodes },
   compact: {

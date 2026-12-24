@@ -702,6 +702,7 @@ article[data-picker="true"] > div { flex: none; }
 }
 article p { max-width: 60ch; }
 .project {
+  --project-title-size: clamp(2.1rem, 3.6cqw, 3.5rem);
   display: flex;
   align-items: flex-start;
   gap: 2rem;
@@ -709,7 +710,7 @@ article p { max-width: 60ch; }
   border-top: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
 }
 .project h2 {
-  font: normal clamp(2.1rem, 3.6cqw, 3.5rem)/1.1 "Times New Roman", serif;
+  font: normal var(--project-title-size)/1.1 "Times New Roman", serif;
   letter-spacing: normal;
   margin-bottom: 1rem;
 }
@@ -738,6 +739,10 @@ article p { max-width: 60ch; }
   align-self: center;
 }
 @container (width > 900px) {
+  .project[data-project="fpv-rc-car"] > div + div {
+    margin-top: calc(1.1 * var(--project-title-size) + 1rem);
+    --board-shape: 6 / 5;
+  }
   .project:is([data-demo="ray-tracer"], [data-sections]) > a { flex-basis: 44%; align-self: center; }
 }
 .project-play {

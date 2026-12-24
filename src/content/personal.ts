@@ -1,4 +1,5 @@
 import type { ProjectGroup } from "@/app/projects/types";
+import carCover from "@/app/projects/fpv-rc-car-cover.webp";
 import { music } from "./music";
 
 export const personal: ProjectGroup = {
@@ -20,15 +21,21 @@ export const personal: ProjectGroup = {
     {
       title: "FPV RC Car",
       slug: "fpv-rc-car",
-      date: "2024",
+      cover: carCover,
+      model: { src: "/fpv-rc-car.glb", exposure: .33 },
+      date: "2024–2025",
       subtitle: "Basement Builders Club",
       summary: "An RC car prototype with a live camera feed and a steering wheel in VR.",
       paragraphs: [
         "I got a few friends together freshman year to see if we could drive an RC car in VR. The idea was to put a camera on the car and steer with a virtual wheel while looking out through the windshield.",
         "We wanted to build as much of it ourselves as we could. We prototyped the mechanical parts and PCBs, wrote the firmware in C and worked on the VR controls in Unity with C#.",
-        "The project was nearly complete in late 2024, but that was when the tariffs hit, and unfortunately we weren’t able to get PCBs for it. The code and mechanical side are around 95% complete, but the project was never fully finished.",
+        "The project was nearly complete in early 2025, but that was when the tariffs hit, and unfortunately we weren’t able to get PCBs for it. The code and mechanical side are around 95% complete, but the project was never fully finished.",
+        "Credit to Austin Jia for the model and for working on the code with me.",
       ],
-      links: { GitHub: "https://github.com/Basement-Builders-Club" },
+      links: {
+        GitHub: "https://github.com/Basement-Builders-Club",
+        "Austin Jia": "https://austinjia.com/",
+      },
     },
     music,
     {

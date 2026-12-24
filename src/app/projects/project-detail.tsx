@@ -30,18 +30,24 @@ function ProjectLinks({ video, links }: Pick<Project, "video" | "links">) {
 export function ProjectDetail({ project }: { project: Project }) {
   const { boards, date, image, video, demo, sections: parts } = project;
   const [design, ...extras] = boards ?? [];
+  const model = design?.board ?? project.model;
   const { title, paragraphs, links } = design ?? project;
   const context = design?.context ?? [date, project.context ?? project.subtitle].filter(Boolean).join(" · ");
+  const intro = (
+    <div>
+      <h2 id="page-title">{title}</h2>
+      <p className="project-context">{context}</p>
+      {paragraphs.map(text => <p key={text}>{text}</p>)}
+      <ProjectLinks video={video} links={links} />
+    </div>
+  );
+  if (demo === "music") return <Music>{intro}</Music>;
   return (
     <>
-      <div className="project" id={design && `board-${design.slug}`} data-demo={demo} data-sections={parts ? "" : undefined}>
-        <div>
-          <h2 id="page-title">{title}</h2>
-          <p className="project-context">{context}</p>
-          {paragraphs.map(text => <p key={text}>{text}</p>)}
-          <ProjectLinks video={video} links={links} />
-        </div>
-        {design && <BoardModel title={title} {...design.board} />}
+      <div className="project" id={design && `board-${design.slug}`} data-project={project.slug}
+        data-demo={demo} data-sections={parts ? "" : undefined}>
+        {intro}
+        {model && <BoardModel title={title} {...model} />}
         {image && (
           <a className={video ? "project-video" : undefined} href={video?.href ?? image.src}
             target="_blank" rel="noopener noreferrer"
@@ -73,7 +79,6 @@ export function ProjectDetail({ project }: { project: Project }) {
       {demo === "pass-fail" && <PassFail />}
       {demo === "ray-tracer" && <RayTracerDemo />}
       {demo === "vlsi" && <VlsiLabs />}
-      {demo === "music" && <Music />}
       {project.details && <HowItWorks {...project.details} />}
     </>
   );

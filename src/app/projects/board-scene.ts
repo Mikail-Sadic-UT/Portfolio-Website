@@ -1,6 +1,6 @@
 import {
   ACESFilmicToneMapping, Box3, Color, DirectionalLight, Group, Mesh, MeshStandardMaterial, PerspectiveCamera,
-  PMREMGenerator, Quaternion, Scene, Vector3, WebGLRenderer,
+  PMREMGenerator, Quaternion, Scene, Texture, Vector3, WebGLRenderer,
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -18,11 +18,13 @@ export type BoardScene = {
   dispose: () => void;
 };
 
-export async function createBoardScene(canvas: HTMLCanvasElement, src: string, zoom: number, signal: AbortSignal): Promise<BoardScene> {
+export async function createBoardScene(
+  canvas: HTMLCanvasElement, src: string, zoom: number, signal: AbortSignal, exposure = .95,
+): Promise<BoardScene> {
   const model = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(src);
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = .95;
+  renderer.toneMappingExposure = exposure;
 
   const scene = new Scene();
   const generator = new PMREMGenerator(renderer);
@@ -122,10 +124,18 @@ export async function createBoardScene(canvas: HTMLCanvasElement, src: string, z
     resizing.disconnect();
     watching.disconnect();
     controls.dispose();
+    const textures = new Set<Texture>();
     scene.traverse(object => {
       if (!(object instanceof Mesh)) return;
       object.geometry.dispose();
+      for (const value of Object.values(object.material)) {
+        if (value instanceof Texture && value !== environment.texture) textures.add(value);
+      }
       object.material.dispose();
+    });
+    textures.forEach(texture => {
+      texture.dispose();
+      if (typeof ImageBitmap !== "undefined" && texture.image instanceof ImageBitmap) texture.image.close();
     });
     environment.dispose();
     renderer.dispose();
@@ -147,9 +157,9 @@ export async function createBoardScene(canvas: HTMLCanvasElement, src: string, z
       }
     });
     scene.add(board);
-    // Half the board's longer side in millimeters, plus some margin.
+    // Include depth for models like the RC car, which is longest along Z.
     const size = new Box3().setFromObject(board).getSize(new Vector3());
-    radius = Math.max(size.x, size.y) * .58;
+    radius = Math.max(size.x, size.y, size.z) * .58;
     resize();
     // Compile the shaders before the first frame to avoid a hitch.
     await renderer.compileAsync(scene, camera);

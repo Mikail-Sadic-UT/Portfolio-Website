@@ -53,22 +53,25 @@
 @keyframes deal {
   from { opacity: 0; transform: translateY(1rem); }
 }
-.art, .card::before, .card::after {
+.frame, .card::before, .card::after {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
 }
+.frame { overflow: hidden; }
 .art {
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
   overflow: hidden;
   container-type: inline-size;
   background: radial-gradient(ellipse at top, #37332e, #100f0f);
   filter: saturate(.68) brightness(.8);
-  transition: filter .38s;
+  transition: filter .38s, transform .7s var(--ease);
 }
-.art img { object-fit: cover; transition: transform .7s var(--ease); }
+.art img { object-fit: cover; }
 .card::before {
   content: "";
   z-index: 0;
@@ -123,8 +126,7 @@
   box-shadow: 0 0 25px color-mix(in srgb, var(--glow) 16%, transparent);
 }
 .card:focus::after, .card:focus .marker { opacity: 1; transform: none; }
-.card:focus .art { filter: none; }
-.card:focus img { transform: scale(1.05); }
+.card:focus .art { filter: none; transform: scale(1.05); }
 .card:focus .subtitle { color: var(--highlight); }
 @media (forced-colors: active) {
   .card:focus { outline: 2px solid Highlight; }
@@ -141,7 +143,6 @@
   border-right: 1px solid #101013;
 }
 .board img { transform: skewX(12deg) scale(1.45); }
-.card:focus .board img { transform: skewX(12deg) scale(1.55); }
 .art[data-art="pov-globe"] {
   background: radial-gradient(ellipse, #103552, #040913 75%);
 }
@@ -149,37 +150,64 @@
   image-rendering: pixelated;
   mask: radial-gradient(circle, black 44%, transparent 65%) 0 0 / 5px 5px;
 }
-.art[data-art="pass-fail"] img { image-rendering: pixelated; object-position: 50% 67%; }
-.art[data-art="music"] img { object-fit: contain; translate: 0 -14%; }
-.art[data-art="p12-bmc"] { background: radial-gradient(ellipse at top, #194783, #071122); }
+.art[data-art="pass-fail"] img { image-rendering: pixelated; object-position: 50% 76%; }
+.art[data-art="music"] {
+  background: radial-gradient(ellipse at 58% 30%, color-mix(in srgb, var(--accent) 28%, #151519), #0c0c10 85%);
+}
+.art[data-art="music"] img {
+  object-fit: fill;
+  translate: 0 -14%;
+  scale: .94 .86;
+  filter: grayscale(1);
+  mix-blend-mode: luminosity;
+  opacity: .52;
+  mask: linear-gradient(90deg, transparent, black 12%, black 48%, #0005 76%, black 92%, transparent),
+    repeating-linear-gradient(90deg, black 0 .34cqw, transparent .34cqw .8cqw);
+  mask-composite: intersect;
+}
+.art[data-art="music"] svg {
+  position: absolute;
+  width: 42%;
+  height: 72%;
+  left: 54%;
+  top: 3%;
+  color: var(--highlight);
+  filter: drop-shadow(0 1px 3px #000);
+}
+.art[data-art="p12-bmc"] {
+  background: radial-gradient(ellipse at top,
+    color-mix(in srgb, var(--accent) 38%, #101013), #0a0a0e);
+}
 .art[data-art="p12-bmc"] span {
   font: 900 17cqw Arial, sans-serif;
-  color: #bddfff;
+  color: color-mix(in srgb, var(--highlight) 78%, var(--accent));
   mask: repeating-linear-gradient(black 0 5px, transparent 5px 8px);
-  translate: 0 -30%;
+  translate: 0 -20%;
+}
+.art[data-art="acoustic-livestream"] {
+  background: linear-gradient(115deg, var(--accent), var(--highlight));
+}
+.art[data-art="acoustic-livestream"] img {
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
 }
 .art[data-art="portfolio"] {
   background: linear-gradient(#16130d66, #100e0bd9), url("/stone.webp") center / cover;
 }
 .art[data-art="portfolio"] span {
-  font-size: 12cqw;
+  font-size: 10.5cqw;
   font-variant: small-caps;
   letter-spacing: .08em;
-  padding-bottom: 4cqw;
+  padding-bottom: 2.5cqw;
   border-bottom: 1px solid var(--highlight);
   translate: 0 -32%;
 }
 .art[data-art="fpv-rc-car"] {
-  background: linear-gradient(125deg, #19130d 15%, transparent 90%),
-    repeating-conic-gradient(#bfa786 0 25%, #251e1b 0 50%) center / 4rem 4rem;
+  background: radial-gradient(ellipse at 66% 40%, color-mix(in srgb, var(--accent) 21%, #161619), #0b0b0e);
 }
-.art[data-art="fpv-rc-car"]::after {
-  content: "";
-  position: absolute;
-  inset: -50% 45% -50% 44%;
-  transform: skew(-32deg);
-  background: #bb4528;
-  border-right: .45rem solid #f2c79b;
+.art[data-art="fpv-rc-car"] img {
+  object-fit: contain;
+  object-position: 90% center;
 }
 @container (max-width: 1000px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

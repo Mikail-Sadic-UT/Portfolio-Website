@@ -9,9 +9,9 @@ const moves: Record<string, [number, number, number]> = {
 };
 
 // zoom above 1 starts the camera closer.
-export type Board = { src: string; zoom?: number };
+export type Board = { src: string; zoom?: number; exposure?: number };
 
-export function BoardModel({ title, src, zoom = 1 }: Board & { title: string }) {
+export function BoardModel({ title, src, zoom = 1, exposure }: Board & { title: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [board, setBoard] = useState<BoardScene | null>(null);
   const [failed, setFailed] = useState(false);
@@ -26,7 +26,7 @@ export function BoardModel({ title, src, zoom = 1 }: Board & { title: string }) 
       if (!entry.isIntersecting) return;
       observer.disconnect();
       import("./board-scene")
-        .then(({ createBoardScene }) => createBoardScene(element, src, zoom, abort.signal))
+        .then(({ createBoardScene }) => createBoardScene(element, src, zoom, abort.signal, exposure))
         .then(setBoard)
         .catch(() => { if (!abort.signal.aborted) setFailed(true); });
     }, { root: element.closest("article"), rootMargin: "200% 0px" });
@@ -35,7 +35,7 @@ export function BoardModel({ title, src, zoom = 1 }: Board & { title: string }) 
       observer.disconnect();
       abort.abort();
     };
-  }, [src, zoom]);
+  }, [src, zoom, exposure]);
 
   useEffect(() => { board?.setGlow(glow); }, [board, glow]);
   useEffect(() => { board?.setMotion(motion === "Reduced"); }, [board, motion]);

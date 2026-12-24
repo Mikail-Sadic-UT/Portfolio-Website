@@ -28,6 +28,7 @@ export type Project = {
   cover?: StaticImageData;
   demo?: "globe" | "pass-fail" | "ray-tracer" | "vlsi" | "music";
   boards?: BoardDesign[];
+  model?: Board;
   title: string;
   context?: string;
   paragraphs: string[];

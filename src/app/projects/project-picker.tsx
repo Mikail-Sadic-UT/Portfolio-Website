@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useLayoutEffect, useRef, type KeyboardEvent } from "react";
-import { Diamond } from "../art";
+import { Diamond, Saxophone } from "../art";
 import type { Project, ProjectGroup } from "./types";
 import styles from "./project-picker.module.css";
 
@@ -16,6 +16,7 @@ function Cover({ project }: { project: Project }) {
       ))}
       {project.slug === "p12-bmc" && <span>POWER12</span>}
       {project.slug === "portfolio" && <span>Mikail Sadic</span>}
+      {project.slug === "music" && <Saxophone />}
     </span>
   );
 }
@@ -48,10 +49,22 @@ type PickerProps = { group: ProjectGroup; path: string; initialSlug?: string };
 
 export function ProjectPicker({ group, path, initialSlug }: PickerProps) {
   const initialCard = useRef<HTMLAnchorElement>(null);
+  const lastCard = useRef<HTMLAnchorElement | null>(null);
   useLayoutEffect(() => {
     const card = initialCard.current;
     card?.focus({ preventScroll: true });
     if (initialSlug) card?.scrollIntoView({ block: "nearest" });
+
+    function restoreSelection(event: globalThis.KeyboardEvent) {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (!event.key.startsWith("Arrow") || !lastCard.current) return;
+      const article = lastCard.current.closest("article");
+      if (event.target !== document.body && event.target !== article) return;
+      event.preventDefault();
+      lastCard.current.focus();
+    }
+    window.addEventListener("keydown", restoreSelection);
+    return () => window.removeEventListener("keydown", restoreSelection);
   }, [initialSlug]);
 
   return (
@@ -64,12 +77,13 @@ export function ProjectPicker({ group, path, initialSlug }: PickerProps) {
             aria-disabled={project.planned} tabIndex={project.planned ? 0 : undefined}
             ref={project.slug === (initialSlug ?? group.projects[0].slug) ? initialCard : null}
             className={styles.card} style={{ animationDelay: `${index * 55}ms` }}
+            onFocus={event => { lastCard.current = event.currentTarget; }}
             onPointerMove={event => {
               if (event.pointerType === "mouse" && document.activeElement !== event.currentTarget) {
                 event.currentTarget.focus({ preventScroll: true });
               }
             }}>
-            {!project.planned && <Cover project={project} />}
+            {!project.planned && <span className={styles.frame}><Cover project={project} /></span>}
             {project.date && <span className={styles.date}>{project.date}</span>}
             <span className={styles.marker} aria-hidden="true"><Diamond /></span>
             <span className={styles.subtitle}>{project.subtitle}</span>
