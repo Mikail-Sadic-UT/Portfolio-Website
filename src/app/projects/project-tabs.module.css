@@ -1,0 +1,35 @@
+.parts { margin-top: 3rem; }
+.tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.tabs button {
+  position: relative;
+  padding: .9rem .4rem;
+  font: normal clamp(1.05rem, 2.2cqw, 1.75rem)/1.2 "Times New Roman", serif;
+  letter-spacing: .03em;
+}
+.tabs button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent) 20% 80%, transparent);
+  transform: scaleX(0);
+  transition: transform .35s var(--ease);
+}
+.tabs button:hover { color: var(--accent); }
+.tabs button[aria-selected="true"]::after { transform: none; }
+/* The focused tab is always the selected one, so its underline already marks it. */
+.tabs button:focus-visible { outline: none; }
+@media (forced-colors: active) {
+  .tabs button[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -3px; }
+}
+/* Tall enough that switching to a short part doesn't move the tabs. */
+.parts .panel { min-height: 75svh; margin-top: 0; padding-top: 1.75rem; animation: show .4s var(--ease); }
+.panel > :first-child { margin-top: 0; }
+@keyframes show {
+  from { opacity: 0; transform: translateY(.5rem); }
+}

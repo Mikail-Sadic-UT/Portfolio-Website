@@ -4,10 +4,9 @@ import { LocalizationDemo } from "./localization-demo";
 import type { ProjectSection } from "./types";
 import styles from "./project-sections.module.css";
 
-export function ProjectSections({ sections }: { sections: ProjectSection[] }) {
-  return sections.map(({ title, paragraphs, items, figure, diagram }) => (
-    <div key={title} className={styles.section}>
-      <h4>{title}</h4>
+export function SectionBody({ title, paragraphs, items, figure, diagram }: ProjectSection) {
+  return (
+    <>
       {paragraphs?.map(text => <p key={text}>{text}</p>)}
       {items && (
         <dl>
@@ -24,6 +23,15 @@ export function ProjectSections({ sections }: { sections: ProjectSection[] }) {
           <figcaption>{figure.caption}</figcaption>
         </figure>
       )}
+    </>
+  );
+}
+
+export function ProjectSections({ sections }: { sections: ProjectSection[] }) {
+  return sections.map(section => (
+    <div key={section.title} className={styles.section}>
+      <h4>{section.title}</h4>
+      <SectionBody {...section} />
     </div>
   ));
 }

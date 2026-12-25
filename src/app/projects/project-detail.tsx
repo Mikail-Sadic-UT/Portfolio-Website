@@ -9,6 +9,7 @@ import { PassFail } from "./pass-fail";
 import { PortfolioLayers } from "./portfolio-layers";
 import { PastPortfolio } from "./past-portfolio";
 import { ProjectSections } from "./project-sections";
+import { ProjectTabs } from "./project-tabs";
 import { RayTracerDemo } from "./ray-tracer-demo";
 import { VlsiLabs } from "./vlsi-labs";
 import type { Project } from "./types";
@@ -32,7 +33,7 @@ function ProjectLinks({ video, links }: Pick<Project, "video" | "links">) {
 }
 
 export function ProjectDetail({ project }: { project: Project }) {
-  const { boards, date, image, video, demo, sections: parts } = project;
+  const { boards, date, image, video, demo, sections, parts } = project;
   const [design, ...extras] = boards ?? [];
   const model = design?.board ?? project.model;
   const { title, paragraphs, links } = design ?? project;
@@ -50,7 +51,7 @@ export function ProjectDetail({ project }: { project: Project }) {
   return (
     <>
       <div className="project" id={design && `board-${design.slug}`} data-project={project.slug}
-        data-demo={demo} data-sections={parts ? "" : undefined}>
+        data-demo={demo} data-sections={sections || parts ? "" : undefined}>
         {demo === "vlsi" && <AdderDemo />}
         {intro}
         {project.slug === "portfolio" && <PortfolioLayers />}
@@ -82,7 +83,8 @@ export function ProjectDetail({ project }: { project: Project }) {
           </div>
         </section>
       )}
-      {parts && <ProjectSections sections={parts} />}
+      {sections && <ProjectSections sections={sections} />}
+      {parts && <ProjectTabs label={title} parts={parts} />}
       {demo === "globe" && <GlobeDemo />}
       {demo === "pass-fail" && <PassFail />}
       {demo === "ray-tracer" && <RayTracerDemo />}

@@ -19,7 +19,7 @@ Start in [src/content](src/content). Search that folder for a phrase from the pa
 - The Projects menu builds each category card from its projects’ covers and titles, in order. Projects marked `planned` are listed without a cover.
 - `subtitle` and `date` appear on the card. Omit `date` to hide it. The project page uses `context` if present, otherwise `subtitle`.
 - `paragraphs` is the main writeup. Each quoted string is a separate paragraph. Keep the comma after each entry. Curly quotes like “this” work inside a string.
-- `sections` holds longer writeups. `details` holds the expandable “How it works” text.
+- `sections` holds longer writeups. `parts` splits a long one into tabs, each with its own optional `sections`. `details` holds the expandable “How it works” text.
 - `planned: true` shows a placeholder card. Remove that line when the page is ready.
 - `slug` is the link address. Keep it stable when renaming a project. Category names also form part of the URL.
 

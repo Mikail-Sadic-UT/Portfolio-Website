@@ -37,11 +37,37 @@ function timingCurve(difference: number) {
   return "M" + points.join("L");
 }
 
+// How far it is from a recorder, through the source, to the edge of the map.
+function edgeDistance(recorder: number, source: Point) {
+  const dx = source.x - recorder;
+  const dy = source.y - baseline;
+  const reach = Math.min(
+    dx ? ((dx > 0 ? width : 0) - recorder) / dx : Infinity,
+    dy ? ((dy > 0 ? height : 0) - baseline) / dy : Infinity,
+  );
+  return Number.isFinite(reach) ? reach * distance(source, recorder) : 1;
+}
+
+// A widening beam from a recorder through the source and off the map. Its gradient fades it out on the way.
+function beam(recorder: number, source: Point) {
+  const range = distance(source, recorder);
+  if (!range) return null;
+  const reach = 400 / range;
+  const x = recorder + (source.x - recorder) * reach;
+  const y = baseline + (source.y - baseline) * reach;
+  // Hold the width at the source steady, but don't let a close source open the beam too far.
+  const spread = 9 / Math.max(range, 60);
+  const dx = (x - recorder) * spread;
+  const dy = (y - baseline) * spread;
+  return `${recorder},${baseline} ${x - dy},${y + dx} ${x + dy},${y - dx}`;
+}
+
 export function LocalizationDemo() {
   const [source, setSource] = useState({ x: 115, y: 39 });
   const rangeA = distance(source, left);
   const rangeB = distance(source, right);
   const curve = timingCurve(rangeA - rangeB);
+  const beams = [beam(left, source), beam(right, source)];
   const timeA = rangeA / metersPerMs;
   const timeB = rangeB / metersPerMs;
   const gap = Math.abs(timeA - timeB);
@@ -81,31 +107,48 @@ export function LocalizationDemo() {
         }}>
         <svg viewBox="0 0 300 160" aria-hidden="true">
           <defs>
-            <radialGradient id="beam-falloff" gradientUnits="userSpaceOnUse" cx={source.x} cy={source.y} r="180">
-              <stop stopColor="var(--accent)" />
-              <stop offset="1" stopColor="var(--accent)" stopOpacity=".25" />
+            {/* Each beam builds up to the source, then carries on behind it as a faint tail. */}
+            {[rangeA, rangeB].map((range, index) => {
+              const recorder = index ? right : left;
+              const end = edgeDistance(recorder, source);
+              const tail = end - range;
+              return (
+                <radialGradient key={index} id={`beam-falloff-${index}`} gradientUnits="userSpaceOnUse"
+                  cx={recorder} cy={baseline} r={end}>
+                  <stop stopColor="var(--accent)" stopOpacity={Math.max(.14, 1 - range / 200)} />
+                  <stop offset={range / end} stopColor="var(--accent)" />
+                  <stop offset={(range + Math.min(14, tail * .2)) / end} stopColor="var(--accent)" stopOpacity=".28" />
+                  <stop offset={(range + tail * .55) / end} stopColor="var(--accent)" stopOpacity=".09" />
+                  <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
+                </radialGradient>
+              );
+            })}
+            <radialGradient id="overlap-falloff" gradientUnits="userSpaceOnUse" cx={source.x} cy={source.y} r="45">
+              <stop stopColor="var(--hot)" />
+              <stop offset="1" stopColor="var(--hot)" stopOpacity="0" />
             </radialGradient>
+            {beams.map((points, index) => points && (
+              <clipPath key={index} id={index ? "beam-b" : "beam-a"}><polygon points={points} /></clipPath>
+            ))}
             <filter id="localization-spread" filterUnits="userSpaceOnUse" x="-12" y="-12" width="324" height="184">
-              <feGaussianBlur stdDeviation="3.5" />
+              <feGaussianBlur stdDeviation="4" />
             </filter>
           </defs>
           <g filter="url(#localization-spread)">
-            {[left, right].map((x, index) => {
-              const range = index === 0 ? rangeA : rangeB;
-              if (!range) return null;
-              // Keep the width at the source fixed so blur doesn't dim shorter beams.
-              const dx = (source.x - x) * 6 / range;
-              const dy = (source.y - baseline) * 6 / range;
-              const strength = .85 / (1 + range / 85);
-              return (
-                <polygon key={x} fill="url(#beam-falloff)" opacity={strength}
-                  points={`${x},${baseline} ${source.x - dy},${source.y + dx} ${source.x + dy},${source.y - dx}`} />
-              );
-            })}
+            {beams.map((points, index) => points && (
+              <polygon key={index} className={styles.beam} fill={`url(#beam-falloff-${index})`} points={points} />
+            ))}
             <path className={styles.timingBand} d={curve} />
+            {/* Clipping one beam by the other, then the timing band by both, lights up only where they agree. */}
+            {beams[0] && beams[1] && (
+              <g clipPath="url(#beam-a)">
+                <polygon className={styles.overlap} fill="url(#overlap-falloff)" points={beams[1]} />
+                <g clipPath="url(#beam-b)"><path className={styles.match} d={curve} /></g>
+              </g>
+            )}
           </g>
           <path d={`M${left} ${baseline}H${right}`} stroke="currentColor" opacity=".4" strokeDasharray="1 3" />
-          <g strokeOpacity=".32">
+          <g strokeOpacity=".16">
             {[left, right].map(x => (
               <line key={x} x1={x} y1={baseline} x2={source.x} y2={source.y} stroke="var(--accent)" />
             ))}

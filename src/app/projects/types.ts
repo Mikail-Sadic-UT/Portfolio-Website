@@ -9,6 +9,8 @@ export type ProjectSection = {
   diagram?: "acl" | "localization";
 };
 
+export type ProjectPart = ProjectSection & { sections?: ProjectSection[] };
+
 export type BoardDesign = {
   title: string;
   slug: string;
@@ -35,6 +37,8 @@ export type Project = {
   image?: StaticImageData;
   // Titled parts shown at full width below the main text.
   sections?: ProjectSection[];
+  // Tabs below the main text, for a long writeup. Each can hold its own sections.
+  parts?: ProjectPart[];
   details?: {
     title: string;
     sections: { title: string; paragraphs: string[] }[];

@@ -3,6 +3,7 @@
   --line: color-mix(in srgb, var(--accent) 34%, transparent);
   --timing: light-dark(#176285, #8ed4ee);
   --source: light-dark(#251d18, #fffaf0);
+  --hot: light-dark(var(--glow), color-mix(in srgb, var(--highlight) 75%, white));
   display: grid;
   grid-template-columns: minmax(0, 1fr) 15rem;
   align-items: center;
@@ -43,8 +44,16 @@
   fill: none;
   stroke: var(--timing);
   vector-effect: none;
-  stroke-width: 7;
-  opacity: .44;
+  stroke-width: 10;
+  opacity: .38;
+}
+.beam { opacity: .5; }
+.overlap { opacity: .75; }
+.map .match {
+  fill: none;
+  stroke: var(--hot);
+  vector-effect: none;
+  stroke-width: 12;
 }
 .map text {
   text-anchor: middle;
@@ -77,13 +86,16 @@
 .legend span::before {
   content: "";
   width: 1.7rem;
-  border-top: 1px solid var(--accent);
+  height: .5rem;
+  background: var(--accent);
+  filter: blur(2.5px);
 }
-.legend span:nth-child(2)::before { border-top: 1px dashed var(--timing); }
+.legend span:nth-child(2)::before { background: var(--timing); }
 .legend span:last-child::before {
   width: .75rem;
   height: .75rem;
   margin-inline: .475rem;
+  filter: none;
   border: 1px solid var(--source);
   border-radius: 50%;
   background: radial-gradient(circle, var(--source) 28%, transparent 32%);

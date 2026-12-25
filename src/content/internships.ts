@@ -68,22 +68,27 @@ export const internships: ProjectGroup = {
         "We’ve written it up as a paper and are working on publishing it in the IEEE Journal of Oceanic Engineering.",
         "After the internship I continued working on it part-time, upgrading it to be more powerful and useful going forward. More on that below.",
       ],
-      sections: [
+      parts: [
         {
-          title: "The pipeline",
-          paragraphs: [
-            "On each recorder, a mini PC runs Python code that collects the audio, timestamps it and queues it up to send. Every five seconds, another 2 MB chunk goes out over Starlink. The server turns those into WAV files and puts them on a website, where we can check on the recorders and grab the audio.",
-            "It’s all on a private network, through the Tailscale VPN, so it’s secure, and we can start and stop recordings or push new code without driving out to the recorder.",
-            "Power was the other big thing to plan around. Everything is running on batteries, and extended periods of low sunlight or high power usage would make the project, well, not very useful. Each recorder uses about 30 W, and roughly 25 W of that is just the Starlink dish. On a sunny day, two solar panels about break even. We were able to optimize it so that, barring a long stretch of low sunlight, the system could run indefinitely.",
-          ],
-          diagram: "acl",
-        },
-        {
-          title: "Keeping the clocks together",
-          paragraphs: [
-            "To work out where a sound came from, you compare when it reached each recorder. Sound covers about 15 m of water in 10 ms, so even a small clock error throws the answer off, and normal computer clocks can drift by over a second a day.",
-            "We fixed that with GPS. The Starlink dish gives each mini PC the time to within about 10 ms, and a GPS clock drives the audio sampling directly and starts each recording right on the second. That keeps the two recorders within 20 µs of each other, which is a single audio sample. (It’s probably even closer, but we never tested it, since anything smaller than one sample would be undetectable.)",
-            "To check it, we put a microphone from each recorder side by side on the pavement and clanked a piece of metal next to them. The sound showed up at the same moment in both streams even though both nodes were completely disconnected from each other and streaming/timestamping what they heard.",
+          title: "How it works",
+          sections: [
+            {
+              title: "The pipeline",
+              paragraphs: [
+                "On each recorder, a mini PC runs Python code that collects the audio, timestamps it and queues it up to send. Every five seconds, another 2 MB chunk goes out over Starlink. The server turns those into WAV files and puts them on a website, where we can check on the recorders and grab the audio.",
+                "It’s all on a private network, through the Tailscale VPN, so it’s secure, and we can start and stop recordings or push new code without driving out to the recorder.",
+                "Power was the other big thing to plan around. Everything is running on batteries, and extended periods of low sunlight or high power usage would make the project, well, not very useful. Each recorder uses about 30 W, and roughly 25 W of that is just the Starlink dish. On a sunny day, two solar panels about break even. We were able to optimize it so that, barring a long stretch of low sunlight, the system could run indefinitely.",
+              ],
+              diagram: "acl",
+            },
+            {
+              title: "Keeping the clocks together",
+              paragraphs: [
+                "To work out where a sound came from, you compare when it reached each recorder. Sound covers about 15 m of water in 10 ms, so even a small clock error throws the answer off, and normal computer clocks can drift by over a second a day.",
+                "We fixed that with GPS. The Starlink dish gives each mini PC the time to within about 10 ms, and a GPS clock drives the audio sampling directly and starts each recording right on the second. That keeps the two recorders within 20 µs of each other, which is a single audio sample. (It’s probably even closer, but we never tested it, since anything smaller than one sample would be undetectable.)",
+                "To check it, we put a microphone from each recorder side by side on the pavement and clanked a piece of metal next to them. The sound showed up at the same moment in both streams even though both nodes were completely disconnected from each other and streaming/timestamping what they heard.",
+              ],
+            },
           ],
         },
         {
