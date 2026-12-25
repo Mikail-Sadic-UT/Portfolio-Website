@@ -45,7 +45,7 @@
 .actions output { flex: 1 0 auto; font-size: .9rem; }
 @container (max-width: 480px) {
   .actions output { flex-basis: 100%; }
-  .actions button { flex: 1; padding: 0; }
+  .actions button { padding-inline: .9rem; }
 }
 .adder figcaption { margin-top: .8rem; color: var(--muted); }
 @container (max-width: 900px) {

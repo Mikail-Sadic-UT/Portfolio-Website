@@ -763,29 +763,44 @@ article p { max-width: 60ch; }
 }
 .project-links a { line-height: 1.6; }
 .control {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .65rem;
-  min-height: 2.6rem;
-  padding: 0 1.1rem;
-  color: var(--muted);
-  font: .9rem var(--font-code), monospace;
-  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
-  background: linear-gradient(105deg, transparent 30%, color-mix(in srgb, var(--highlight) 22%, transparent), transparent 70%) -100% 0 / 50% 100% no-repeat;
-  transition: color .25s, border-color .25s, background-color .25s;
-}
-.control:is(:hover, :focus-visible, [aria-pressed="true"]):not(:disabled) {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-/* The light crosses once on the way in and resets unseen on the way out. */
-.control:is(:hover, :focus-visible):not(:disabled) {
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font: 1.1rem "Times New Roman", serif;
+  /* Keep the full tap target while the fill and sweep share the brackets' edges. */
+  border-block: .25rem solid transparent;
+  background: linear-gradient(105deg, transparent 30%, color-mix(in srgb, var(--highlight) 22%, transparent), transparent 70%) -100% 0 / 50% 100% no-repeat padding-box;
   background-color: color-mix(in srgb, var(--accent) 7%, transparent);
-  background-position: 200% 0;
-  transition: color .25s, border-color .25s, background-color .25s, background-position .7s var(--ease);
+  transition: color .25s, background-color .25s;
 }
-.control:is([aria-pressed="true"], :active):not(:disabled) { background-color: color-mix(in srgb, var(--accent) 13%, transparent); }
+.control::before, .control::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: .45rem;
+  border-block: 1px solid var(--accent);
+  opacity: .65;
+  transition: opacity .25s, width .25s var(--ease);
+}
+.control::before { left: 0; border-left: 1px solid var(--accent); }
+.control::after { right: 0; border-right: 1px solid var(--accent); }
+/* The light crosses once on the way in and resets unseen on the way out. */
+.display .control:is(:hover, :focus-visible):not(:disabled) {
+  color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 11%, transparent);
+  background-position: 200% 0;
+  transition: color .25s, background-color .25s, background-position .7s var(--ease);
+}
+.control:is(:hover, :focus-visible):not(:disabled)::before,
+.control:is(:hover, :focus-visible):not(:disabled)::after {
+  opacity: 1;
+  width: .85rem;
+}
+.display .control:active:not(:disabled) { background-color: color-mix(in srgb, var(--accent) 18%, transparent); }
 .control:disabled { opacity: .4; cursor: default; }
 /* The underline draws in from the left, followed by the same thread of light as the menu circuits. */
 .text-link {

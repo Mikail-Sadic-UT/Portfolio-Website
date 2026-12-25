@@ -50,7 +50,7 @@
 .controls output { text-align: right; color: var(--accent); }
 .details a { color: var(--accent); }
 .controls input { width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; height: 2.75rem; }
-.controls svg { width: .8rem; height: .8rem; fill: currentColor; }
+.controls svg { width: .8rem; height: .8rem; fill: var(--accent); }
 .demo .note { font-size: .78rem; margin-top: .1rem; }
 .details summary {
   display: flex;
