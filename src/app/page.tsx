@@ -307,7 +307,8 @@ export default function Home() {
                     if (actionFocused && active === index) event.preventDefault();
                   }}
                   onPointerEnter={() => {
-                    if (twoTap || actionFocused) return;
+                    if (twoTap) return;
+                    action.current?.blur();
                     selectItem(index);
                   }}
                   onFocus={() => {
