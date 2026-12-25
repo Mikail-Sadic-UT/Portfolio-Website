@@ -52,18 +52,54 @@
 .controls input { width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; height: 2.75rem; }
 .controls svg { width: .8rem; height: .8rem; fill: currentColor; }
 .demo .note { font-size: .78rem; margin-top: .1rem; }
-.details summary { cursor: pointer; padding-block: .5rem; list-style: none; }
+/* A framed bar with an Open/Close hint, so it reads as something to press. */
+.details summary {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  background: color-mix(in srgb, var(--accent) 3%, transparent);
+  transition: background-color .2s ease, border-color .2s ease;
+}
 .details summary::-webkit-details-marker { display: none; }
+.details summary:focus-visible, .details summary:active {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
 .details summary::before {
   content: "";
-  display: inline-block;
+  flex: none;
   width: .36em;
   height: .36em;
-  margin: 0 .6em .14em .08em;
+  margin: 0 .75em 0 .08em;
   border: solid currentColor;
   border-width: 2px 2px 0 0;
   transform: rotate(45deg);
-  transition: transform .25s var(--ease);
+  transition: transform .25s var(--ease), translate .2s var(--ease);
+}
+.details summary::after {
+  content: "Open" / "";
+  margin-left: auto;
+  padding-left: 1rem;
+  font: .75rem var(--font-code), monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .55;
+}
+.details[open] summary::after { content: "Close" / ""; }
+/* Only where there is a pointer, so a tap on a phone does not leave the highlight stuck. */
+@media (hover: hover) {
+  .details summary:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
+  }
+  .details summary:hover::before { translate: .2em 0; }
+  .details[open] summary:hover::before { translate: 0 .15em; }
+  .details summary:hover::after { opacity: .85; }
 }
 .details[open] summary::before { transform: rotate(135deg); }
 @media (prefers-reduced-motion: no-preference) {
@@ -80,5 +116,6 @@
   }
   .details > div { min-height: 0; overflow: clip; }
 }
+.details > div { padding-inline: 1.25rem; }
 .details h4 { margin-top: 1.6rem; font-size: 1.35rem; }
 .details a { display: inline-block; margin-top: 1rem; font: .9rem var(--font-code), monospace; }
