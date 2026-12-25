@@ -154,6 +154,12 @@ export function CellScene({ cell, inputs, onFlip, onZoom }: {
   );
 }
 
+export const gateLabels: Record<Gate, string> = {
+  merge: "AOI21",
+  carry: "INV",
+  both: "NAND2",
+  keep: "INV",
+};
 const gateSpots: Record<Gate, Point & { kind: GateKind; name: string }> = {
   merge: { x: 215, y: 110, kind: "aoi", name: "And-or-invert gate that merges the carries" },
   carry: { x: 350, y: 110, kind: "inverter", name: "Inverter that makes the group G" },
@@ -209,6 +215,7 @@ export function GateScene({ cell, inputs, onFlip, onZoom }: {
             <Hotspot key={gate} label={`${name}, output ${+gates[gate].out}. Show its transistors`} onPress={() => onZoom(gate)}>
               <rect className={styles.target} x={x - (kind === "aoi" ? 46 : 28)} y={y - 30} width={kind === "aoi" ? 90 : 66} height="60" />
               <GateSymbol kind={kind} x={x} y={y} />
+              <text className={styles.label} x={x} y={y - 40}>{gateLabels[gate]}</text>
             </Hotspot>
           );
         })}

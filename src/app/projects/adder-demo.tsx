@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import {
-  CellScene, GateScene, Hotspot, LayoutScene, TransistorScene, cellFocus, cellName, gateFocus, gateOutput, isGrey, kindOf, solveCell,
+  CellScene, GateScene, Hotspot, LayoutScene, TransistorScene, cellFocus, cellName, gateFocus, gateLabels, gateOutput, isGrey, kindOf, solveCell,
   spanOf, transistorFocus, type Cell, type Gate, type Layer, type Point,
 } from "./adder-zoom";
 import styles from "./adder-demo.module.css";
@@ -53,6 +53,9 @@ function Row({ name, value, onChange }: { name: string; value: number; onChange:
 }
 
 const cells: Cell[] = spans.flatMap((span, index) => bits.filter(bit => bit >= span).map(bit => ({ level: index + 1, bit })));
+const defaultBlack = { level: 3, bit: 11 };
+const defaultGrey = { level: 3, bit: 7 };
+const steps = ["Adder", "Cell", "Gates", "Transistors", "Layout"];
 const sameCell = (a: Cell, b: Cell) => a.level === b.level && a.bit === b.bit;
 
 // Up and down skip to the nearest row that has a cell in this column.
@@ -88,7 +91,7 @@ const captions = {
 export function AdderDemo() {
   const [[a, b], setInputs] = useState([23283, 11341]);
   const [depth, setDepth] = useState(0);
-  const [cell, setCell] = useState<Cell>({ level: 3, bit: 11 });
+  const [cell, setCell] = useState<Cell>(defaultBlack);
   const [gate, setGate] = useState<Gate>("merge");
   // Inputs flipped while zoomed in. They reset on the way back out so the adder stays correct.
   const [cellFlips, setCellFlips] = useState<number[]>([]);
@@ -120,7 +123,6 @@ export function AdderDemo() {
   const gateInputs = solved[gate].inputs.map((value, i) => value !== gateFlips.includes(i));
   const grey = isGrey(cell);
   const kind = kindOf(gate);
-  const steps = ["Adder", cellName(cell), "Gates", "Transistors", "Layout"];
   const [g, p, lowG, lowP] = cellInputs.map(Number);
   const [inA, inB, inC] = gateInputs.map(Number);
   const logic = { inverter: `not ${inA}`, nand: `not (${inA} and ${inB})`, aoi: `not ((${inA} and ${inB}) or ${inC})` }[kind];
@@ -132,6 +134,7 @@ export function AdderDemo() {
   function pickCell(next: Cell) {
     if (sameCell(next, cell)) return;
     setCell(next);
+    setCellFlips([]);
     setGate("merge");
   }
   function zoom(next: number) {
@@ -146,7 +149,21 @@ export function AdderDemo() {
     if (!refocus.current) return;
     refocus.current = false;
     figure.current?.querySelector<HTMLElement>("[aria-current]")?.focus({ preventScroll: true });
-  }, [depth]);
+  }, [depth, cell]);
+
+  function stepButton(index: number, target?: Cell) {
+    const selected = !target || isGrey(target) === grey;
+    return (
+      <button type="button" data-path={selected && index <= depth}
+        aria-current={selected && index === depth ? "step" : undefined}
+        onClick={() => {
+          if (target && !selected) pickCell(target);
+          zoom(index);
+        }}>
+        {target ? cellName(target) : steps[index]}
+      </button>
+    );
+  }
 
   const flip = <T,>(entry: T) => (entries: T[]) => entries.includes(entry) ? entries.filter(other => other !== entry) : [...entries, entry];
   function moveCell(event: KeyboardEvent<SVGSVGElement>) {
@@ -166,7 +183,9 @@ export function AdderDemo() {
       }}>
       <nav className={styles.steps} aria-label="Zoom level">
         {steps.map((step, index) => (
-          <button key={index} type="button" aria-current={index === depth ? "step" : undefined} onClick={() => zoom(index)}>{step}</button>
+          <span key={step} data-reached={index <= depth}>
+            {step === "Cell" ? <>{stepButton(index, defaultBlack)}{stepButton(index, defaultGrey)}</> : stepButton(index)}
+          </span>
         ))}
       </nav>
       <div className={styles.frame}>
@@ -229,24 +248,31 @@ export function AdderDemo() {
           <LayoutScene kind={kind} inputs={gateInputs} hidden={hiddenLayers} onFlip={input => setGateFlips(flip(input))}
             onLayer={layer => setHiddenLayers(flip(layer))} />
         </Scene>
+        {depth >= 3 && <span className={styles.gateLabel}>{gateLabels[gate]}</span>}
       </div>
       <div className={styles.actions}>
-        {depth === 0 ? (
-          <>
-            <output>{a.toLocaleString("en-US")} + {b.toLocaleString("en-US")} = {sum.toLocaleString("en-US")}</output>
+        <div inert={depth !== 0}>
+          <output>{a.toLocaleString("en-US")} + {b.toLocaleString("en-US")} = {sum.toLocaleString("en-US")}</output>
+          <div className={styles.buttons}>
             <button className="control" type="button" onClick={() => setInputs([65535, 1])}>Longest carry</button>
             <button className="control" type="button"
               onClick={() => setInputs([Math.floor(Math.random() * 65536), Math.floor(Math.random() * 65536)])}>Random</button>
-          </>
-        ) : (
-          <>
-            <output>{readout}</output>
+            <button className="control" type="button" onClick={() => zoom(1)}>Zoom in</button>
+          </div>
+        </div>
+        <div inert={depth === 0}>
+          <output>{readout}</output>
+          <div className={styles.buttons}>
             <button className="control" type="button" onClick={() => zoom(depth - 1)}>Zoom out</button>
             {depth < steps.length - 1 && <button className="control" type="button" onClick={() => zoom(depth + 1)}>Zoom in</button>}
-          </>
-        )}
+          </div>
+        </div>
       </div>
-      <figcaption>{captions[caption]}</figcaption>
+      <figcaption>
+        {Object.entries(captions).map(([key, text]) => (
+          <span key={key} inert={key !== caption}>{text}</span>
+        ))}
+      </figcaption>
     </figure>
   );
 }

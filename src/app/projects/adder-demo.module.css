@@ -14,11 +14,36 @@
   color: var(--accent);
   font: .85rem/1.55 var(--font-code), monospace;
 }
-.steps { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin-bottom: .4rem; }
-.steps button { position: relative; padding: .35rem 0; font: inherit; color: var(--muted); transition: color .2s; }
-.steps button + button::before { content: "›" / ""; position: absolute; right: calc(100% + .3rem); color: var(--muted); opacity: .6; }
+.steps {
+  --trail: color-mix(in srgb, var(--accent) 65%, var(--muted));
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .2rem 1.1rem;
+  margin-bottom: .4rem;
+}
+.steps > span { position: relative; display: grid; justify-items: start; }
+.steps > span + span::before {
+  content: "›" / "";
+  position: absolute;
+  right: calc(100% + .3rem);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  opacity: .6;
+}
+.steps button { position: relative; padding: 0; font: inherit; color: var(--muted); transition: color .2s; }
+.steps [data-reached="true"]::before, .steps button[data-path="true"] { color: var(--trail); opacity: 1; }
 .steps button:is(:hover, [aria-current]) { color: var(--accent); }
-.steps button[aria-current] { text-decoration: underline 1px; text-underline-offset: .35em; }
+.steps button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-bottom: 1px solid currentColor;
+  transform: scaleX(0);
+  transition: transform .35s var(--ease);
+}
+.steps button[aria-current]::after { transform: none; }
 /* Shows that Escape will zoom out. */
 .adder:focus { outline: none; }
 .adder:focus-within .frame { border-color: var(--accent); }
@@ -27,6 +52,14 @@
   overflow: clip;
   border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
   background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 10%, transparent), transparent 76%);
+}
+.gateLabel {
+  position: absolute;
+  top: 2.5cqw;
+  left: 3cqw;
+  font-size: clamp(.7rem, 2.8cqw, .95rem);
+  line-height: 1;
+  pointer-events: none;
 }
 /* The adder sets the frame's size and the other scenes fill it, so zooming never moves the page. */
 /* Keeps text from jumping onto the pixel grid when a zoom ends. */
@@ -93,13 +126,19 @@
 @keyframes light {
   from { opacity: 0; }
 }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; min-height: 3rem; margin-top: .9rem; }
-.actions output { flex: 1 0 auto; font-size: .9rem; white-space: pre-line; }
+/* Stack alternatives so the tallest one sets the height at each width. */
+.actions, .adder figcaption { display: grid; }
+.actions > div, .adder figcaption > span { grid-area: 1 / 1; }
+.actions > [inert], .adder figcaption > [inert] { visibility: hidden; }
+.actions { margin-top: .9rem; }
+.actions > div, .buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .45rem; }
+.actions > div { align-content: center; min-height: 3rem; }
+/* Reserve the widest sum (65,535 + 65,535 = 131,070) so changing bits never rewraps the controls. */
+.actions output { flex: 1 0 25ch; display: grid; align-items: center; min-height: 2lh; font-size: .9rem; white-space: pre-line; }
+.actions button { padding-inline: .65rem; font-size: 1.05rem; }
 @container (max-width: 480px) {
   .steps { gap: .2rem .85rem; font-size: .75rem; }
-  .steps button + button::before { right: calc(100% + .2rem); }
-  .actions output { flex-basis: 100%; }
-  .actions button { padding-inline: .9rem; }
+  .steps > span + span::before { right: calc(100% + .2rem); }
 }
 .adder figcaption { margin-top: .8rem; color: var(--muted); }
 @container (max-width: 900px) {
