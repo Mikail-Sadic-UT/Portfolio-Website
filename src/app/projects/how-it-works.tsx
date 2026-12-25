@@ -5,7 +5,7 @@ import styles from "./globe.module.css";
 export function HowItWorks({ title, sections, note, link }: NonNullable<Project["details"]>) {
   return (
     <details className={styles.details}>
-      <summary>{title}</summary>
+      <summary>{title}<span className={styles.toggleStroke} aria-hidden="true" /></summary>
       <div>
         {sections.map(section => (
           <Fragment key={section.title}>

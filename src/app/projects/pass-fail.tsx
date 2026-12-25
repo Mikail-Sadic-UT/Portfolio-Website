@@ -1,12 +1,13 @@
 import { controls } from "@/content/university/pass-fail";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Lab9, buttons, movement, readInput, type Button, type Cue, type Screen } from "./pass-fail-engine";
-import { renderLCD } from "./pass-fail-display";
+import { gameOverDelayTicks, renderLCD } from "./pass-fail-display";
 import styles from "./pass-fail.module.css";
 
 const directions = ["↑", "→", "↓", "←"];
 const actions = ["Pause", "Fire", "Speed", "Warp"];
 const scoreKey = "portfolio.pass-fail.high-score";
+const scanDuration = 420;
 
 function savedScore() {
   if (typeof window === "undefined") return 0;
@@ -106,13 +107,18 @@ export function PassFail() {
     let previous = 0;
     let lastScreen: Screen | undefined;
     let lastLives = -1;
+    let revealStarted = 0;
+    let lastRevealRows = 128;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const display = screen.closest(".display");
     const step = 1000 / 30;
     function loop(now: number) {
       if (!ctx || !visible) return;
       previous = previous ? Math.max(previous, now - 100) : now - step;
-      const changed = lastScreen !== game.screen || lastLives !== game.battle.lives;
-      const moving = game.screen === "play" || ((game.screen === "win" || game.screen === "gameOver") && game.elapsed < 23);
-      if (now - previous >= step || changed) {
+      const ticking = now - previous >= step;
+      const previousElapsed = game.elapsed;
+      const wasMoving = game.screen === "play" || ((game.screen === "win" || game.screen === "gameOver") && game.elapsed < 23);
+      if (ticking) {
         while (now - previous >= step) {
           // Even a short tap between two 30 Hz ticks must reach the hardware switch.
           const keys = taps.current.size ? new Set([...held.current, ...taps.current]) : held.current;
@@ -120,16 +126,29 @@ export function PassFail() {
           taps.current.clear();
           previous += step;
         }
-        if (changed || moving) renderLCD(ctx, atlas, game);
-        if (lastScreen === undefined) setReady(true);
-        if (lastScreen !== game.screen && (game.screen === "win" || game.screen === "gameOver")) {
-          recordScore(game.battle.score);
-        }
-        if (lastScreen !== game.screen || lastLives !== game.battle.lives) {
-          lastScreen = game.screen;
-          lastLives = game.battle.lives;
-          setPanel({ screen: lastScreen, lives: lastLives });
-        }
+      }
+      const screenChanged = lastScreen !== game.screen;
+      const ending = game.screen === "win" || game.screen === "gameOver";
+      if (screenChanged) {
+        revealStarted = game.screen !== "play" && !ending ? now : 0;
+      }
+      if (game.screen === "gameOver" && previousElapsed < gameOverDelayTicks && game.elapsed >= gameOverDelayTicks) {
+        revealStarted = now;
+      }
+      const revealRows = revealStarted && !reducedMotion.matches && display?.getAttribute("data-motion") !== "Reduced"
+        ? Math.min(screen.height, Math.floor((now - revealStarted) * screen.height / scanDuration))
+        : 128;
+      if (revealRows === 128) revealStarted = 0;
+      if (screenChanged || lastLives !== game.battle.lives || (ticking && wasMoving) || revealRows !== lastRevealRows) {
+        renderLCD(ctx, atlas, game, revealRows);
+        lastRevealRows = revealRows;
+      }
+      if (lastScreen === undefined) setReady(true);
+      if (screenChanged && ending) recordScore(game.battle.score);
+      if (screenChanged || lastLives !== game.battle.lives) {
+        lastScreen = game.screen;
+        lastLives = game.battle.lives;
+        setPanel({ screen: lastScreen, lives: lastLives });
       }
       frame = requestAnimationFrame(loop);
     }
@@ -239,7 +258,7 @@ export function PassFail() {
         <div className={styles.toolbar}>
           <button type="button" role="switch" aria-label="Power" aria-checked={powered}
             onClick={() => powered ? powerOff() : setPowered(true)}>
-            Power <span>{powered ? "On" : "Off"}</span>
+            Power <span className={styles.switchTrack} aria-hidden="true"><span>{powered ? "On" : "Off"}</span></span>
           </button>
           <button type="button" role="switch" aria-label="Sound" aria-checked={sound} onClick={() => {
             if (sound) {
@@ -253,7 +272,7 @@ export function PassFail() {
               }
             }
             setSound(!sound);
-          }}>Sound <span>{sound ? "On" : "Off"}</span></button>
+          }}>Sound <span className={styles.switchTrack} aria-hidden="true"><span>{sound ? "On" : "Off"}</span></span></button>
           <span className={styles.score} aria-live="polite">
             High score <strong>{String(highScore).padStart(3, "0")}</strong>
           </span>

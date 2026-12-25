@@ -5,8 +5,10 @@ const colors: Record<string, string> = {
   WHITE: "#fff", RED: "#f00", GREEN: "#0f0", YELLOW: "#ff0", ORANGE: "#ff6600", PURPLE: "#6a0dad",
 };
 const names = ["Demo", "Easy", "Normal", "Hard", "No-Hit", "TELANG"];
+export const gameOverDelayTicks = 3;
+const winDelayTicks = 8;
 
-export function renderLCD(ctx: CanvasRenderingContext2D, atlas: HTMLImageElement, game: Lab9) {
+export function renderLCD(ctx: CanvasRenderingContext2D, atlas: HTMLImageElement, game: Lab9, revealRows = 128) {
   const { screen, mode, battle, elapsed } = game;
   ctx.fillStyle = "#000";
   ctx.fillRect(0, 0, 160, 128);
@@ -38,18 +40,26 @@ export function renderLCD(ctx: CanvasRenderingContext2D, atlas: HTMLImageElement
     }
   }
 
+  function reveal(drawContent: () => void) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, 160, revealRows);
+    ctx.clip();
+    drawContent();
+    ctx.restore();
+  }
+
   switch (screen) {
-    case "telang": return sprite("telang", -1, 0);
-    case "options": return draw(screens.drawEngOpt);
+    case "telang": return reveal(() => sprite("telang", -1, 0));
+    case "options": return reveal(() => draw(screens.drawEngOpt));
     case "controls": case "info": case "lore": case "answers":
-      return draw(screens[`${screen}Eng`]);
-    case "title": {
+      return reveal(() => draw(screens[`${screen}Eng`]));
+    case "title": return reveal(() => {
       draw(screens.drawTitleEng);
       const label = names[mode];
       text(20 - label.length, 12, "Mode: ");
       text(26 - label.length, 12, label, 1, ["WHITE", "GREEN", "YELLOW", "ORANGE", "RED", "PURPLE"][mode]);
-      return;
-    }
+    });
   }
 
   sprite(battle.lives ? "player" : "explosionsmall", 153 - battle.x, battle.y - 5);
@@ -62,14 +72,22 @@ export function renderLCD(ctx: CanvasRenderingContext2D, atlas: HTMLImageElement
   sprite(battle.warpReady ? "indicatorgreen" : "indicator", 153, 1);
 
   if (screen === "pause") {
-    text(8, 2, "PAUSED", 2);
-    text(7, 9, "Pauses left: ", 1, "ORANGE");
-    text(20, 9, String(battle.pauses));
+    reveal(() => {
+      text(8, 2, "PAUSED", 2);
+      text(7, 9, "Pauses left: ", 1, "ORANGE");
+      text(20, 9, String(battle.pauses));
+    });
   }
   if (screen === "gameOver" && battle.crashed) text(8, 9, "You crashed!", 1, "ORANGE");
-  if ((screen === "win" || screen === "gameOver") && elapsed >= 8) {
-    draw(screens[`${screen}Eng`]);
-    text(15 + Number(screen === "gameOver"), 7, String(battle.score));
-    if (screen === "gameOver") text(1, 11, "Press any button to reset");
+  if (screen === "win" && elapsed >= winDelayTicks) {
+    draw(screens.winEng);
+    text(15, 7, String(battle.score));
+  }
+  if (screen === "gameOver" && elapsed >= gameOverDelayTicks) {
+    reveal(() => {
+      draw(screens.gameOverEng);
+      text(16, 7, String(battle.score));
+      text(1, 11, "Press any button to reset");
+    });
   }
 }

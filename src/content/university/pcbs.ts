@@ -27,6 +27,7 @@ const boards: BoardDesign[] = [
       "V1 is a flight computer built around an STM32F446. It carries an IMU, barometer, magnetometer, GPS and LoRa radio, with flash and a microSD card for storage.",
       "Credit goes to Anish Agarwal and Aidan Gonzales of the Longhorn Rocketry Association (LRA). Aidan’s a friend from back home and Anish is my roommate, so I work pretty closely with their team as a hardware reviewer, and I helped out with this board along with a few others.",
     ],
+    links: { "Anish’s website": "https://anishagar.github.io/" },
   },
   {
     title: "MIKA",

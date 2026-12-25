@@ -44,11 +44,6 @@
   outline: none;
 }
 .lcd[data-ready=false] canvas { opacity: 0; }
-.lcd[data-ready=true] canvas { animation: scanIn .45s steps(128, end); }
-@keyframes scanIn {
-  from { clip-path: inset(0 0 100%); }
-  to { clip-path: inset(0); }
-}
 .board:focus-within { border-color: var(--accent); }
 .lcd:focus-within { outline-color: var(--accent); }
 .toolbar, .leds {
@@ -121,12 +116,14 @@
   padding: .3rem .5rem;
   border-color: transparent;
 }
-.toolbar button span {
+.switchTrack {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  width: 4rem;
-  padding: .18rem .35rem;
+  justify-content: flex-end;
+  width: var(--switch-width, 4rem);
+  min-height: 1.65rem;
+  padding-inline: .35rem;
   background: light-dark(#cdbd9d, #101012);
   border: 1px solid light-dark(#8a7656, var(--line));
   border-radius: .25rem;
@@ -134,21 +131,34 @@
   text-transform: uppercase;
   font-size: .72rem;
 }
-.toolbar button span::before {
+.switchTrack::before {
   content: "";
+  position: absolute;
+  left: .3rem;
   width: 1rem;
   height: 1.18rem;
   border-radius: .12rem;
   background: repeating-linear-gradient(90deg, light-dark(#7a6a4e, #aaa) 0 2px, light-dark(#5c4e36, #888) 2px 3px);
 }
-.toolbar button[aria-checked=true] span {
-  flex-direction: row-reverse;
+.switchTrack > span {
+  width: 1.5rem;
+  text-align: center;
+}
+.toolbar button[aria-checked=true] .switchTrack {
   color: light-dark(#2e281f, #f4e7c7);
   background: light-dark(color-mix(in srgb, var(--accent) 32%, #cdbd9d), #101012);
   border-color: var(--accent);
 }
-.toolbar button[aria-checked=true] span::before {
+.toolbar button[aria-checked=true] .switchTrack::before {
+  left: calc(100% - 1.3rem);
   background: repeating-linear-gradient(90deg, light-dark(var(--accent), #ebcd91) 0 2px, light-dark(color-mix(in srgb, var(--accent) 70%, #000), #b18a4f) 2px 3px);
+}
+.toolbar button[aria-checked=true] .switchTrack > span {
+  transform: translateX(calc(2.2rem - var(--switch-width, 4rem)));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .switchTrack::before { transition: left .22s var(--ease); }
+  .switchTrack > span { transition: transform .22s var(--ease); }
 }
 .stick, .arrows {
   justify-self: center;
@@ -235,5 +245,5 @@
 }
 @container (max-width: 24rem) {
   .toolbar button { flex-direction: column; }
-  .toolbar button span { width: 3.5rem; }
+  .switchTrack { --switch-width: 3.5rem; }
 }
