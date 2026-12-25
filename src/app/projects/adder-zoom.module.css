@@ -1,0 +1,93 @@
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font: 14px var(--font-code), monospace;
+}
+.canvas text { stroke: none; text-anchor: middle; dominant-baseline: central; text-shadow: none; user-select: none; }
+
+.hotspot { cursor: pointer; outline: none; }
+.target { fill: transparent; stroke: none; }
+.hotspot:focus-visible .target { stroke: var(--accent); stroke-dasharray: 3 3; }
+
+.wire { stroke-opacity: .28; stroke-width: 1.4; transition: stroke-opacity .2s, stroke-width .2s; }
+.wire[data-on="true"] { stroke-opacity: 1; stroke-width: 2; }
+.joint { fill: color-mix(in srgb, currentColor 45%, var(--surface)); stroke: none; }
+.joint[data-on="true"] { fill: currentColor; }
+
+/* Fills that fade use --accent and start as a 0% mix. Chrome flashes see-through when it animates currentColor
+   inside a color-mix, or blends a plain color into one. */
+.pin { fill: color-mix(in srgb, var(--accent) 0%, var(--surface)); stroke-opacity: .4; transition: fill .2s, stroke-opacity .2s; }
+.pin[data-on="true"] { fill: color-mix(in srgb, var(--accent) 20%, var(--surface)); stroke-opacity: 1; }
+.pin[data-fixed="true"] { rx: 13px; }
+.hotspot:hover .pin { stroke-opacity: 1; }
+.label { fill: var(--muted); }
+.value { fill: var(--muted); font-size: 16px; }
+.value[data-on="true"] { fill: currentColor; }
+
+.bit { stroke-opacity: .3; }
+.bit[data-group] { stroke-opacity: 1; }
+.bit[data-group="upper"] { fill: color-mix(in srgb, currentColor 55%, transparent); }
+.bit[data-group="lower"] { fill: color-mix(in srgb, currentColor 18%, transparent); }
+.bracket { stroke-opacity: .45; }
+
+.cell { fill: var(--black-cell); stroke-width: 1.6; transition: stroke-width .2s; }
+.cell[data-grey="true"] { fill: var(--grey-cell); }
+.cellName { fill: #f4efe4; font: 18px "Times New Roman", serif; }
+.cellName[data-grey="true"] { fill: #111; }
+.hotspot:is(:hover, :focus-visible) .cell { stroke-width: 4; }
+
+.gate { fill: color-mix(in srgb, var(--accent) 0%, var(--surface)); stroke-width: 1.5; transition: fill .2s; }
+.hotspot:is(:hover, :focus-visible) .gate { fill: color-mix(in srgb, var(--accent) 28%, var(--surface)); }
+
+.schematic .target {
+  fill: color-mix(in srgb, var(--accent) 0%, transparent);
+  stroke: color-mix(in srgb, var(--accent) 0%, transparent);
+  transition: fill .25s, stroke .25s;
+}
+.schematic:is(:hover, :focus-visible) .target {
+  fill: color-mix(in srgb, var(--accent) 9%, transparent);
+  stroke: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.contact { stroke-opacity: .5; stroke-width: 1.5; }
+.channel { stroke-width: 2; stroke-opacity: .5; stroke-dasharray: 5 9.5; }
+.transistor[data-on="true"] .contact { stroke-opacity: 1; }
+.transistor[data-on="true"] .channel { stroke-width: 5; stroke-opacity: 1; stroke-dasharray: none; }
+.canvas .state { fill: var(--muted); font-size: 12px; text-anchor: start; }
+.transistor[data-on="true"] .state { fill: currentColor; }
+.flow {
+  stroke: var(--flow);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: .1 11.9;
+  animation: flow .7s linear infinite;
+}
+/* The layer colors roughly follow the Virtuoso screenshots in the labs. */
+.nwell, .nwellSwatch { fill: color-mix(in srgb, var(--green) 10%, transparent); stroke: var(--green); stroke-dasharray: 5 3; }
+.pwell, .pwellSwatch { fill: color-mix(in srgb, var(--orange) 10%, transparent); stroke: var(--orange); stroke-dasharray: 5 3; }
+.pdiff { fill: color-mix(in srgb, var(--orange) 38%, transparent); stroke: var(--orange); }
+.ndiff { fill: color-mix(in srgb, var(--green) 38%, transparent); stroke: var(--green); }
+.poly { stroke: var(--poly); stroke-width: 14; stroke-opacity: .75; }
+.polySwatch { fill: var(--poly); stroke: var(--poly); fill-opacity: .75; }
+.metal { stroke: var(--metal); stroke-width: 14; stroke-linejoin: round; opacity: .65; }
+.layoutFlow { --flow: light-dark(#251d18, #8ed4ee); }
+.metalSwatch { fill: var(--metal); stroke: var(--metal); fill-opacity: .6; }
+.rail { stroke-width: 24; }
+.canvas .rails { fill: #fff; font-size: 13px; }
+.contactCut { fill: var(--surface); stroke: var(--contact); }
+.crossing { fill: var(--surface); fill-opacity: .55; stroke: var(--poly); transition: fill .2s, fill-opacity .2s; }
+.crossing[data-on="true"] { fill: var(--accent); fill-opacity: 1; }
+.layer { transition: opacity .2s; }
+.layer[aria-pressed="false"] { opacity: .4; }
+.layer:hover .label { fill: currentColor; }
+@keyframes flow {
+  to { stroke-dashoffset: -12; }
+}
+
+@container (max-width: 480px) {
+  .canvas { font-size: 17px; }
+  .value { font-size: 18px; }
+  .canvas .state { font-size: 15px; }
+}

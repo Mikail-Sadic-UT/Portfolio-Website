@@ -6,5 +6,6 @@
 @container (width > 900px) {
   .wide { display: block; }
   .wide a { clear: both; margin-top: 1.25rem; }
+  .lab > figure { grid-column: 1 / -1; }
   .lab:not(.wide) { grid-template-columns: 1fr 40%; gap: 2.5rem; align-items: center; }
 }

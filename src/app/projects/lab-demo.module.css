@@ -1,0 +1,77 @@
+.demo {
+  --surface: light-dark(#e4d6bf, #101012);
+  --flow: light-dark(#176285, #8ed4ee);
+  --line: color-mix(in srgb, var(--accent) 30%, transparent);
+  display: grid;
+  gap: 1.2rem 2rem;
+  margin: 1.75rem 0 0;
+  color: var(--accent);
+  font: .85rem/1.55 var(--font-code), monospace;
+}
+.frame {
+  container-type: inline-size;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 10%, transparent), transparent 76%);
+}
+.panel { display: grid; align-content: start; gap: 1rem; }
+.panel output { min-height: 3.1em; }
+.demo figcaption { color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: .6rem; }
+.demo .controls [aria-pressed="true"] { color: var(--accent); background-color: color-mix(in srgb, var(--accent) 24%, transparent); }
+@container (width > 900px) {
+  .demo { grid-template-columns: minmax(0, 1fr) 21rem; align-items: start; }
+}
+
+.circuit, .waves { display: block; width: 100%; font: 15px var(--font-code), monospace; }
+.circuit text, .waves text { stroke: none; text-anchor: middle; dominant-baseline: central; text-shadow: none; }
+.waves { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+.waves text { text-anchor: end; font-size: 14px; }
+@container (max-width: 480px) {
+  .circuit { font-size: 21px; }
+  .circuit text { font-size: 21px; }
+  .waves text { font-size: 18px; }
+}
+
+.bits { display: grid; gap: .35rem; max-width: 21rem; }
+.bits > div { display: grid; grid-template-columns: 4.5rem repeat(4, 1fr); align-items: center; text-align: center; }
+.bits > div > span { text-align: left; color: var(--muted); }
+.bits b { font-weight: 400; color: var(--muted); }
+.bits b[data-on="true"] { color: var(--accent); }
+.bits button { min-height: 2.2rem; margin-inline: .2rem; padding: 0; font: inherit; border-bottom: 1px solid transparent; }
+.bits button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.bits .box { color: var(--muted); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); transition: background .2s, border-color .2s; }
+.bits .box[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 13%, transparent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.bits button:is(:hover, :focus-visible) { border-color: var(--accent); }
+
+.chipGrid { display: grid; }
+.chipGrid > div { min-width: 0; }
+.chipGrid strong { font: normal 1.15rem "Times New Roman", serif; }
+.arm, .multiply { display: grid; align-content: center; gap: .3rem; padding: .8rem; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); background: var(--surface); text-align: center; }
+.arm span { color: var(--muted); }
+.arm { transition: border-color .2s, opacity .2s; }
+.arm[data-paused="true"] { border-style: dashed; }
+.arm[data-paused="true"] span:first-of-type { color: var(--flow); }
+.queues { display: grid; align-content: center; gap: .8rem; padding: .9rem 0; }
+.queues > div > span { color: var(--muted); }
+.slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; margin-top: .25rem; }
+.slots > span { display: flex; justify-content: space-evenly; align-items: center; height: 2.2rem; border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
+.slots > [data-filled="true"] { background: color-mix(in srgb, var(--accent) 13%, transparent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); animation: arrive .3s var(--ease); }
+.slots[data-full="true"] > span { border-color: var(--flow); }
+.slots i { font-style: normal; }
+@keyframes arrive {
+  from { opacity: 0; transform: translateX(-.8rem); }
+}
+.multiply span { color: var(--muted); white-space: pre; }
+.multiply [data-on="true"] { color: inherit; }
+.multiply b { margin-top: .3rem; padding-top: .4rem; border-top: 1px solid var(--line); font-weight: 500; }
+.clocks { grid-column: 1 / -1; display: grid; gap: .5rem; margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+.clock { display: grid; grid-template-columns: 6rem minmax(0, 1fr); align-items: center; }
+.clock span { color: var(--muted); }
+.clock svg { width: 100%; height: 1.4rem; }
+.clock path { vector-effect: non-scaling-stroke; }
+@container (width > 480px) {
+  .chipGrid { grid-template-columns: 8rem minmax(0, 1fr) 8.5rem; }
+  .chipGrid > .queues { padding: .5rem .8rem; }
+}

@@ -1,15 +1,61 @@
 .adder {
   container-type: inline-size;
+  --surface: light-dark(#e4d6bf, #101012);
+  --black-cell: light-dark(#1d1712, #000);
+  --grey-cell: light-dark(#a39a8c, #85837d);
+  --flow: light-dark(#176285, #8ed4ee);
+  --metal: light-dark(#3a55b8, #3d5bea);
+  --poly: light-dark(#b3322c, #e0403a);
+  /* Cadence colors: PMOS is orange diffusion in a green well, and NMOS is the other way around. */
+  --green: light-dark(#2f7d4f, #1fa564);
+  --orange: light-dark(#b8620f, #ee8a1d);
+  --contact: light-dark(#251d18, #fffaf0);
   margin: 0;
   color: var(--accent);
   font: .85rem/1.55 var(--font-code), monospace;
 }
+.steps { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin-bottom: .4rem; }
+.steps button { position: relative; padding: .35rem 0; font: inherit; color: var(--muted); transition: color .2s; }
+.steps button + button::before { content: "›" / ""; position: absolute; right: calc(100% + .3rem); color: var(--muted); opacity: .6; }
+.steps button:is(:hover, [aria-current]) { color: var(--accent); }
+.steps button[aria-current] { text-decoration: underline 1px; text-underline-offset: .35em; }
+/* Shows that Escape will zoom out. */
+.adder:focus { outline: none; }
+.adder:focus-within .frame { border-color: var(--accent); }
 .frame {
-  padding: 2cqw;
+  position: relative;
+  overflow: clip;
   border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
   background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 10%, transparent), transparent 76%);
 }
-.frame svg { display: block; width: 100%; }
+/* The adder sets the frame's size and the other scenes fill it, so zooming never moves the page. */
+/* Keeps text from jumping onto the pixel grid when a zoom ends. */
+.scene {
+  padding: 2cqw;
+  transition: transform .7s var(--ease), opacity .45s, visibility .7s;
+  will-change: transform;
+  text-rendering: geometricPrecision;
+}
+.scene:not(:first-child) { position: absolute; inset: 0; padding: 0; }
+.scene[data-place="past"] {
+  visibility: hidden;
+  opacity: 0;
+  transform-origin: var(--focus-x) var(--focus-y);
+  transform: translate(calc(50% - var(--focus-x)), calc(50% - var(--focus-y))) scale(6);
+}
+.scene[data-place="ahead"] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(var(--from-x), var(--from-y)) scale(.1);
+}
+/* A newly picked cell starts from its own spot. */
+@starting-style {
+  .scene[data-place="current"]:not(:first-child) {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y)) scale(.1);
+  }
+}
+.scene > svg { display: block; width: 100%; }
 .row { display: grid; grid-template-columns: repeat(17, 1fr); place-items: center; }
 .row > * {
   display: grid;
@@ -35,15 +81,23 @@
 .sum { border-top: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); padding-top: .6cqw; }
 .sum span { color: var(--muted); }
 .sum [data-on="true"] { color: var(--accent); }
-.node { fill: light-dark(#e4d6bf, #101012); stroke-opacity: .5; }
+.node { fill: var(--surface); stroke-opacity: .5; }
+.black { fill: var(--black-cell); stroke-opacity: .6; }
+.grey { fill: var(--grey-cell); stroke-opacity: .6; }
+.ring { filter: drop-shadow(0 0 3px var(--glow)); }
+.pick { fill: transparent; stroke: none; }
+.pick circle { transition: stroke .2s; }
+.pick:is(:hover, :focus-visible) circle { stroke: var(--accent); stroke-width: 1.5; }
 .lit { stroke-width: 1.8; animation: light .3s ease-out backwards; }
 .carry { fill: var(--accent); filter: drop-shadow(0 0 3px var(--glow)); }
 @keyframes light {
   from { opacity: 0; }
 }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .9rem; }
-.actions output { flex: 1 0 auto; font-size: .9rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; min-height: 3rem; margin-top: .9rem; }
+.actions output { flex: 1 0 auto; font-size: .9rem; white-space: pre-line; }
 @container (max-width: 480px) {
+  .steps { gap: .2rem .85rem; font-size: .75rem; }
+  .steps button + button::before { right: calc(100% + .2rem); }
   .actions output { flex-basis: 100%; }
   .actions button { padding-inline: .9rem; }
 }

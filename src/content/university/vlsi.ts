@@ -18,7 +18,8 @@ export const vlsi: Project = {
   ],
 };
 
-type Lab = { title: string; image: StaticImageData; alt: string; wide?: boolean; paragraphs: string[] };
+// The memory and accelerator demos are hidden for now. Add demo: "memory" or demo: "accelerator" to a lab to show one.
+type Lab = { title: string; image: StaticImageData; alt: string; wide?: boolean; demo?: "memory" | "accelerator"; paragraphs: string[] };
 
 export const labs: Lab[] = [
   {
