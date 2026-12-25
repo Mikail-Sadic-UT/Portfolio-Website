@@ -15,7 +15,8 @@ Start in [src/content](src/content). Search that folder for a phrase from the pa
 
 ### Project fields
 
-- `summary` is the sentence under the project title in the category preview.
+- `summary` describes the project to screen readers on the Projects menu. It is not shown on screen.
+- The Projects menu builds each category card from its projects’ covers and titles, in order. Projects marked `planned` are listed without a cover.
 - `subtitle` and `date` appear on the card. Omit `date` to hide it. The project page uses `context` if present, otherwise `subtitle`.
 - `paragraphs` is the main writeup. Each quoted string is a separate paragraph. Keep the comma after each entry. Curly quotes like “this” work inside a string.
 - `sections` holds longer writeups. `details` holds the expandable “How it works” text.

@@ -235,10 +235,92 @@
   object-fit: contain;
   object-position: 90% center;
 }
+
+/* Category cards stack a slanted slice of every project inside. */
+.picker[data-portrait="true"] {
+  --card-height: clamp(21rem, calc(100svh - 19.5rem), 42rem);
+  & .grid {
+    max-width: none;
+    justify-content: center;
+    grid-template-columns: repeat(3, minmax(0, calc(var(--card-height) * .74)));
+  }
+  & .card { height: var(--card-height); }
+  & .card::before {
+    background: linear-gradient(0deg, #070709 10%, #09090ce6 26%, #09090c66 42%, transparent 58%);
+  }
+  & .title {
+    font-size: clamp(1.7rem, 2.7cqw, 2.6rem);
+    font-variant: small-caps;
+    letter-spacing: .05em;
+  }
+}
+.slices {
+  position: absolute;
+  inset: -2rem 0 22%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.slice {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  transform: skewY(-7deg);
+}
+.slice > span {
+  position: absolute;
+  inset: -1.6rem 0;
+  transform: skewY(7deg);
+}
+/* The top slice is partly cropped, so its lettering sits lower than on a project card.
+   Each .art is its own size container, so page-width changes are passed in from .slices. */
+.slice .art:is([data-art="portfolio"], [data-art="p12-bmc"]) span {
+  align-self: var(--lettering-align, center);
+  margin-top: var(--lettering-top, 0);
+}
+.slice .art[data-art="portfolio"] span {
+  translate: var(--name-shift, 0 15%);
+  font-size: var(--name-size, 10.5cqw);
+}
+.slice .art[data-art="p12-bmc"] span {
+  translate: var(--power-shift, 0 0);
+  font-size: var(--power-size, 17cqw);
+}
+.contents {
+  position: relative;
+  align-content: start;
+  min-height: 3lh;
+  font: .74rem/1.55 var(--font-code), monospace;
+  color: #bdb7ab;
+  text-shadow: 0 1px 4px #000;
+}
+.contents > span { display: inline-block; }
+.contents > span:not(:last-child)::after { content: "·"; margin-inline: .5em; color: var(--highlight); }
+.contents > [data-planned="true"] { opacity: .6; }
+
 @container (max-width: 1000px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contents { min-height: 5lh; }
 }
 @container (max-width: 620px) {
   .picker .grid { grid-template-columns: minmax(0, 1fr); }
   .card { min-height: clamp(10rem, 48cqw, 14rem); }
+  /* Stacked cards are wide, so the slices run side by side. */
+  .picker[data-portrait="true"] { --card-height: clamp(10.5rem, calc((100svh - 15rem) / 3), 15rem); }
+  .picker[data-portrait="true"] .grid { grid-template-columns: minmax(0, 1fr); }
+  .picker[data-portrait="true"] .contents { min-height: 0; }
+  .slices { inset: 0 -1.6rem; flex-direction: row; }
+  .slice { transform: skewX(-10deg); }
+  .slice > span { inset: 0 -1.6rem; transform: skewX(10deg); }
+  .picker[data-portrait="true"] .card::before {
+    background: linear-gradient(0deg, #070709 12%, #09090ce6 45%, #09090c80 68%, transparent 88%);
+  }
+  .slices {
+    --lettering-align: start;
+    --lettering-top: 1.4rem;
+    --name-shift: .9rem 0;
+    --power-shift: .9rem 0;
+    --name-size: 8cqw;
+    --power-size: 13cqw;
+  }
 }

@@ -486,14 +486,6 @@ main { --copy-size: clamp(.875rem, 1vw, 1rem); }
   text-transform: uppercase;
   letter-spacing: .22em;
 }
-.divider .chapter {
-  margin: 0;
-  font: small-caps calc(var(--copy-size) * 1.4)/1.1 "Times New Roman", serif;
-  letter-spacing: .1em;
-  text-transform: none;
-  white-space: nowrap;
-}
-.menu-copy .divider { margin: 0 auto 1.25rem; }
 .preview {
   position: absolute;
   left: 50%;
@@ -516,13 +508,12 @@ header .preview { top: calc(100% + 2rem); }
   padding-inline: .65rem;
   line-height: 1.5;
 }
-/* On phones the chapter is already inside the fading preview. */
-.signature .chapter, .menu-copy, .contact-preview { animation: preview-fade .28s var(--ease); }
+.menu-copy, .contact-preview { animation: preview-fade .28s var(--ease); }
 @keyframes preview-fade {
   from { opacity: 0; }
 }
 .menu-copy:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
-.menu-copy > div:not(.divider) + div { margin-top: .95rem; }
+.menu-copy > div + div { margin-top: .95rem; }
 .menu-copy h3 {
   margin: 0 0 .2rem;
   font: inherit;
@@ -535,7 +526,6 @@ header .preview { top: calc(100% + 2rem); }
     top: calc(100% + .75rem);
     font-size: var(--copy-size);
   }
-  header:has(.divider .chapter) .preview { top: calc(100% + 1.2rem); }
   [data-long-preview="true"] .preview .menu-copy {
     max-height: calc(50dvh - 5rem + var(--title-lift) + clamp(1rem, 4dvh, 3rem));
     line-height: 1.4;

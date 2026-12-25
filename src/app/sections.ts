@@ -11,10 +11,8 @@ export const aboutItems = about.map(item => ({
   description: item.entries.map(({ title, text }) => title ? `${title}. ${text}` : text).join(" "),
 }));
 
-export const projectItems = projectGroups.map(({ name, chapter, projects }) => ({
+export const projectItems = projectGroups.map(({ name, projects }) => ({
   name,
-  chapter,
-  entries: projects.map(({ title, summary }) => ({ title, text: summary })),
   description: projects.map(({ title, summary }) => `${title}. ${summary}`).join(" "),
 }));
 

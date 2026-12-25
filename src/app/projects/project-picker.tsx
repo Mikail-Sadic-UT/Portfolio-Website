@@ -1,7 +1,8 @@
 import Image from "next/image";
-import { useLayoutEffect, useRef, type KeyboardEvent } from "react";
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Diamond, Saxophone } from "../art";
 import type { Project, ProjectGroup } from "./types";
+import { projectItems } from "../sections";
 import styles from "./project-picker.module.css";
 
 function Cover({ project }: { project: Project }) {
@@ -45,15 +46,35 @@ function navigate(event: KeyboardEvent<HTMLDivElement>) {
   cards[next].focus();
 }
 
-type PickerProps = { group: ProjectGroup; path: string; initialSlug?: string };
+type Card = {
+  key: string;
+  href?: string;
+  date?: string;
+  subtitle: string;
+  title: string;
+  art?: ReactNode;
+  footnote?: ReactNode;
+  description?: string;
+};
 
-export function ProjectPicker({ group, path, initialSlug }: PickerProps) {
+type PickerProps = {
+  title: string;
+  chapter?: string;
+  cards: Card[];
+  portrait?: boolean;
+  initial?: string;
+  onSelect?: (index: number) => void;
+};
+
+function Picker({ title, chapter, cards, portrait, initial, onSelect }: PickerProps) {
+  // Selecting a card must not move the starting point while the page is open.
+  const [initialKey] = useState(initial);
   const initialCard = useRef<HTMLAnchorElement>(null);
   const lastCard = useRef<HTMLAnchorElement | null>(null);
   useLayoutEffect(() => {
     const card = initialCard.current;
     card?.focus({ preventScroll: true });
-    if (initialSlug) card?.scrollIntoView({ block: "nearest" });
+    if (initialKey) card?.scrollIntoView({ block: "nearest" });
 
     function restoreSelection(event: globalThis.KeyboardEvent) {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -65,32 +86,83 @@ export function ProjectPicker({ group, path, initialSlug }: PickerProps) {
     }
     window.addEventListener("keydown", restoreSelection);
     return () => window.removeEventListener("keydown", restoreSelection);
-  }, [initialSlug]);
+  }, [initialKey]);
 
   return (
-    <div className={styles.picker}>
-      <span className="chapter">{group.chapter}</span>
-      <h2 id="page-title">{group.name}</h2>
+    <div className={styles.picker} data-portrait={portrait}>
+      {chapter && <span className="chapter">{chapter}</span>}
+      <h2 id="page-title">{title}</h2>
       <div className={styles.grid} onKeyDown={navigate}>
-        {group.projects.map((project, index) => (
-          <a key={project.slug} href={project.planned ? undefined : `#${path}/${project.slug}`}
-            aria-disabled={project.planned} tabIndex={project.planned ? 0 : undefined}
-            ref={project.slug === (initialSlug ?? group.projects[0].slug) ? initialCard : null}
+        {cards.map((card, index) => (
+          <a key={card.key} href={card.href} aria-disabled={!card.href} tabIndex={card.href ? undefined : 0}
+            aria-describedby={card.description && `${card.key}-description`}
+            ref={card.key === (initialKey ?? cards[0].key) ? initialCard : null}
             className={styles.card} style={{ animationDelay: `${index * 55}ms` }}
-            onFocus={event => { lastCard.current = event.currentTarget; }}
+            onFocus={event => {
+              lastCard.current = event.currentTarget;
+              onSelect?.(index);
+            }}
             onPointerMove={event => {
               if (event.pointerType === "mouse" && document.activeElement !== event.currentTarget) {
                 event.currentTarget.focus({ preventScroll: true });
               }
             }}>
-            {!project.planned && <span className={styles.frame}><Cover project={project} /></span>}
-            {project.date && <span className={styles.date}>{project.date}</span>}
+            {card.art && <span className={styles.frame}>{card.art}</span>}
+            {card.date && <span className={styles.date}>{card.date}</span>}
             <span className={styles.marker} aria-hidden="true"><Diamond /></span>
-            <span className={styles.subtitle}>{project.subtitle}</span>
-            <span className={styles.title}>{project.title}</span>
+            <span className={styles.subtitle}>{card.subtitle}</span>
+            <span className={styles.title}>{card.title}</span>
+            {card.footnote}
+            {card.description && <span hidden id={`${card.key}-description`}>{card.description}</span>}
           </a>
         ))}
       </div>
     </div>
+  );
+}
+
+type ProjectPickerProps = { group: ProjectGroup; path: string; initialSlug?: string };
+
+export function ProjectPicker({ group, path, initialSlug }: ProjectPickerProps) {
+  return (
+    <Picker title={group.name} chapter={group.chapter} initial={initialSlug}
+      cards={group.projects.map(project => ({
+        key: project.slug,
+        href: project.planned ? undefined : `#${path}/${project.slug}`,
+        date: project.date,
+        subtitle: project.subtitle,
+        title: project.title,
+        art: !project.planned && <Cover project={project} />,
+      }))} />
+  );
+}
+
+type CategoryPickerProps = { groups: ProjectGroup[]; initial?: number; onSelect: (index: number) => void };
+
+export function CategoryPicker({ groups, initial, onSelect }: CategoryPickerProps) {
+  return (
+    <Picker portrait title="Projects" onSelect={onSelect}
+      initial={initial === undefined ? undefined : groups[initial]?.name}
+      cards={groups.map(({ name, chapter, projects }, index) => ({
+        key: name,
+        href: `#projects/${name.toLowerCase()}`,
+        subtitle: chapter,
+        title: name,
+        description: projectItems[index].description,
+        art: (
+          <span className={styles.slices}>
+            {projects.filter(project => !project.planned).map(project => (
+              <span key={project.slug} className={styles.slice}>
+                <span><Cover project={project} /></span>
+              </span>
+            ))}
+          </span>
+        ),
+        footnote: (
+          <span className={styles.contents} aria-hidden="true">
+            {projects.map(project => <span key={project.slug} data-planned={project.planned}>{project.title}</span>)}
+          </span>
+        ),
+      }))} />
   );
 }

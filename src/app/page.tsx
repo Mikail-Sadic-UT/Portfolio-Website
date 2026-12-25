@@ -4,10 +4,10 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } fr
 import { ArrowKey, Circuit, Diamond } from "./art";
 import { contacts, name, tagline } from "@/content/site";
 import { ProjectDetail } from "./projects/project-detail";
-import { ProjectPicker } from "./projects/project-picker";
+import { CategoryPicker, ProjectPicker } from "./projects/project-picker";
 import { Cracks } from "./cracks";
 import { SettingsMenu } from "./settings-menu";
-import { aboutItems, projectGroups, projectItems, sections } from "./sections";
+import { aboutItems, projectGroups, sections } from "./sections";
 import { ContactPreview } from "./contact-preview";
 import { GlitchText } from "./glitch-text";
 import { Embers } from "./embers";
@@ -78,6 +78,7 @@ export default function Home() {
   const action = useRef<HTMLElement | null>(null);
   const [actionFocused, setActionFocused] = useState(false);
   const content = useRef<HTMLElement>(null);
+  const projects = section?.name === "Projects";
   const categoryPath = page ? `projects/${page.name.toLowerCase()}` : "";
   const back = project ? categoryPath : page ? "projects" : "";
   const [lastProject, setLastProject] = useState<Record<string, string>>({});
@@ -206,14 +207,9 @@ export default function Home() {
         actionRef={node => { action.current = node; }} />
     </div>
   );
-  const categories = section?.name === "Projects" && !page;
-  const previewIndex = twoTap ? selected ?? active : active;
-  const category = categories ? projectItems[previewIndex] : undefined;
-  const chapter = category && <span className="chapter" key={category.name}>{category.chapter}</span>;
-  const item = about ? aboutItems[previewIndex] : category;
+  const item = about ? aboutItems[twoTap ? selected ?? active : active] : undefined;
   const inlinePreview = item ? (
     <div className="menu-copy" key={item.name} ref={previewRegion} tabIndex={0} role="region" aria-label={item.name}>
-      {twoTap && chapter && <div className="divider">{chapter}</div>}
       {item.entries.map(({ title, text }) => (
         <div key={title || text}>
           {title && <h3><GlitchText text={title} /></h3>}
@@ -222,7 +218,7 @@ export default function Home() {
       ))}
     </div>
   ) : contactPreview;
-  const hint = contact || about || categories ? (
+  const hint = contact || about ? (
     !twoTap && <div className="preview">{inlinePreview}</div>
   ) : preview && (
     <p className="preview" aria-hidden="true">
@@ -238,11 +234,11 @@ export default function Home() {
     <div className="display" data-layout={prefs.layout} data-theme={prefs.theme} data-motion={prefs.motion}
       style={{ "--accent": accent, "--glow": palette.glow, "--highlight": palette.highlight } as React.CSSProperties}>
       <main
-        data-view={page ? "detail" : section ? "section" : "home"}
+        data-view={projects ? "detail" : section ? "section" : "home"}
         data-intro={showingIntro}
         data-settings={settings}
         data-contact={contact}
-        data-long-preview={about || categories}
+        data-long-preview={about}
       >
         <button className="theme-toggle" type="button" aria-label={`Switch to ${nextTheme.toLowerCase()} mode`}
           title={`Switch to ${nextTheme.toLowerCase()} mode`} onClick={() => adjust(options[0])}>
@@ -271,22 +267,24 @@ export default function Home() {
               </span>
             ))}
           </h1>
-          <div className="signature" aria-hidden={!!page}>
+          <div className="signature" aria-hidden={projects}>
             <p>{tagline}</p>
-            <div className="divider">{!twoTap && chapter ? chapter : <Diamond />}</div>
+            <div className="divider"><Diamond /></div>
           </div>
-          {section && !page && hint}
+          {section && !projects && hint}
         </header>
 
-        {section && page ? (
+        {section && projects ? (
           <>
             <button className="back" onClick={() => openMenu(back)}>
               <Circuit compact />
-              <span><span aria-hidden="true">‹</span> {project ? page.name : section.name}</span>
+              <span><span aria-hidden="true">‹</span> {project ? page?.name : page ? section.name : "Menu"}</span>
             </button>
-            <article key={slug ?? page.name} ref={content} tabIndex={-1} aria-labelledby="page-title" data-picker={!project}>
-              {project ? <ProjectDetail project={project} /> : (
+            <article key={slug ?? page?.name ?? section.name} ref={content} tabIndex={-1} aria-labelledby="page-title" data-picker={!project}>
+              {project ? <ProjectDetail project={project} /> : page ? (
                 <ProjectPicker group={page} path={categoryPath} initialSlug={lastProject[categoryPath]} />
+              ) : (
+                <CategoryPicker groups={projectGroups} initial={menuSelections[menuKey]} onSelect={selectItem} />
               )}
             </article>
           </>
@@ -339,7 +337,7 @@ export default function Home() {
               ))}
               {twoTap && !settings && (
                 <div className="summary" aria-live="polite">
-                  {about ? inlinePreview : visibleSelection !== null && choices[visibleSelection] && (contact || categories ? inlinePreview : (
+                  {about ? inlinePreview : visibleSelection !== null && choices[visibleSelection] && (contact ? inlinePreview : (
                     <GlitchText key={visibleSelection} text={choices[visibleSelection].description} />
                   ))}
                 </div>
@@ -365,7 +363,7 @@ export default function Home() {
           <footer>
             <span>
               <ArrowKey direction="up" /><ArrowKey direction="down" />
-              {(contact || page) && <><ArrowKey direction="left" /><ArrowKey direction="right" /></>}
+              {(contact || projects) && <><ArrowKey direction="left" /><ArrowKey direction="right" /></>}
               Navigate
             </span>
             {option && !("checkbox" in option) ? (
