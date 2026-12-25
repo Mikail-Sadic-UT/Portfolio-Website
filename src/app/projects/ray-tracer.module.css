@@ -1,4 +1,48 @@
-.tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 1rem; }
+.tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: .6rem 0 1.25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.tabs button {
+  position: relative;
+  padding: .85rem 0;
+  font: clamp(.8125rem, 4cqw, 1.35rem) "Times New Roman", serif;
+}
+.tabs button + button::before {
+  content: "";
+  position: absolute;
+  inset: 24% auto 24% 0;
+  width: 1px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--accent) 35%, transparent), transparent);
+}
+.tabs button[aria-pressed="false"] { color: var(--muted); }
+.tabs span {
+  position: absolute;
+  inset: auto 0 -1px;
+  grid-column: 1 / 2;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent) 35% 65%, transparent);
+  pointer-events: none;
+}
+.tabs span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: .45rem;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--accent);
+  box-shadow: 0 0 .65rem var(--glow);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tabs span { transition: transform .2s var(--ease); }
+}
+@media (hover: hover) {
+  .tabs button[aria-pressed]:hover { color: var(--accent); }
+}
 .media {
   display: block;
   width: 100%;

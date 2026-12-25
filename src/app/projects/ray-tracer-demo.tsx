@@ -12,8 +12,11 @@ export function RayTracerDemo() {
     <div className={shared.demo}>
       <h4>Some of our renders</h4>
       <div className={styles.tabs} role="group" aria-label="Scene">
+        <span aria-hidden="true" style={{ transform: `translateX(${index * 100}%)` }} />
         {scenes.map((scene, i) => (
-          <button className="control" key={scene.file} type="button" aria-pressed={i === index} onClick={() => setIndex(i)}>{scene.name}</button>
+          <button key={scene.file} type="button" aria-pressed={i === index} data-selected={i === index} onClick={() => setIndex(i)}>
+            {scene.name}
+          </button>
         ))}
       </div>
       {still ? (

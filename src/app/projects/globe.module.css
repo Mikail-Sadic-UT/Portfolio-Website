@@ -48,61 +48,52 @@
   font: .9rem var(--font-code), monospace;
 }
 .controls output { text-align: right; color: var(--accent); }
-.details summary, .details a { color: var(--accent); }
+.details a { color: var(--accent); }
 .controls input { width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; height: 2.75rem; }
 .controls svg { width: .8rem; height: .8rem; fill: currentColor; }
 .demo .note { font-size: .78rem; margin-top: .1rem; }
-/* A framed bar with an Open/Close hint, so it reads as something to press. */
 .details summary {
   display: flex;
   align-items: center;
-  padding: 1rem 1.25rem;
+  gap: .6em;
+  padding: .75rem .2em .75rem 0;
   cursor: pointer;
   list-style: none;
   user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
-  background: color-mix(in srgb, var(--accent) 3%, transparent);
-  transition: background-color .2s ease, border-color .2s ease;
 }
 .details summary::-webkit-details-marker { display: none; }
-.details summary:focus-visible, .details summary:active {
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  background: color-mix(in srgb, var(--accent) 7%, transparent);
-}
 .details summary::before {
+  /* Follow the title and fill the space up to the toggle. */
   content: "";
-  flex: none;
-  width: .36em;
-  height: .36em;
-  margin: 0 .75em 0 .08em;
-  border: solid currentColor;
-  border-width: 2px 2px 0 0;
-  transform: rotate(45deg);
-  transition: transform .25s var(--ease), translate .2s var(--ease);
+  order: 1;
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent) 50%, transparent) right / 200% 100%;
+  opacity: .45;
 }
 .details summary::after {
-  content: "Open" / "";
-  margin-left: auto;
-  padding-left: 1rem;
-  font: .75rem var(--font-code), monospace;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  opacity: .55;
+  content: "";
+  order: 2;
+  flex: 0 0 .6em;
+  height: .6em;
+  background:
+    linear-gradient(var(--accent), var(--accent)) center / 100% 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) center / 2px 100% no-repeat;
 }
-.details[open] summary::after { content: "Close" / ""; }
-/* Only where there is a pointer, so a tap on a phone does not leave the highlight stuck. */
+.details[open] summary::after { background-size: 100% 2px, 2px 0; }
+@media (forced-colors: active) {
+  .details summary::after { forced-color-adjust: none; --accent: ButtonText; }
+}
+.details summary:is(:focus-visible, :active) { color: var(--accent); }
+.details summary:is(:focus-visible, :active)::before { background-position: left; }
 @media (hover: hover) {
-  .details summary:hover {
-    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-    background: color-mix(in srgb, var(--accent) 7%, transparent);
-  }
-  .details summary:hover::before { translate: .2em 0; }
-  .details[open] summary:hover::before { translate: 0 .15em; }
-  .details summary:hover::after { opacity: .85; }
+  .details summary:hover { color: var(--accent); }
+  .details summary:hover::before { background-position: left; }
 }
-.details[open] summary::before { transform: rotate(135deg); }
 @media (prefers-reduced-motion: no-preference) {
+  .details summary { transition: color .2s; }
+  .details summary::before { transition: background-position .45s var(--ease); }
+  .details summary::after { transition: background-size .25s var(--ease); }
   [data-motion="Full"] .details::details-content {
     display: grid;
     grid-template-rows: 0fr;
@@ -116,6 +107,5 @@
   }
   .details > div { min-height: 0; overflow: clip; }
 }
-.details > div { padding-inline: 1.25rem; }
 .details h4 { margin-top: 1.6rem; font-size: 1.35rem; }
 .details a { display: inline-block; margin-top: 1rem; font: .9rem var(--font-code), monospace; }
