@@ -101,6 +101,8 @@ export default function Home() {
   }
 
   const [lastHash, setLastHash] = useState(hash);
+  // Returning from a category selects its card. Opening Projects from the menu selects nothing.
+  const [origin, setOrigin] = useState<string>();
   if (hash !== lastHash) {
     if (project && lastProject[categoryPath] !== project.slug) {
       setLastProject({ ...lastProject, [categoryPath]: project.slug });
@@ -109,6 +111,7 @@ export default function Home() {
     if (initial >= 0 && menuSelections[menuKey] !== initial) {
       setMenuSelections({ ...menuSelections, [menuKey]: initial });
     }
+    setOrigin(readPath(lastHash).page?.name);
     setLastHash(hash);
     setIntro(false);
     setActive(next ?? 0);
@@ -284,7 +287,7 @@ export default function Home() {
               {project ? <ProjectDetail project={project} /> : page ? (
                 <ProjectPicker group={page} path={categoryPath} initialSlug={lastProject[categoryPath]} />
               ) : (
-                <CategoryPicker groups={projectGroups} initial={menuSelections[menuKey]} onSelect={selectItem} />
+                <CategoryPicker groups={projectGroups} initial={origin} onSelect={selectItem} />
               )}
             </article>
           </>

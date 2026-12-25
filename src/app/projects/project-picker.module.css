@@ -244,10 +244,16 @@
     justify-content: center;
     grid-template-columns: repeat(3, minmax(0, calc(var(--card-height) * .74)));
   }
-  & .card { height: var(--card-height); }
-  & .card::before {
-    background: linear-gradient(0deg, #070709 10%, #09090ce6 26%, #09090c66 42%, transparent 58%);
+  & .card {
+    height: var(--card-height);
+    justify-content: flex-start;
+    transition: border-color .3s, box-shadow .3s, filter .38s;
   }
+  & .card::before {
+    background: linear-gradient(#070709 14%, #09090cb3 22%, transparent 36%);
+  }
+  & .grid:has(.card:focus) .card:not(:focus) { filter: grayscale(.6) brightness(.76); }
+  & .subtitle { font-size: .95rem; }
   & .title {
     font-size: clamp(1.7rem, 2.7cqw, 2.6rem);
     font-variant: small-caps;
@@ -256,7 +262,7 @@
 }
 .slices {
   position: absolute;
-  inset: -2rem 0 22%;
+  inset: 20% 0 -2rem;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -272,14 +278,13 @@
   inset: -1.6rem 0;
   transform: skewY(7deg);
 }
-/* The top slice is partly cropped, so its lettering sits lower than on a project card.
-   Each .art is its own size container, so page-width changes are passed in from .slices. */
+/* Each .art is its own size container, so page-width changes are passed in from .slices. */
 .slice .art:is([data-art="portfolio"], [data-art="p12-bmc"]) span {
   align-self: var(--lettering-align, center);
-  margin-top: var(--lettering-top, 0);
+  margin-bottom: var(--lettering-bottom, 0);
 }
 .slice .art[data-art="portfolio"] span {
-  translate: var(--name-shift, 0 15%);
+  translate: var(--name-shift, 0 0);
   font-size: var(--name-size, 10.5cqw);
 }
 .slice .art[data-art="p12-bmc"] span {
@@ -288,19 +293,36 @@
 }
 .contents {
   position: relative;
-  align-content: start;
-  min-height: 3lh;
+  isolation: isolate;
+  align-self: start;
+  display: none;
   font: .74rem/1.55 var(--font-code), monospace;
   color: #bdb7ab;
   text-shadow: 0 1px 4px #000;
 }
+/* Showing the list restarts the letter animation each time a card is selected. */
+.card:focus .contents { display: block; animation: spawn .3s ease-out; }
+@keyframes spawn {
+  from { opacity: 0; }
+}
+/* Touch opens a card on the first tap, so the list is always visible there. */
+@media (hover: none) {
+  .contents { display: block; }
+}
+.contents::before {
+  content: "";
+  position: absolute;
+  inset: -.5rem -1.5rem;
+  z-index: -1;
+  background: #070709d9;
+  filter: blur(.7rem);
+}
 .contents > span { display: inline-block; }
 .contents > span:not(:last-child)::after { content: "·"; margin-inline: .5em; color: var(--highlight); }
-.contents > [data-planned="true"] { opacity: .6; }
+.contents > [data-planned="true"] { opacity: .7; }
 
 @container (max-width: 1000px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .contents { min-height: 5lh; }
 }
 @container (max-width: 620px) {
   .picker .grid { grid-template-columns: minmax(0, 1fr); }
@@ -308,19 +330,18 @@
   /* Stacked cards are wide, so the slices run side by side. */
   .picker[data-portrait="true"] { --card-height: clamp(10.5rem, calc((100svh - 15rem) / 3), 15rem); }
   .picker[data-portrait="true"] .grid { grid-template-columns: minmax(0, 1fr); }
-  .picker[data-portrait="true"] .contents { min-height: 0; }
   .slices { inset: 0 -1.6rem; flex-direction: row; }
   .slice { transform: skewX(-10deg); }
   .slice > span { inset: 0 -1.6rem; transform: skewX(10deg); }
   .picker[data-portrait="true"] .card::before {
-    background: linear-gradient(0deg, #070709 12%, #09090ce6 45%, #09090c80 68%, transparent 88%);
+    background: linear-gradient(#070709 8%, #09090ccc 34%, #09090c59 58%, transparent 78%);
   }
   .slices {
-    --lettering-align: start;
-    --lettering-top: 1.4rem;
-    --name-shift: .9rem 0;
-    --power-shift: .9rem 0;
-    --name-size: 8cqw;
-    --power-size: 13cqw;
+    --lettering-align: end;
+    --lettering-bottom: 1.1rem;
+    --name-shift: .3rem 0;
+    --power-shift: .3rem 0;
+    --name-size: 6.8cqw;
+    --power-size: 11cqw;
   }
 }

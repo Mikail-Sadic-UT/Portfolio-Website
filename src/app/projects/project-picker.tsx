@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { Diamond, Saxophone } from "../art";
+import { Circuit, Diamond, Saxophone } from "../art";
+import { GlitchText } from "../glitch-text";
 import type { Project, ProjectGroup } from "./types";
 import { projectItems } from "../sections";
 import styles from "./project-picker.module.css";
@@ -69,34 +70,49 @@ type PickerProps = {
 function Picker({ title, chapter, cards, portrait, initial, onSelect }: PickerProps) {
   // Selecting a card must not move the starting point while the page is open.
   const [initialKey] = useState(initial);
+  const startKey = initialKey ?? (portrait ? undefined : cards[0].key);
+  const picker = useRef<HTMLDivElement>(null);
   const initialCard = useRef<HTMLAnchorElement>(null);
   const lastCard = useRef<HTMLAnchorElement | null>(null);
   useLayoutEffect(() => {
     const card = initialCard.current;
-    card?.focus({ preventScroll: true });
+    (card ?? picker.current?.closest("article"))?.focus({ preventScroll: true });
     if (initialKey) card?.scrollIntoView({ block: "nearest" });
 
     function restoreSelection(event: globalThis.KeyboardEvent) {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (!event.key.startsWith("Arrow") || !lastCard.current) return;
-      const article = lastCard.current.closest("article");
+      const card = lastCard.current ?? picker.current?.querySelector("a");
+      if (!event.key.startsWith("Arrow") || !card) return;
+      const article = card.closest("article");
       if (event.target !== document.body && event.target !== article) return;
       event.preventDefault();
-      lastCard.current.focus();
+      card.focus();
     }
     window.addEventListener("keydown", restoreSelection);
     return () => window.removeEventListener("keydown", restoreSelection);
   }, [initialKey]);
 
   return (
-    <div className={styles.picker} data-portrait={portrait}>
-      {chapter && <span className="chapter">{chapter}</span>}
+    <div ref={picker} className={styles.picker} data-portrait={portrait}>
+      {chapter && <span className="chapter"><Circuit compact /><span>{chapter}</span><Circuit compact /></span>}
       <h2 id="page-title">{title}</h2>
-      <div className={styles.grid} onKeyDown={navigate}>
+      <div className={styles.grid}
+        onKeyDown={event => {
+          if (portrait && event.key === "Escape" && event.target instanceof HTMLElement) {
+            // The first Escape clears the selection. The next one reaches the page and goes back.
+            event.stopPropagation();
+            event.target.blur();
+          } else navigate(event);
+        }}
+        onPointerLeave={event => {
+          const focused = document.activeElement;
+          if (portrait && event.pointerType === "mouse" && focused instanceof HTMLElement
+            && event.currentTarget.contains(focused)) focused.blur();
+        }}>
         {cards.map((card, index) => (
           <a key={card.key} href={card.href} aria-disabled={!card.href} tabIndex={card.href ? undefined : 0}
             aria-describedby={card.description && `${card.key}-description`}
-            ref={card.key === (initialKey ?? cards[0].key) ? initialCard : null}
+            ref={card.key === startKey ? initialCard : null}
             className={styles.card} style={{ animationDelay: `${index * 55}ms` }}
             onFocus={event => {
               lastCard.current = event.currentTarget;
@@ -137,12 +153,11 @@ export function ProjectPicker({ group, path, initialSlug }: ProjectPickerProps) 
   );
 }
 
-type CategoryPickerProps = { groups: ProjectGroup[]; initial?: number; onSelect: (index: number) => void };
+type CategoryPickerProps = { groups: ProjectGroup[]; initial?: string; onSelect: (index: number) => void };
 
 export function CategoryPicker({ groups, initial, onSelect }: CategoryPickerProps) {
   return (
-    <Picker portrait title="Projects" onSelect={onSelect}
-      initial={initial === undefined ? undefined : groups[initial]?.name}
+    <Picker portrait title="Projects" onSelect={onSelect} initial={initial}
       cards={groups.map(({ name, chapter, projects }, index) => ({
         key: name,
         href: `#projects/${name.toLowerCase()}`,
@@ -160,7 +175,9 @@ export function CategoryPicker({ groups, initial, onSelect }: CategoryPickerProp
         ),
         footnote: (
           <span className={styles.contents} aria-hidden="true">
-            {projects.map(project => <span key={project.slug} data-planned={project.planned}>{project.title}</span>)}
+            {projects.map(project => (
+              <span key={project.slug} data-planned={project.planned}><GlitchText text={project.title} /></span>
+            ))}
           </span>
         ),
       }))} />

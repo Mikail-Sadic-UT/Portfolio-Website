@@ -266,7 +266,7 @@ button[data-selected="true"] {
   width: min(14cqw, 56px);
   --reveal-time: .55s;
 }
-:is([data-selected="true"], main > .back:is(:hover, :focus-visible),
+:is([data-selected="true"], .chapter, main > .back:is(:hover, :focus-visible),
   .contact-action:has(:is(a, button):hover)) .circuit {
   opacity: 1;
   & > * { animation: circuit-reveal var(--reveal-time, .85s) cubic-bezier(.2,.45,.32,1) backwards; }
@@ -478,13 +478,18 @@ main { --copy-size: clamp(.875rem, 1vw, 1rem); }
 }
 
 .chapter {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
   margin-bottom: .45rem;
-  text-align: center;
   color: var(--accent);
-  font: .72rem/1.5 var(--font-code), monospace;
+  font: 1rem/1.5 var(--font-code), monospace;
   text-transform: uppercase;
   letter-spacing: .22em;
+  text-shadow: 0 0 16px color-mix(in srgb, var(--glow) 40%, transparent);
+  /* Balance the space that letter-spacing leaves after the last letter. */
+  & > span:not(.circuit) { padding-left: .22em; }
 }
 .preview {
   position: absolute;
