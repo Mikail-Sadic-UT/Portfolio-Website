@@ -2,6 +2,17 @@
   width: min(100%, 78rem);
   margin: auto;
   padding-block: .5rem 1rem;
+  /* Shading behind the lettering on cards. */
+  --scrim: #070709;
+  --card-ink: #101013;
+}
+/* On parchment, near-black cards look like holes: warm them up and let more of the art through. */
+:global(.display[data-theme="Light"]) .picker {
+  --scrim: #241b10;
+  --card-ink: #2c2318;
+  --art-filter: saturate(.85) brightness(1);
+  --dimmed: grayscale(.4) brightness(.86);
+  --card-shadow: 0 .6rem 1.5rem #5a3f1a33;
 }
 .picker h2 {
   display: flex;
@@ -37,10 +48,12 @@
   justify-content: flex-end;
   gap: .45rem;
   min-height: clamp(11rem, 23svh, 15rem);
-  padding: clamp(1rem, 1.6cqw, 1.6rem);
+  --pad: clamp(1rem, 1.6cqw, 1.6rem);
+  padding: var(--pad);
   border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
   color: #f4eee2;
-  background: #101013;
+  background: var(--card-ink);
+  box-shadow: var(--card-shadow, none);
   text-decoration: none;
   scroll-margin-block: 1rem;
   animation: deal .46s var(--ease) backwards;
@@ -52,7 +65,7 @@
   background:
     linear-gradient(var(--grid-line) 1px, transparent 1px) center / 1.35rem 1.35rem,
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) center / 1.35rem 1.35rem,
-    radial-gradient(circle at 75% 35%, color-mix(in srgb, var(--glow) 12%, #101013), #101013 70%);
+    radial-gradient(circle at 75% 35%, color-mix(in srgb, var(--glow) 12%, var(--card-ink)), var(--card-ink) 70%);
 }
 @keyframes deal {
   from { opacity: 0; transform: translateY(1rem); }
@@ -72,7 +85,7 @@
   overflow: hidden;
   container-type: inline-size;
   background: radial-gradient(ellipse at top, #37332e, #100f0f);
-  filter: saturate(.68) brightness(.8);
+  filter: var(--art-filter, saturate(.68) brightness(.8));
   transition: filter .38s, transform .7s var(--ease);
 }
 .art img { object-fit: cover; }
@@ -80,8 +93,8 @@
   content: "";
   z-index: 0;
   background:
-    linear-gradient(35deg, #070709cc, transparent 55%),
-    linear-gradient(0deg, #070709, #09090ce6 17%, #09090c99 39%, transparent 65%, #070709a6);
+    linear-gradient(35deg, color-mix(in srgb, var(--scrim) 80%, transparent), transparent 55%),
+    linear-gradient(0deg, var(--scrim), color-mix(in srgb, var(--scrim) 90%, transparent) 17%, color-mix(in srgb, var(--scrim) 60%, transparent) 39%, transparent 65%, color-mix(in srgb, var(--scrim) 65%, transparent));
 }
 .date {
   position: relative;
@@ -250,9 +263,9 @@
     transition: border-color .3s, box-shadow .3s, filter .38s;
   }
   & .card::before {
-    background: linear-gradient(#070709 14%, #09090cb3 22%, transparent 36%);
+    background: linear-gradient(var(--scrim) 14%, color-mix(in srgb, var(--scrim) 70%, transparent) 22%, transparent 36%);
   }
-  & .grid:has(.card:focus) .card:not(:focus) { filter: grayscale(.6) brightness(.76); }
+  & .grid:has(.card:focus) .card:not(:focus) { filter: var(--dimmed, grayscale(.6) brightness(.76)); }
   & .subtitle { font-size: .95rem; }
   & .title {
     font-size: clamp(1.7rem, 2.7cqw, 2.6rem);
@@ -294,8 +307,9 @@
 .contents {
   position: relative;
   isolation: isolate;
-  align-self: start;
   display: none;
+  /* The soft backing below runs to the card's edges and no further. */
+  clip-path: inset(-2rem calc(-1 * var(--pad)));
   font: .74rem/1.55 var(--font-code), monospace;
   color: #bdb7ab;
   text-shadow: 0 1px 4px #000;
@@ -312,9 +326,9 @@
 .contents::before {
   content: "";
   position: absolute;
-  inset: -.5rem -1.5rem;
+  inset: -.5rem -2.5rem;
   z-index: -1;
-  background: #070709d9;
+  background: color-mix(in srgb, var(--scrim) 85%, transparent);
   filter: blur(.7rem);
 }
 .contents > span { display: inline-block; }
@@ -334,7 +348,7 @@
   .slice { transform: skewX(-10deg); }
   .slice > span { inset: 0 -1.6rem; transform: skewX(10deg); }
   .picker[data-portrait="true"] .card::before {
-    background: linear-gradient(#070709 8%, #09090ccc 34%, #09090c59 58%, transparent 78%);
+    background: linear-gradient(var(--scrim) 8%, color-mix(in srgb, var(--scrim) 80%, transparent) 34%, color-mix(in srgb, var(--scrim) 35%, transparent) 58%, transparent 78%);
   }
   .slices {
     --lettering-align: end;
