@@ -98,7 +98,7 @@ export function AdderDemo() {
           onClick={() => setInputs([Math.floor(Math.random() * 65536), Math.floor(Math.random() * 65536)])}>Random</button>
       </div>
       <figcaption>
-        A Kogge-Stone adder like the one in Lab 2. Click the bits to change the numbers. The faint row is A + B before any carries. Each gold line is a carry that flips the digit it lands on, and they’re all ready after four steps.
+        A Kogge-Stone style adder similar to what I implemented in Lab 2. Click the bits to change the numbers or randomize. Each line is a carry that flips the digit it lands on, all processed in parallel.
       </figcaption>
     </figure>
   );
