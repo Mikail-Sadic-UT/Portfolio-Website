@@ -7,7 +7,7 @@ export const options = [
   { key: "accent", name: "Accent", loop: true, values: ["Crimson", "Rose", "Copper", "Gold", "Emerald", "Jade", "Ice", "Silver", "Lilac"], description: "Pick a color for the highlights, glow, and particles." },
   { key: "quality", name: "Quality", values: ["Cinematic", "High", "Medium", "Low"], description: "Adjust the level of detail in the background." },
   { key: "motion", name: "Motion", values: ["Full", "Reduced"], description: "Turn off animations with reduced motion." },
-  { key: "layout", name: "Display", values: ["Auto", "Phone"], description: "Preview the site in a phone layout." },
+  { key: "layout", name: "Display", values: ["Desktop", "Phone"], description: "Switch between the desktop and phone layouts." },
   { key: "particles", name: "Particles", checkbox: true, values: ["On", "Off"], description: "Show or hide the background particles." },
   { key: "spawnRate", name: "Spawn rate", slider: true, values: percentages, description: "Change how often new particles appear." },
   { key: "speed", name: "Speed", slider: true, values: percentages, description: "Adjust how fast the particles drift and rise." },
@@ -43,12 +43,13 @@ const legacyQuality: Record<string, Preferences["quality"]> = {
   "25%": "Low", "50%": "Medium", "75%": "High", Native: "Cinematic",
 };
 const key = "portfolio.display.v1";
-const defaults: Preferences = {
+type SavedPreferences = Omit<Preferences, "layout"> & { layout: Preferences["layout"] | "Auto" };
+const defaults: SavedPreferences = {
   theme: "Dark", quality: "Cinematic", motion: "Full", layout: "Auto", particles: "On", intro: "On",
   accent: "Gold", spawnRate: 100, speed: 100, reactivity: 100,
 };
 
-function read(): Preferences {
+function read(): SavedPreferences {
   try {
     const saved = JSON.parse(localStorage.getItem(key) ?? "{}");
     if (saved?.accent === "Cyan") saved.accent = "Jade";
@@ -57,7 +58,7 @@ function read(): Preferences {
     return Object.fromEntries(options.map(option => [
       option.key, option.values.some(value => value === saved?.[option.key])
         ? saved[option.key] : defaults[option.key],
-    ])) as Preferences;
+    ])) as SavedPreferences;
   } catch {
     return defaults;
   }
@@ -71,8 +72,29 @@ function subscribe(listener: () => void) {
   return () => { listeners.delete(listener); };
 }
 
+function subscribeToViewport(update: () => void) {
+  window.addEventListener("resize", update);
+  return () => window.removeEventListener("resize", update);
+}
+
+function detectedLayout(width: number) {
+  return width <= 900 ? "Phone" : "Desktop";
+}
+
+function desktopScale() {
+  if (detectedLayout(window.innerWidth) === "Desktop") return 1;
+  return Math.min(window.innerWidth / 1120, Math.max(1, window.innerHeight - 48) / 680);
+}
+
+export function useDesktopScale() {
+  return useSyncExternalStore(subscribeToViewport, desktopScale, () => 1);
+}
+
 export function usePreferences() {
-  return useSyncExternalStore(subscribe, () => current, () => defaults);
+  const saved = useSyncExternalStore(subscribe, () => current, () => defaults);
+  const detected = useSyncExternalStore(subscribeToViewport, () => detectedLayout(window.innerWidth), () => "Desktop" as const);
+  const layout = saved.layout === "Auto" ? detected : saved.layout;
+  return { ...saved, layout };
 }
 
 export type Option = typeof options[number];
@@ -84,19 +106,25 @@ export function setParticleLevel(key: "spawnRate" | "speed" | "reactivity", valu
 export function adjust(option: Option, direction?: -1 | 1) {
   if ("slider" in option && current.particles === "Off") return;
   const values: readonly (string | number)[] = option.values;
-  const position = values.indexOf(current[option.key]);
+  const value = current[option.key];
+  const position = values.indexOf(value === "Auto" ? detectedLayout(window.innerWidth) : value);
   const step = direction ?? 1;
   const wraps = "loop" in option || (direction === undefined && values.length === 2);
   const next = wraps ? (position + step + values.length) % values.length : position + step;
   if (next < 0 || next >= values.length) return;
-  save({ ...current, [option.key]: values[next] });
+  const useDefault = option.key === "layout" && values[next] === detectedLayout(window.innerWidth);
+  save({ ...current, [option.key]: useDefault ? "Auto" : values[next] });
 }
 
 export function restoreDefaults() {
   save(defaults);
 }
 
-function save(preferences: Preferences) {
+export function restoreLayout() {
+  save({ ...current, layout: "Auto" });
+}
+
+function save(preferences: SavedPreferences) {
   current = preferences;
   try {
     localStorage.setItem(key, JSON.stringify(current));

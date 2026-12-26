@@ -20,9 +20,33 @@ body {
   --screen: 100%;
   width: var(--screen);
 }
-.display[data-layout="Phone"] {
-  --screen: min(100%, clamp(320px, 56.25svh, 900px));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 19%, transparent);
+@media (width > 900px) {
+  .display[data-layout="Phone"] {
+    --screen: min(100%, clamp(320px, 56.25svh, 900px));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 19%, transparent);
+  }
+}
+@media (width <= 900px) {
+  .display[data-layout="Desktop"] {
+    width: 1120px;
+    position: fixed;
+    left: 50%;
+    top: calc(50dvh - 24px);
+    translate: -50% -50%;
+  }
+  .display[data-layout="Desktop"] main { height: 680px; }
+  .display[data-layout="Desktop"] .setting { min-height: 2.35rem; }
+  .return-phone {
+    position: absolute;
+    top: calc(50% + 50dvh - 24px);
+    left: 50%;
+    translate: -50% 0;
+    height: 48px;
+    padding-inline: 1rem;
+    font: .85rem var(--font-code), monospace;
+    color: var(--accent);
+    z-index: 1;
+  }
 }
 .display[data-theme="Light"] {
   color-scheme: light;
@@ -885,6 +909,7 @@ article audio { border-radius: 999px; }
   }
   .signature p { letter-spacing: .15em; font-size: clamp(.55rem, 2.4cqw, .72rem); }
   .choice { font-size: 1.3rem; }
+  header, .signature { transition: none; }
   [data-view="detail"] header { font-size: clamp(1.25rem, 3cqw, 2rem); }
   .divider { margin-top: 1.45rem; }
   main[data-view] nav { transform: none; width: 100%; }
@@ -893,6 +918,8 @@ article audio { border-radius: 999px; }
   main::after { mask-image: none; }
   main > .back { font-size: .62rem; letter-spacing: .13em; padding-left: .4rem; }
   article { padding-inline: var(--gutter); }
+  /* Restore card focus at its final horizontal position. Cards animate individually. */
+  article[data-picker="true"] > div { animation: none; }
 }
 @container (width < 340px) {
   .setting { font-size: 1.1rem; --step: 2.45rem; }

@@ -11,7 +11,7 @@ import { aboutItems, projectGroups, sections } from "./sections";
 import { ContactPreview } from "./contact-preview";
 import { GlitchText } from "./glitch-text";
 import { Embers } from "./embers";
-import { adjust, options, palettes, qualityLevels, usePreferences } from "./settings";
+import { adjust, options, palettes, qualityLevels, restoreLayout, useDesktopScale, usePreferences } from "./settings";
 
 const touchQuery = "(max-width: 900px), (hover: none), (pointer: coarse)";
 
@@ -64,6 +64,8 @@ export default function Home() {
   const prefs = usePreferences();
   const touch = useSyncExternalStore(subscribeToTouch, () => matchMedia(touchQuery).matches, () => false);
   const twoTap = touch || prefs.layout === "Phone";
+  const desktopScale = useDesktopScale();
+  const previewDesktop = prefs.layout === "Desktop" && desktopScale < 1;
   const [selected, setSelected] = useState<number | null>(null);
   const reduced = prefs.motion === "Reduced";
   const quality = qualityLevels[prefs.quality];
@@ -236,7 +238,10 @@ export default function Home() {
   return (
     <div className="display" data-layout={prefs.layout} data-theme={prefs.theme} data-motion={prefs.motion}
       style={{ "--accent": accent, "--glow": palette.glow, "--highlight": palette.highlight } as React.CSSProperties}>
-      <main
+      {previewDesktop && (
+        <button className="return-phone" onClick={restoreLayout}>Back to phone view</button>
+      )}
+      <main style={previewDesktop ? { transform: `scale(${desktopScale})` } : undefined}
         data-view={projects ? "detail" : section ? "section" : "home"}
         data-intro={showingIntro}
         data-settings={settings}
