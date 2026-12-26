@@ -13,9 +13,7 @@ export function VlsiLabs() {
         <h4>{title}</h4>
         {paragraphs.map(text => <p key={text}>{text}</p>)}
       </div>
-      <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`View full-size image for ${title}`}>
-        <Image src={image} alt={alt} sizes={wide ? "(max-width: 900px) 90vw, 60vw" : "(max-width: 900px) 90vw, 30vw"} />
-      </a>
+      <Image src={image} alt={alt} sizes={wide ? "(max-width: 900px) 90vw, 60vw" : "(max-width: 900px) 90vw, 30vw"} />
       {/* {demo === "memory" && <MemoryDemo />} */}
       {/* {demo === "accelerator" && <AcceleratorDemo />} */}
     </div>

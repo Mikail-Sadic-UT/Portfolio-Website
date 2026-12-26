@@ -68,15 +68,17 @@ export function ProjectDetail({ project }: { project: Project }) {
         {project.slug === "portfolio" && <PortfolioLayers />}
         {project.slug === "p12-bmc" && <P12Board />}
         {model && <BoardModel title={title} {...model} />}
-        {image && (
-          <a className={video ? "project-video" : undefined} href={video?.href ?? image.src}
-            target="_blank" rel="noopener noreferrer"
-            aria-label={video ? `${video.label} for ${title} on YouTube` : `View full-size image of ${title}`}>
-            <Image src={image} alt={title}
-              sizes={video ? "(max-width: 540px) 90vw, (max-width: 900px) 480px, 35vw" : "(max-width: 900px) 85vw, 30vw"} />
-            {video && <span className="project-play" aria-hidden="true">▶</span>}
+        {image && (video ? (
+          <a className="project-video" href={video.href} target="_blank" rel="noopener noreferrer"
+            aria-label={`${video.label} for ${title} on YouTube`}>
+            <Image src={image} alt={title} sizes="(max-width: 540px) 90vw, (max-width: 900px) 480px, 35vw" />
+            <span className="project-play" aria-hidden="true">▶</span>
           </a>
-        )}
+        ) : (
+          <div className="project-image">
+            <Image src={image} alt={title} sizes="(max-width: 900px) 85vw, 30vw" />
+          </div>
+        ))}
       </div>
       {design && project.details && <HowItWorks {...project.details} />}
       {extras.length > 0 && (

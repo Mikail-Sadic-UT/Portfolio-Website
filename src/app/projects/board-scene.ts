@@ -56,8 +56,6 @@ export async function createBoardScene(
   controls.enableZoom = false;
   controls.dampingFactor = .07;
   controls.rotateSpeed = .8;
-  // Vertical swipes keep scrolling the page. Sideways drags turn the board.
-  canvas.style.touchAction = "pan-y";
 
   let frame = 0;
   let visible = true;

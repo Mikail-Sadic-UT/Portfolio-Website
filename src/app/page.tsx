@@ -270,6 +270,12 @@ export default function Home() {
       </svg>
     </button>
   );
+  const pageBottom = (
+    <div className="page-bottom">
+      <small>© {new Date().getFullYear()} {name}</small>
+      {themeToggle}
+    </div>
+  );
 
   return (
     <div className="display" data-layout={prefs.layout} data-theme={prefs.theme} data-motion={prefs.motion}
@@ -285,7 +291,7 @@ export default function Home() {
         data-contact={contact}
         data-long-preview={about}
       >
-        {!project && themeToggle}
+        {project ? themeToggle : pageBottom}
         <div className="stone" aria-hidden="true" />
         <Cracks scale={quality} reducedMotion={reduced} accent={accent} />
         {prefs.particles === "On" && (
@@ -319,7 +325,7 @@ export default function Home() {
               {project ? (
                 <>
                   <ProjectDetail project={project} />
-                  {themeToggle}
+                  {pageBottom}
                 </>
               ) : page ? (
                 <ProjectPicker group={page} path={categoryPath} initialSlug={lastProject[categoryPath]} />

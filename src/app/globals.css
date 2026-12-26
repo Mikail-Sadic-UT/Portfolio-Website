@@ -15,10 +15,21 @@ body {
 }
 
 .display {
+  -webkit-user-select: none;
+  user-select: none;
   container-type: inline-size;
   margin-inline: auto;
   --screen: 100%;
   width: var(--screen);
+}
+.menu-copy, p.preview, .summary > .decode,
+article[data-picker="false"] :where(h2, h3, h4, h5, p, dl, figcaption, li) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+:is(button, a, summary, label, [role="button"], [role="tab"]) {
+  -webkit-user-select: none;
+  user-select: none;
 }
 @media (width > 900px) {
   .display[data-layout="Phone"] {
@@ -113,7 +124,21 @@ main::before, .home-backdrop::before {
 }
 
 .cracks { z-index: -2; }
+.page-bottom {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  pointer-events: none;
+}
+.page-bottom small {
+  grid-column: 2;
+  font: .65rem/1.4 Arial, sans-serif;
+  color: color-mix(in srgb, var(--muted) 55%, transparent);
+  letter-spacing: .1em;
+}
 .theme-toggle {
+  justify-self: end;
+  pointer-events: auto;
   display: grid;
   place-items: center;
   inline-size: 2.75rem;
@@ -121,16 +146,21 @@ main::before, .home-backdrop::before {
   padding: 0;
   color: var(--muted);
 }
-main > .theme-toggle {
+main > .page-bottom, main > .theme-toggle {
   position: absolute;
   z-index: 1;
   bottom: max(0px, calc(5svh - 3rem));
-  left: 50%;
-  transform: translateX(-50%);
+  right: .5rem;
 }
-article > .theme-toggle { margin: 2rem auto 0; }
+main > .page-bottom { left: .5rem; }
+article > .page-bottom { margin: 2rem 0 var(--project-bottom-space); }
+@container (width > 900px) {
+  article > .page-bottom { min-height: 2.75rem; }
+  article .theme-toggle { display: none; }
+}
 .theme-toggle:is(:hover, :focus-visible) { color: var(--accent); }
 @container (max-width: 900px) {
+  main > .theme-toggle { display: none; }
   .cracks { opacity: .65; }
 }
 
@@ -570,7 +600,7 @@ header .preview { top: calc(100% + 2rem); }
     [data-long-preview="true"] .preview .menu-copy > div + div { margin-top: .5rem; }
   }
 }
-.contact-address { user-select: all; }
+.contact-address { -webkit-user-select: all; user-select: all; }
 .contact-action {
   display: flex;
   align-items: center;
@@ -716,7 +746,6 @@ article[data-picker="false"] {
   );
 }
 article[data-picker="false"] > * { flex-shrink: 0; }
-article[data-picker="false"] > .theme-toggle { margin-bottom: var(--project-bottom-space); }
 article[data-picker="false"]::after {
   content: "";
   display: block;
@@ -786,7 +815,7 @@ article audio { border-radius: 999px; }
 .project p, .board-pair p { margin-top: .9rem; }
 .project-context { color: var(--accent); }
 .project .project-context { margin-top: .35rem; }
-.project > a { flex: 0 0 32%; }
+.project > .project-image { flex: 0 0 32%; }
 .project > .project-video {
   flex: 1 0 40%;
   position: relative;
@@ -798,7 +827,7 @@ article audio { border-radius: 999px; }
     --board-shape: 6 / 5;
   }
   .project[data-demo="vlsi"] { display: block; }
-  .project:is([data-demo="ray-tracer"], [data-sections]) > a { flex-basis: 44%; align-self: center; }
+  .project:is([data-demo="ray-tracer"], [data-sections]) > .project-image { flex-basis: 44%; align-self: center; }
 }
 .project-play {
   position: absolute;
@@ -891,7 +920,7 @@ article audio { border-radius: 999px; }
 }
 @container (max-width: 900px) {
   .project { flex-direction: column; gap: 1.25rem; }
-  .project > a { width: min(100%, 24rem); flex: auto; }
+  .project > .project-image { width: min(100%, 24rem); flex: auto; }
   .project > .project-video { width: min(100%, 30rem); flex: auto; }
 }
 
@@ -1078,7 +1107,7 @@ main[data-long-preview="true"]:has(.summary) {
     & .choice:nth-child(2) { animation-delay: calc(1.86s + var(--hold)); }
     & .choice:nth-child(3) { animation-delay: calc(2.04s + var(--hold)); }
     & .choice:nth-child(4) { animation-delay: calc(2.19s + var(--hold)); }
-    & footer { animation: appear .45s ease-out calc(2.2s + var(--hold)) backwards; }
+    & :is(footer, .page-bottom small) { animation: appear .45s ease-out calc(2.2s + var(--hold)) backwards; }
   }
   @container (max-width: 900px) {
     [data-intro="true"] { --hold: .8s; }
@@ -1097,7 +1126,7 @@ main[data-long-preview="true"]:has(.summary) {
   @container (width > 900px) {
     [data-intro="true"] header { animation-name: ascend-desktop; }
     [data-intro="true"][data-preparing="true"] {
-      &::before, & :is(header, h1 span, .signature, .divider, .choice, footer) {
+      &::before, & :is(header, h1 span, .signature, .divider, .choice, footer, .page-bottom small) {
         animation-play-state: paused;
       }
     }
