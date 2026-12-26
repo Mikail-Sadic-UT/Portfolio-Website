@@ -48,11 +48,22 @@ export function ProjectDetail({ project }: { project: Project }) {
     </div>
   );
   if (demo === "music") return <Music>{intro}</Music>;
+  if (demo === "vlsi") {
+    // Keep the floating adder and the lab writeups in the same formatting context.
+    return (
+      <div>
+        <div className="project" data-project={project.slug} data-demo={demo}>
+          <AdderDemo />
+          {intro}
+        </div>
+        <VlsiLabs />
+      </div>
+    );
+  }
   return (
     <>
       <div className="project" id={design && `board-${design.slug}`} data-project={project.slug}
         data-demo={demo} data-sections={sections || parts ? "" : undefined}>
-        {demo === "vlsi" && <AdderDemo />}
         {intro}
         {project.slug === "portfolio" && <PortfolioLayers />}
         {project.slug === "p12-bmc" && <P12Board />}
@@ -89,7 +100,6 @@ export function ProjectDetail({ project }: { project: Project }) {
       {demo === "globe" && <GlobeDemo />}
       {demo === "pass-fail" && <PassFail />}
       {demo === "ray-tracer" && <RayTracerDemo />}
-      {demo === "vlsi" && <VlsiLabs />}
       {!design && project.details && <HowItWorks {...project.details} />}
     </>
   );
