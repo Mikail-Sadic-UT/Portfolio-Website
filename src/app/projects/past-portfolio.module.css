@@ -1,0 +1,215 @@
+.travel {
+  display: flex;
+  align-items: stretch;
+  width: min(100%, 25rem);
+  margin-top: 1.5rem;
+  padding: 0;
+  text-align: left;
+  font: .9rem/1.5 var(--font-code), monospace;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  transition: border-color .3s, box-shadow .3s;
+  touch-action: manipulation;
+}
+.travel:is(:focus-visible, :active) {
+  border-color: var(--accent);
+  box-shadow: 0 0 1.25rem color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.thumbnail {
+  position: relative;
+  flex: 0 0 44%;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #101010;
+  color: white;
+  font: .95rem/1.3 monospace;
+  text-align: center;
+}
+.thumbnail img {
+  object-fit: cover;
+  filter: brightness(.45);
+  transition: filter .3s, transform .6s var(--ease);
+}
+.travel:is(:focus-visible, :active) img { filter: brightness(.7); transform: scale(1.05); }
+@media (hover: hover) {
+  .travel:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 1.25rem color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  .travel:hover img { filter: brightness(.7); transform: scale(1.05); }
+}
+.thumbnail > span { position: relative; }
+.thumbnail small { display: block; color: #aaa; font-size: .65rem; }
+.caption {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: .5rem 1.1rem;
+  color: var(--accent);
+}
+.caption small { color: var(--muted); font-size: .75rem; }
+.archive {
+  position: fixed;
+  inset: 0;
+  width: var(--screen);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  margin: 0 auto;
+  padding: 0;
+  background: #191919;
+  font: .95rem/1.35 monospace;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.archive .present {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  border: 1px solid #aaa;
+  padding: .55rem .8rem;
+  background: #191919;
+  color: white !important;
+  font-size: .9rem;
+  min-height: 2.75rem;
+}
+.archive .present:is(:hover, :focus-visible, :active) { background: #353535; }
+.site {
+  color-scheme: dark;
+  height: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 5rem 1.5rem 3rem;
+  color: white;
+  background: linear-gradient(#000000b3, #000000b3), url("./background.jpg") center / cover;
+  overflow-wrap: anywhere;
+}
+.site[data-light="true"] {
+  background: linear-gradient(#0000000d, #0000000d), url("./light.jpg") center / cover;
+  color: #101010;
+  color-scheme: light;
+}
+.archive .site h2 {
+  font: 100 clamp(2rem, 8vw, 4.2rem)/1 monospace;
+  letter-spacing: normal;
+  margin: .7rem 0 2.6rem;
+}
+.site p {
+  font: inherit;
+  color: inherit;
+  margin: .85rem auto;
+  max-width: 690px;
+  letter-spacing: normal;
+}
+.site button, .site a {
+  color: inherit !important;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.archive button, .dropdown {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.archive button { touch-action: manipulation; }
+.site .trigger {
+  display: block;
+  margin: auto;
+  padding: 1px 6px;
+  font: 1.5rem/1.5 monospace;
+  color: light-dark(#404040, #e0e0e0) !important;
+}
+.trigger span { display: block; }
+.trigger span, .site .trigger, .panel > div > button, .extra p:first-child a {
+  background: linear-gradient(to right, light-dark(#222, white) 50%, #404040) left bottom / 0 .1em no-repeat;
+  transition: background-size 250ms, color 420ms;
+}
+.trigger span {
+  background-image: linear-gradient(to right, #808080, light-dark(#222, white) 50%);
+  background-position: right top;
+  transition-duration: 420ms;
+}
+.site .trigger:is(:hover, :focus-visible, [aria-expanded="true"]),
+.trigger:is(:hover, :focus-visible, [aria-expanded="true"]) span,
+.panel :is(button, a):is(:hover, :focus-visible, :active) {
+  color: light-dark(#606060, #a0a0a0) !important;
+  background-size: 100% .1em;
+}
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-.5rem);
+  transition: grid-template-rows .3s, opacity .3s, transform .3s;
+}
+.panel > div { overflow: hidden; }
+.trigger[aria-expanded="true"] + .panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: none;
+}
+.home { text-align: center; padding-top: 13px; }
+.archive .home h2 { margin-bottom: .67em; }
+.home > p {
+  margin: 0 auto calc(32px + 1rem + 3px);
+  color: light-dark(#606060, gray);
+  font: 1.5rem/.2 monospace;
+}
+.home .dropdown { margin: 3px auto 0; }
+.home .panel > div > p { line-height: 1.25rem; margin: 13px auto 7px; }
+.panel > div > button { display: block; margin: .8rem auto; }
+.extra {
+  color: light-dark(#202020, whitesmoke);
+  line-height: normal;
+}
+.extra p { margin-block: 1em; }
+.extra p:first-child { margin-block: 13px; line-height: 1; }
+.extra p:nth-child(2) { margin-top: 13px; }
+.extra p:first-child a { text-decoration: none; }
+.extra button { text-decoration: underline; }
+.extra a, .extra button { transition: color 250ms; }
+.theme {
+  position: absolute;
+  z-index: 1;
+  right: 2.5rem;
+  top: 1.5rem;
+  text-align: center;
+}
+.theme .panel {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  margin-top: .25rem;
+  font: .69rem/1.5rem monospace;
+  color: gray;
+}
+.theme small {
+  display: block;
+  font: bold .69rem/1.5rem monospace;
+}
+.theme .panel button {
+  font-size: 1rem;
+  line-height: 1;
+  color: light-dark(#404040, #e0e0e0) !important;
+}
+.archive .projects h2 { font-size: clamp(2rem, 5vw, 3rem); }
+.projects { padding-left: min(5vw, 4rem); }
+.projects > button { font-size: 2rem; }
+.projects h3 { margin: 3rem 0 1rem; font: 1.5rem monospace; }
+.projects p { margin-inline: 0; font-size: 1rem; }
+.projects iframe { width: min(100%, 420px); height: 500px; }
+.projects audio { max-width: 100%; }
+@container (max-width: 720px) {
+  .home { padding-top: 2rem; }
+  .home .dropdown { margin-top: 3rem; }
+  .projects { padding-left: 0; }
+  .theme { top: 1rem; right: 1.5rem; }
+  .theme .panel { left: auto; right: -.5rem; translate: none; }
+  .site .trigger { font-size: 1.25rem; min-height: 2.75rem; }
+}

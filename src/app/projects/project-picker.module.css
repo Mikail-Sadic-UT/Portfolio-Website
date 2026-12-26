@@ -1,0 +1,397 @@
+.picker {
+  width: min(100%, 78rem);
+  margin: auto;
+  padding-block: .5rem 1rem;
+  /* Shading behind the lettering on cards. */
+  --scrim: #070709;
+  --card-ink: #101013;
+}
+/* On parchment, near-black cards look like holes: warm them up and let more of the art through. */
+:global(.display[data-theme="Light"]) .picker {
+  --scrim: #241b10;
+  --card-ink: #2c2318;
+  --art-filter: saturate(.85) brightness(1);
+  --dimmed: grayscale(.4) brightness(.86);
+  --card-shadow: 0 .6rem 1.5rem #5a3f1a33;
+}
+.picker h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  font-size: clamp(1.85rem, 3.8cqw, 3.6rem);
+  margin-bottom: clamp(1rem, 2.5svh, 2rem);
+}
+.picker h2::before, .picker h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 65%, transparent));
+}
+.picker h2::after { transform: scaleX(-1); }
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.3svh, 1.5rem);
+}
+.grid:where(:has(> :last-child:is(:nth-child(2), :nth-child(4)))) {
+  max-width: 60rem;
+  margin: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: .45rem;
+  min-height: clamp(11rem, 23svh, 15rem);
+  --pad: clamp(1rem, 1.6cqw, 1.6rem);
+  padding: var(--pad);
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  color: #f4eee2;
+  background: var(--card-ink);
+  box-shadow: var(--card-shadow, none);
+  text-decoration: none;
+  scroll-margin-block: 1rem;
+  animation: deal .46s var(--ease) backwards;
+  transition: border-color .3s, box-shadow .3s;
+}
+.card[aria-disabled="true"] {
+  --grid-line: color-mix(in srgb, var(--highlight) 7%, transparent);
+  cursor: default;
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) center / 1.35rem 1.35rem,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) center / 1.35rem 1.35rem,
+    radial-gradient(circle at 75% 35%, color-mix(in srgb, var(--glow) 12%, var(--card-ink)), var(--card-ink) 70%);
+}
+@keyframes deal {
+  from { opacity: 0; transform: translateY(1rem); }
+}
+.frame, .card::before, .card::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.frame { overflow: hidden; }
+.art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  container-type: inline-size;
+  background: radial-gradient(ellipse at top, #37332e, #100f0f);
+  filter: var(--art-filter, saturate(.68) brightness(.8));
+  transition: filter .38s, transform .7s var(--ease);
+  /* Without this the image is redrawn when the hover zoom ends, and visibly shifts. */
+  will-change: transform;
+}
+.art img { object-fit: cover; }
+.card::before {
+  content: "";
+  z-index: 0;
+  background:
+    linear-gradient(35deg, color-mix(in srgb, var(--scrim) 80%, transparent), transparent 55%),
+    linear-gradient(0deg, var(--scrim), color-mix(in srgb, var(--scrim) 90%, transparent) 17%, color-mix(in srgb, var(--scrim) 60%, transparent) 39%, transparent 65%, color-mix(in srgb, var(--scrim) 65%, transparent));
+}
+.date {
+  position: relative;
+  margin-bottom: auto;
+  color: #e7e2d8;
+  font: .75rem/1.3 var(--font-code), monospace;
+  letter-spacing: .02em;
+  text-shadow: 0 1px 3px #000, 0 0 8px #000;
+}
+.title, .subtitle { position: relative; text-shadow: 0 1px 5px #000; }
+.title { font-size: clamp(1.45rem, 1.95cqw, 2rem); line-height: 1.06; }
+.subtitle {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font: .78rem/1.35 var(--font-code), monospace;
+  color: color-mix(in srgb, var(--highlight) 38%, #e2dccf);
+  transition: color .3s;
+}
+.subtitle::after {
+  content: "";
+  flex: 1;
+  max-width: 6rem;
+  height: 1px;
+  background: linear-gradient(90deg, currentColor, transparent);
+  opacity: .52;
+  transform: scaleX(.55);
+  transform-origin: left;
+  transition: transform .45s var(--ease), opacity .3s;
+}
+.marker {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  background: #0a0a0bd9;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity .25s;
+}
+.marker i {
+  width: .65rem;
+  height: .65rem;
+  transform: rotate(45deg);
+  border: 1px solid var(--highlight);
+  background: var(--highlight) content-box;
+  padding: 2px;
+}
+.card::after {
+  content: "";
+  z-index: 1;
+  inset: -5px;
+  border: 2px solid var(--accent);
+  mask: linear-gradient(90deg, black 13px, transparent 13px calc(100% - 13px), black 0),
+    linear-gradient(black 13px, transparent 13px calc(100% - 13px), black 0);
+  mask-composite: intersect;
+  opacity: 0;
+  transition: opacity .25s, transform .32s var(--ease);
+  transform: scale(1.035);
+}
+.card:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 25px color-mix(in srgb, var(--glow) 16%, transparent);
+}
+.card:focus::after, .card:focus .marker { opacity: 1; transform: none; }
+.card:focus .art { filter: none; transform: scale(1.05); }
+.card:focus .subtitle { color: var(--highlight); }
+.card:focus .subtitle::after { transform: none; opacity: .9; }
+@media (forced-colors: active) {
+  .card:focus { outline: 2px solid Highlight; }
+}
+
+/* Artwork from the demos and the site's own title screen. */
+.art[data-art="pcbs"] { grid-template-columns: repeat(3, 1fr); }
+.board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform: skewX(-12deg);
+  border-right: 1px solid #101013;
+}
+.board img { transform: skewX(12deg) scale(1.45); }
+.art[data-art="pov-globe"] {
+  background: radial-gradient(ellipse, #103552, #040913 75%);
+}
+.art[data-art="pov-globe"] img {
+  image-rendering: pixelated;
+  mask: radial-gradient(circle, black 44%, transparent 65%) 0 0 / 5px 5px;
+}
+.art[data-art="pass-fail"] img { image-rendering: pixelated; object-position: 50% 76%; }
+.art[data-art="music"] {
+  background: radial-gradient(ellipse at 58% 30%, color-mix(in srgb, var(--accent) 28%, #151519), #0c0c10 85%);
+}
+.art[data-art="music"] img {
+  object-fit: fill;
+  translate: 0 -14%;
+  scale: .94 .86;
+  filter: grayscale(1);
+  mix-blend-mode: luminosity;
+  opacity: .52;
+  mask: linear-gradient(90deg, transparent, black 12%, black 48%, #0005 76%, black 92%, transparent),
+    repeating-linear-gradient(90deg, black 0 .34cqw, transparent .34cqw .8cqw);
+  mask-composite: intersect;
+}
+.art[data-art="music"] svg {
+  position: absolute;
+  width: 42%;
+  height: 72%;
+  left: 54%;
+  top: 3%;
+  color: var(--highlight);
+  filter: drop-shadow(0 1px 3px #000);
+}
+.art[data-art="p12-bmc"] {
+  background: radial-gradient(ellipse at top,
+    color-mix(in srgb, var(--accent) 38%, #101013), #0a0a0e);
+}
+.art[data-art="p12-bmc"] span {
+  font: 900 17cqw Arial, sans-serif;
+  color: color-mix(in srgb, var(--highlight) 78%, var(--accent));
+  mask: repeating-linear-gradient(black 0 5px, transparent 5px 8px);
+  translate: 0 -20%;
+}
+.art[data-art="acoustic-livestream"] {
+  background: linear-gradient(115deg, var(--accent), var(--highlight));
+}
+.art[data-art="acoustic-livestream"] img {
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+}
+.art[data-art="portfolio"] {
+  background: linear-gradient(#101011da, #08090af2), url("/stone.webp") center / cover;
+}
+.art[data-art="portfolio"] span {
+  font-size: 10.5cqw;
+  font-variant: small-caps;
+  letter-spacing: .08em;
+  padding-bottom: 2.5cqw;
+  border-bottom: 1px solid var(--highlight);
+  translate: 0 -32%;
+}
+.art[data-art="fpv-rc-car"] {
+  background: radial-gradient(ellipse at 66% 40%, color-mix(in srgb, var(--accent) 21%, #161619), #0b0b0e);
+}
+.art[data-art="fpv-rc-car"] img {
+  object-fit: contain;
+  object-position: 90% center;
+}
+
+/* Category cards stack a slanted slice of every project inside. */
+.picker[data-portrait="true"] {
+  --card-height: clamp(21rem, calc(100svh - 19.5rem), 42rem);
+  & .grid {
+    max-width: none;
+    justify-content: center;
+    grid-template-columns: repeat(3, minmax(0, calc(var(--card-height) * .74)));
+  }
+  & .card {
+    height: var(--card-height);
+    justify-content: flex-start;
+    transition: border-color .3s, box-shadow .3s, filter .38s;
+  }
+  & .card::before {
+    background: linear-gradient(var(--scrim) 14%, color-mix(in srgb, var(--scrim) 70%, transparent) 22%, transparent 36%);
+  }
+  & .grid:has(.card:focus) .card:not(:focus) { filter: var(--dimmed, grayscale(.6) brightness(.76)); }
+  & .subtitle { font-size: .95rem; }
+  & .title {
+    font-size: clamp(1.7rem, 2.7cqw, 2.6rem);
+    font-variant: small-caps;
+    letter-spacing: .05em;
+  }
+}
+.slices {
+  position: absolute;
+  inset: 20% 0 -2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.slice {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  transform: skewY(-7deg);
+}
+.slice > span {
+  position: absolute;
+  inset: -1.6rem 0;
+  transform: skewY(7deg);
+}
+/* Each .art is its own size container, so page-width changes are passed in from .slices. */
+.slice .art:is([data-art="portfolio"], [data-art="p12-bmc"]) span {
+  align-self: var(--lettering-align, center);
+  margin-bottom: var(--lettering-bottom, 0);
+}
+.slice .art[data-art="portfolio"] span {
+  translate: var(--name-shift, 0 0);
+  font-size: var(--name-size, 10.5cqw);
+}
+.slice .art[data-art="p12-bmc"] span {
+  translate: var(--power-shift, 0 0);
+  font-size: var(--power-size, 17cqw);
+}
+.contents {
+  position: relative;
+  isolation: isolate;
+  display: none;
+  /* The soft backing below runs to the card's edges and no further. */
+  clip-path: inset(-2rem calc(-1 * var(--pad)));
+  font: .74rem/1.55 var(--font-code), monospace;
+  color: #bdb7ab;
+  text-shadow: 0 1px 4px #000;
+}
+/* Showing the list restarts the letter animation each time a card is selected. */
+.card:focus .contents { display: block; animation: spawn .3s ease-out; }
+@keyframes spawn {
+  from { opacity: 0; }
+}
+/* Touch opens a card on the first tap, so the list is always visible there. */
+@media (hover: none) {
+  .contents { display: block; }
+}
+.contents::before {
+  content: "";
+  position: absolute;
+  inset: -.5rem -2.5rem;
+  z-index: -1;
+  background: color-mix(in srgb, var(--scrim) 85%, transparent);
+  filter: blur(.7rem);
+}
+.contents > span { display: inline-block; }
+.contents > span:not(:last-child)::after { content: "·"; margin-inline: .5em; color: var(--highlight); }
+.contents > [data-planned="true"] { opacity: .7; }
+
+@container (max-width: 1000px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 900px) {
+  .picker[data-portrait="true"] {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin-block: 0;
+    padding-block: .25rem .5rem;
+  }
+  .picker[data-portrait="true"] h2 {
+    flex-shrink: 0;
+    margin-bottom: .65rem;
+  }
+  .picker[data-portrait="true"] .grid {
+    flex: 1;
+    grid-auto-rows: 1fr;
+    gap: clamp(.4rem, 1.4dvh, .85rem);
+  }
+  .picker[data-portrait="true"] .card {
+    --pad: clamp(.55rem, 1.5dvh, 1rem);
+    height: auto;
+    min-height: auto;
+    gap: .2rem;
+  }
+  .picker[data-portrait="true"] .subtitle { font-size: .75rem; }
+  .picker[data-portrait="true"] .title { font-size: clamp(1.35rem, 5.2cqw, 1.7rem); }
+  .contents, .card:focus .contents { display: block; }
+}
+@container (max-width: 620px) {
+  .picker .grid { grid-template-columns: minmax(0, 1fr); }
+  .card { min-height: clamp(10rem, 48cqw, 14rem); }
+  .picker[data-portrait="true"] .grid { grid-template-columns: minmax(0, 1fr); }
+  /* Stacked cards are wide, so the slices run side by side. */
+  .slices { inset: 0 -1.6rem; flex-direction: row; }
+  .slice { transform: skewX(-10deg); }
+  .slice > span { inset: 0 -1.6rem; transform: skewX(10deg); }
+  .picker[data-portrait="true"] .card::before {
+    background: linear-gradient(var(--scrim) 8%, color-mix(in srgb, var(--scrim) 80%, transparent) 34%, color-mix(in srgb, var(--scrim) 35%, transparent) 58%, transparent 78%);
+  }
+  .slices {
+    --lettering-align: end;
+    --lettering-bottom: 1.1rem;
+    --name-shift: .3rem 0;
+    --power-shift: .3rem 0;
+    --name-size: 6.8cqw;
+    --power-size: 11cqw;
+  }
+}
+@media (max-height: 460px) {
+  @container (min-width: 460px) and (max-width: 900px) {
+    .picker[data-portrait="true"] .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @container (max-width: 900px) {
+    .picker[data-portrait="true"] .contents { display: none; }
+  }
+}
