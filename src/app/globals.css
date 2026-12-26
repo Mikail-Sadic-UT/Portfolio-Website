@@ -174,7 +174,7 @@ h1 {
 }
 canvas.mark { width: 14px; height: 14px; image-rendering: pixelated; }
 
-.signature p, footer, .back {
+.signature p, .intro-note, footer, .back {
   font: 400 .7rem/1.6 Arial, sans-serif;
   text-transform: uppercase;
   letter-spacing: .25em;
@@ -1065,18 +1065,34 @@ main[data-long-preview="true"]:has(.summary) {
   [data-settings="true"] .step { font-size: 1.2rem; }
 }
 /* The name starts centered on its own line, independent of the subtitle. */
+.intro-note { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   [data-intro="true"] {
-    &::before { animation: ignite 2.7s ease-out backwards; }
-    & header { animation: ascend 1.05s var(--ease) 1.05s backwards; }
+    --hold: 0s;
+    &::before { animation: ignite 2.7s ease-out var(--hold) backwards; }
+    & header { animation: ascend 1.05s var(--ease) calc(1.05s + var(--hold)) backwards; }
     & h1 span { animation: inscribe .46s ease-out backwards; }
-    & .signature { animation: appear .6s ease-out 1.35s backwards; }
-    & .divider { animation: extend .7s var(--ease) 1.45s backwards; }
-    & .choice { animation: appear .45s var(--ease) 1.68s backwards; }
-    & .choice:nth-child(2) { animation-delay: 1.86s; }
-    & .choice:nth-child(3) { animation-delay: 2.04s; }
-    & .choice:nth-child(4) { animation-delay: 2.19s; }
-    & footer { animation: appear .45s ease-out 2.2s backwards; }
+    & .signature { animation: appear .6s ease-out calc(1.35s + var(--hold)) backwards; }
+    & .divider { animation: extend .7s var(--ease) calc(1.45s + var(--hold)) backwards; }
+    & .choice { animation: appear .45s var(--ease) calc(1.68s + var(--hold)) backwards; }
+    & .choice:nth-child(2) { animation-delay: calc(1.86s + var(--hold)); }
+    & .choice:nth-child(3) { animation-delay: calc(2.04s + var(--hold)); }
+    & .choice:nth-child(4) { animation-delay: calc(2.19s + var(--hold)); }
+    & footer { animation: appear .45s ease-out calc(2.2s + var(--hold)) backwards; }
+  }
+  @container (max-width: 900px) {
+    [data-intro="true"] { --hold: .8s; }
+    .intro-note {
+      display: block;
+      position: absolute;
+      inset-inline: 0;
+      margin-top: .9rem;
+      color: var(--accent);
+      font-size: clamp(.62rem, 2.7cqw, .75rem);
+      letter-spacing: .14em;
+      white-space: nowrap;
+      animation: intro-note calc(.89s + var(--hold)) ease-in-out .16s both;
+    }
   }
   @container (width > 900px) {
     [data-intro="true"] header { animation-name: ascend-desktop; }
@@ -1088,6 +1104,11 @@ main[data-long-preview="true"]:has(.summary) {
   }
 }
 
+@keyframes intro-note {
+  0% { opacity: 0; transform: translateY(6px); }
+  40%, 82% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; }
+}
 @keyframes inscribe {
   from { opacity: 0; color: var(--accent); filter: blur(6px); }
   45% { color: var(--accent); text-shadow: 0 0 .22em color-mix(in srgb, var(--glow) 53%, transparent); }

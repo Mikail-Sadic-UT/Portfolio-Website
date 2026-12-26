@@ -301,6 +301,7 @@ export default function Home() {
               </span>
             ))}
           </h1>
+          {showingIntro && <p className="intro-note">Best experienced on desktop</p>}
           <div className="signature" aria-hidden={projects}>
             <p>{tagline}</p>
             <div className="divider"><Diamond /></div>
