@@ -87,6 +87,8 @@
   background: radial-gradient(ellipse at top, #37332e, #100f0f);
   filter: var(--art-filter, saturate(.68) brightness(.8));
   transition: filter .38s, transform .7s var(--ease);
+  /* Without this the image is redrawn when the hover zoom ends, and visibly shifts. */
+  will-change: transform;
 }
 .art img { object-fit: cover; }
 .card::before {
