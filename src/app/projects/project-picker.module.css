@@ -340,12 +340,38 @@
 @container (max-width: 1000px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@container (max-width: 900px) {
+  .picker[data-portrait="true"] {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin-block: 0;
+    padding-block: .25rem .5rem;
+  }
+  .picker[data-portrait="true"] h2 {
+    flex-shrink: 0;
+    margin-bottom: .65rem;
+  }
+  .picker[data-portrait="true"] .grid {
+    flex: 1;
+    grid-auto-rows: 1fr;
+    gap: clamp(.4rem, 1.4dvh, .85rem);
+  }
+  .picker[data-portrait="true"] .card {
+    --pad: clamp(.55rem, 1.5dvh, 1rem);
+    height: auto;
+    min-height: auto;
+    gap: .2rem;
+  }
+  .picker[data-portrait="true"] .subtitle { font-size: .75rem; }
+  .picker[data-portrait="true"] .title { font-size: clamp(1.35rem, 5.2cqw, 1.7rem); }
+  .contents, .card:focus .contents { display: block; }
+}
 @container (max-width: 620px) {
   .picker .grid { grid-template-columns: minmax(0, 1fr); }
   .card { min-height: clamp(10rem, 48cqw, 14rem); }
-  /* Stacked cards are wide, so the slices run side by side. */
-  .picker[data-portrait="true"] { --card-height: clamp(10.5rem, calc((100svh - 15rem) / 3), 15rem); }
   .picker[data-portrait="true"] .grid { grid-template-columns: minmax(0, 1fr); }
+  /* Stacked cards are wide, so the slices run side by side. */
   .slices { inset: 0 -1.6rem; flex-direction: row; }
   .slice { transform: skewX(-10deg); }
   .slice > span { inset: 0 -1.6rem; transform: skewX(10deg); }
@@ -359,5 +385,13 @@
     --power-shift: .3rem 0;
     --name-size: 6.8cqw;
     --power-size: 11cqw;
+  }
+}
+@media (max-height: 460px) {
+  @container (min-width: 460px) and (max-width: 900px) {
+    .picker[data-portrait="true"] .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @container (max-width: 900px) {
+    .picker[data-portrait="true"] .contents { display: none; }
   }
 }

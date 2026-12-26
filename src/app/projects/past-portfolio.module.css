@@ -8,8 +8,9 @@
   font: .9rem/1.5 var(--font-code), monospace;
   border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   transition: border-color .3s, box-shadow .3s;
+  touch-action: manipulation;
 }
-.travel:is(:hover, :focus-visible) {
+.travel:is(:focus-visible, :active) {
   border-color: var(--accent);
   box-shadow: 0 0 1.25rem color-mix(in srgb, var(--accent) 14%, transparent);
 }
@@ -30,7 +31,14 @@
   filter: brightness(.45);
   transition: filter .3s, transform .6s var(--ease);
 }
-.travel:is(:hover, :focus-visible) img { filter: brightness(.7); transform: scale(1.05); }
+.travel:is(:focus-visible, :active) img { filter: brightness(.7); transform: scale(1.05); }
+@media (hover: hover) {
+  .travel:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 1.25rem color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  .travel:hover img { filter: brightness(.7); transform: scale(1.05); }
+}
 .thumbnail > span { position: relative; }
 .thumbnail small { display: block; color: #aaa; font-size: .65rem; }
 .caption {
@@ -44,16 +52,17 @@
 .archive {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  width: var(--screen);
+  height: 100dvh;
   max-width: none;
   max-height: none;
   border: 0;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   background: #191919;
   font: .95rem/1.35 monospace;
   overflow: hidden;
+  container-type: inline-size;
 }
 .archive .present {
   position: absolute;
@@ -65,8 +74,9 @@
   background: #191919;
   color: white !important;
   font-size: .9rem;
+  min-height: 2.75rem;
 }
-.archive .present:hover { background: #353535; }
+.archive .present:is(:hover, :focus-visible, :active) { background: #353535; }
 .site {
   color-scheme: dark;
   height: 100%;
@@ -106,6 +116,7 @@
   -webkit-user-select: none;
   user-select: none;
 }
+.archive button { touch-action: manipulation; }
 .site .trigger {
   display: block;
   margin: auto;
@@ -123,9 +134,9 @@
   background-position: right top;
   transition-duration: 420ms;
 }
-.site .trigger:is(:hover, :focus-visible),
-.trigger:is(:hover, :focus-visible) span,
-.panel :is(button, a):is(:hover, :focus-visible) {
+.site .trigger:is(:hover, :focus-visible, [aria-expanded="true"]),
+.trigger:is(:hover, :focus-visible, [aria-expanded="true"]) span,
+.panel :is(button, a):is(:hover, :focus-visible, :active) {
   color: light-dark(#606060, #a0a0a0) !important;
   background-size: 100% .1em;
 }
@@ -194,11 +205,11 @@
 .projects p { margin-inline: 0; font-size: 1rem; }
 .projects iframe { width: min(100%, 420px); height: 500px; }
 .projects audio { max-width: 100%; }
-@media (max-width: 720px) {
+@container (max-width: 720px) {
   .home { padding-top: 2rem; }
   .home .dropdown { margin-top: 3rem; }
   .projects { padding-left: 0; }
   .theme { top: 1rem; right: 1.5rem; }
   .theme .panel { left: auto; right: -.5rem; translate: none; }
-  .site .trigger { font-size: 1.25rem; }
+  .site .trigger { font-size: 1.25rem; min-height: 2.75rem; }
 }

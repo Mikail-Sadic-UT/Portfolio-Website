@@ -70,7 +70,8 @@ function OriginalSite() {
               <p><a href={resume.href} target="_blank" rel="noopener noreferrer">Resume</a></p>
               <p>
                 Email: <button onClick={copyEmail} aria-label={copied ? "Copied!" : `Copy ${email}`}
-                  onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+                  onPointerEnter={event => setHovered(event.pointerType === "mouse")}
+                  onPointerLeave={() => setHovered(false)}>
                   {copied ? "________Copied!________" : hovered ? "_____Click to Copy_____" : email}
                 </button>
               </p>
