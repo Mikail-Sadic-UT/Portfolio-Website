@@ -18,7 +18,7 @@ export const vlsi: Project = {
   ],
 };
 
-// The memory and accelerator demos are hidden for now. Add demo: "memory" or demo: "accelerator" to a lab to show one.
+// The memory and accelerator demos are off for now. See vlsi-labs.tsx to turn one back on.
 type Lab = { title: string; image: StaticImageData; alt: string; wide?: boolean; demo?: "memory" | "accelerator"; paragraphs: string[] };
 
 export const labs: Lab[] = [
