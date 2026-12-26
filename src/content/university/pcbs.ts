@@ -2,6 +2,7 @@ import type { BoardDesign, Project } from "@/app/projects/types";
 import cm5 from "@/app/projects/cm5-cover.webp";
 import v1 from "@/app/projects/v1-cover.webp";
 import mika from "@/app/projects/mika-cover.webp";
+import teamPhoto from "@/app/projects/lhr-team.jpg";
 
 const boards: BoardDesign[] = [
   {
@@ -51,4 +52,13 @@ export const pcbs: Project = {
   summary: "Three boards for a solar car and a rocket, all in 3D.",
   boards,
   paragraphs: [],
+  details: {
+    title: "More LHR",
+    image: { src: teamPhoto, alt: "The Longhorn Racing Solar team posing with their solar car at the racetrack." },
+    paragraphs: [
+      "I’ve been part of Longhorn Racing for about three years, and it’s been one of the best parts of my time at UT. I’ve learned a ton about engineering, working with people, and life in general. I’ve made some really good friends on the team and spent countless hours with them getting this car to run.",
+      "From spending over 24 hours straight at Pickle, to rebuilding the car’s lighting system in under 24 hours locked in the trailer with only a box of scraps, to driving more laps than we had in years, it’s an experience I’ll always be grateful for.",
+    ],
+    sections: [],
+  },
 };

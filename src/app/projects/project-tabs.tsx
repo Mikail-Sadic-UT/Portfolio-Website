@@ -5,7 +5,7 @@ import sectionStyles from "./project-sections.module.css";
 import styles from "./project-tabs.module.css";
 
 export function ProjectTabs({ label, parts }: { label: string; parts: ProjectPart[] }) {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(() => Math.max(0, parts.findIndex(part => part.defaultSelected)));
   const tabs = useRef<HTMLDivElement>(null);
   const switched = useRef(false);
   const id = useId();

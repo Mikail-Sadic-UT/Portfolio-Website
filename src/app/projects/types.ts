@@ -4,12 +4,13 @@ import type { Board } from "./board-model";
 export type ProjectSection = {
   title: string;
   paragraphs?: string[];
+  note?: string;
   items?: [name: string, text: string][];
   figure?: { image: StaticImageData; alt: string; caption: string };
   diagram?: "acl" | "localization";
 };
 
-export type ProjectPart = ProjectSection & { sections?: ProjectSection[] };
+export type ProjectPart = ProjectSection & { sections?: ProjectSection[]; defaultSelected?: boolean };
 
 export type BoardDesign = {
   title: string;
@@ -41,6 +42,8 @@ export type Project = {
   parts?: ProjectPart[];
   details?: {
     title: string;
+    image?: { src: StaticImageData; alt: string };
+    paragraphs?: string[];
     sections: { title: string; paragraphs: string[] }[];
     note?: string;
     link?: { label: string; href: string };

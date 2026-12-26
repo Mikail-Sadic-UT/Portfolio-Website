@@ -44,6 +44,7 @@
   padding: 1.25rem 0;
   border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
 }
+.trackYear { margin-inline-start: .5rem; color: var(--muted); font-size: .85em; }
 .track audio { width: 100%; min-width: 0; }
 .pair {
   display: grid;
@@ -54,7 +55,6 @@
 .pair iframe {
   display: block;
   width: 100%;
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
 }
 .score { height: clamp(22rem, 43cqw, 65svh); }
 .video { aspect-ratio: 16 / 9; margin-bottom: 1rem; }

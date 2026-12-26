@@ -694,6 +694,11 @@ article[data-picker="true"] > div { flex: none; }
   main[data-view="detail"] article[data-picker="true"] { bottom: calc(max(3rem, 5svh) + 2rem); }
 }
 article p { max-width: 60ch; }
+/* Decorative thumbnails already sit inside framed cards. */
+article :where(img:not([alt=""]), video, iframe, audio) {
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+}
+article audio { border-radius: 999px; }
 .project {
   --project-title-size: clamp(2.1rem, 3.6cqw, 3.5rem);
   display: flex;

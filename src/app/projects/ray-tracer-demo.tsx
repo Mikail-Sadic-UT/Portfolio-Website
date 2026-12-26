@@ -3,8 +3,18 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import shared from "./globe.module.css";
 import styles from "./ray-tracer.module.css";
+import { RayExplorer } from "./ray-explorer";
 
 export function RayTracerDemo() {
+  return (
+    <div className={shared.pair}>
+      <RenderGallery />
+      <RayExplorer />
+    </div>
+  );
+}
+
+function RenderGallery() {
   const [index, setIndex] = useState(0);
   const selector = useRef<HTMLDivElement>(null);
   const { name, file, still, size, cpu, gpu, text, credit } = scenes[index];
@@ -48,17 +58,19 @@ export function RayTracerDemo() {
           alt={`${name} scene rendered by the ray tracer`} />
       ) : <video key={file} className={styles.media} src={`/ray-tracer/${file}.mp4`} poster={`/ray-tracer/${file}.webp`}
         width={1280} height={720} controls loop muted playsInline preload="none" aria-label={`${name} scene rendered by the ray tracer`} />}
-      {credit && <p className={styles.credit}>{credit}</p>}
-      <p>{text}</p>
-      <dl className={styles.times}>
-        <div><dt>Scene</dt><dd>{size}</dd></div>
-        {cpu && gpu && <>
-          <div><dt>CPU, 72 threads</dt><dd>{cpu} ms</dd></div>
-          <div><dt>GPU</dt><dd>{gpu} ms</dd></div>
-          <div><dt>Speedup</dt><dd>{(cpu / gpu).toFixed(1)}×</dd></div>
-        </>}
-      </dl>
-      {cpu && <p className={shared.note}>Time per 4K frame on a TACC Vista GH200 node, after the scene is prepared</p>}
+      <div>
+        {credit && <p className={styles.credit}>{credit}</p>}
+        <p>{text}</p>
+        <dl className={styles.times}>
+          <div><dt>Scene</dt><dd>{size}</dd></div>
+          {cpu && gpu && <>
+            <div><dt>CPU, 72 threads</dt><dd>{cpu} ms</dd></div>
+            <div><dt>GPU</dt><dd>{gpu} ms</dd></div>
+            <div><dt>Speedup</dt><dd>{(cpu / gpu).toFixed(1)}×</dd></div>
+          </>}
+        </dl>
+        {cpu && <p className={shared.note}>Time per 4K frame on a TACC Vista GH200 node, after the scene is prepared</p>}
+      </div>
     </div>
   );
 }

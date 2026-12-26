@@ -49,9 +49,8 @@
   height: auto;
   aspect-ratio: 16 / 9;
   background: black;
-  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
 }
-.media + .credit { margin-top: .5rem; color: var(--accent); font: .78rem/1.8 var(--font-code), monospace; }
+.media + div .credit { margin-top: .5rem; color: var(--accent); font: .78rem/1.8 var(--font-code), monospace; }
 .times {
   display: flex;
   flex-wrap: wrap;
@@ -61,3 +60,31 @@
 }
 .times dt { color: var(--muted); font-size: .78rem; }
 .times dd { margin: 0; color: var(--accent); }
+
+.modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.diagram {
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  --grid: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--accent);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 6.25% 11.111%,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 6.25% 11.111%,
+    light-dark(#f0e7d7, #101013);
+}
+.diagram text { text-anchor: middle; font: 12px var(--font-code), monospace; fill: currentColor; }
+.Glass { color: light-dark(#176285, #8ed4ee); }
+.Mirror { color: light-dark(#454959, #e4e8ff); }
+.Matte { color: light-dark(#98442b, #ff9d86); }
+.ray, .shadow { stroke: currentColor; stroke-width: 1.6; }
+.shadow { color: light-dark(#605223, #fff2cb); }
+.actions, .actions label { display: flex; align-items: center; gap: .5rem; }
+.actions { margin-top: .75rem; flex-wrap: wrap; }
+.actions label { flex: 1 1 13rem; font: .82rem var(--font-code), monospace; }
+.actions input { flex: 1; width: 4rem; height: 2.75rem; accent-color: var(--accent); cursor: pointer; }
+.actions output { min-width: 6ch; text-align: right; }
+.actions button { padding-inline: .7rem; font-size: 1rem; }
+.route, .actions output { color: var(--accent); }
+.actions + .route { font: .85rem/1.7 var(--font-code), monospace; }

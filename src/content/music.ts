@@ -17,16 +17,19 @@ export const music: Project = {
 export const tracks = [
   {
     title: "Return",
+    year: "2023",
     src: "/music/return.mp3",
     text: "This one took me the longest. I spent a lot of time trying to put together this piece that was honestly way above my skill level. I still have a long way to go.",
   },
   {
     title: "Absence",
+    year: "2024",
     src: "/music/absence.mp3",
     text: "I wanted to try something a bit on the slower side, something like a melancholic menu theme. A lot of the inspiration came from C418 and DM Dokuro.",
   },
   {
     title: "Cut",
+    year: "2023",
     src: "/music/cut.mp3",
     text: "Almost everything you hear uses something called release-cut. It completely cuts off the sound when you release a key, and I liked the glitchy sound it gave, so I wrote a short piece around it.",
   },

@@ -67,9 +67,10 @@ export function ProjectDetail({ project }: { project: Project }) {
           </a>
         )}
       </div>
+      {design && project.details && <HowItWorks {...project.details} />}
       {extras.length > 0 && (
         <section className="board-extras">
-          <h3>Other boards I helped with</h3>
+          <h3>Other board I had a hand in</h3>
           <div className="board-pair">
             {extras.map(board => (
               <section key={board.slug} id={`board-${board.slug}`}>
@@ -89,7 +90,7 @@ export function ProjectDetail({ project }: { project: Project }) {
       {demo === "pass-fail" && <PassFail />}
       {demo === "ray-tracer" && <RayTracerDemo />}
       {demo === "vlsi" && <VlsiLabs />}
-      {project.details && <HowItWorks {...project.details} />}
+      {!design && project.details && <HowItWorks {...project.details} />}
     </>
   );
 }

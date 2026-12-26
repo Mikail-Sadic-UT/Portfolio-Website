@@ -37,10 +37,10 @@ export function Music({ children }: { children: ReactNode }) {
       </div>
       <div className={styles.music}>
         <h4>Electronic compositions</h4>
-        {tracks.map(({ title, text, src }) => (
+        {tracks.map(({ title, year, text, src }) => (
           <div className={styles.track} key={title}>
             <div>
-              <h5>{title}</h5>
+              <h5>{title} <time className={styles.trackYear} dateTime={year}>{year}</time></h5>
               <p>{text}</p>
             </div>
             <audio controls preload="none" aria-label={title} src={src}

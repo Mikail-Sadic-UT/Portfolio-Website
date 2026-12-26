@@ -112,4 +112,5 @@
   .details > div { min-height: 0; overflow: clip; }
 }
 .details h4 { margin-top: 1.6rem; font-size: 1.35rem; }
+.detailsImage { display: block; width: 100%; height: auto; }
 .details a { display: inline-block; margin-top: 1rem; font: .9rem var(--font-code), monospace; }

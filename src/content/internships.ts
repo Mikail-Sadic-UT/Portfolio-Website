@@ -93,6 +93,7 @@ export const internships: ProjectGroup = {
         },
         {
           title: "Lake Travis test",
+          defaultSelected: true,
           diagram: "localization",
           paragraphs: [
             "For the real test, we put the recorders on two barges on Lake Travis, about 170 m apart, and played a sound underwater. Using only the streamed audio, we were able to locate it to within about 2 m.",
@@ -102,15 +103,25 @@ export const internships: ProjectGroup = {
             alt: "Three heat maps of the test area. The direction map times the arrival time map gives a combined map that peaks at the source.",
             caption: "Finding the sound. The direction it came from at each recorder (left) and the difference in arrival time (middle) combine into one location (right). The red X is where it really was.",
           },
+          sections: [
+            {
+              title: "How we located the sound",
+              paragraphs: [
+                "Beamforming gives us a direction from each barge. Each recorder has four hydrophones, and a sound from one direction reaches them in a slightly different order than a sound from another direction. We try different directions by shifting the four signals by the delays we'd expect for each one, then adding them together. When the direction is right, the same sound lines up across the channels and adds up more strongly. That's what gives each recorder a band of likely bearings in the left heat map.",
+                "Time difference of arrival (TDOA) compares the same sound across the two barges. Because the recorders share a GPS time reference, we can tell which barge heard it first and by how much. Multiply that time difference by the speed of sound in water and you get how much closer the source was to one barge. Every position with that same distance difference fits the measurement, which gives us the curve in the middle heat map. If both barges hear it at the same time, the possible positions lie along the line halfway between them.",
+                "We multiply the two maps so spots that fit both the bearings and the timing stand out. The brightest spot in the right heat map is our estimate. In the demo, drag the source to see the bearings rotate and the timing curve move with it.",
+              ],
+            },
+          ],
         },
         {
           title: "Starbase launch",
           paragraphs: [
             "After my internship, I got called back to help use the system to record a SpaceX launch. The idea was to get time-aligned recordings of how the sound travels through the ground, water and air, and what effect it has on the environment.",
             "I spent Fridays in spring 2026 getting it ready. We added another recorder, and went from just hydrophones to also using a microphone for the air and a geophone, which picks up vibrations in the ground. I also made the code more robust, added features, and added cameras that could record and livestream alongside the audio.",
-            "The launch was in the middle of the fall semester. The team went down to South Padre to set everything up, and I joined for the last couple of days to fix some last-minute bugs before liftoff. It all came together pretty well.",
-            // TODO: add more about the launch once I have access to the presentation.
+            "The launch was in the middle of the fall semester. The team went down to South Padre to set everything up, and I joined for the last couple of days to fix some last-minute bugs before liftoff and then watch it all happen. It all came together pretty well, and we ended up getting some really good data. Watching a rocket launch was also super sick.",
           ],
+          note: "More on the launch recordings once the results are released.",
         },
       ],
     },

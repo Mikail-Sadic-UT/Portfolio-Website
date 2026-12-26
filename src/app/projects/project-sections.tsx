@@ -4,7 +4,7 @@ import { LocalizationDemo } from "./localization-demo";
 import type { ProjectSection } from "./types";
 import styles from "./project-sections.module.css";
 
-export function SectionBody({ title, paragraphs, items, figure, diagram }: ProjectSection) {
+export function SectionBody({ title, paragraphs, note, items, figure, diagram }: ProjectSection) {
   return (
     <>
       {paragraphs?.map(text => <p key={text}>{text}</p>)}
@@ -23,6 +23,7 @@ export function SectionBody({ title, paragraphs, items, figure, diagram }: Proje
           <figcaption>{figure.caption}</figcaption>
         </figure>
       )}
+      {note && <p className={styles.sectionNote}>{note}</p>}
     </>
   );
 }
