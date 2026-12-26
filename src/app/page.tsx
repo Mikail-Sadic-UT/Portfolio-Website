@@ -256,6 +256,21 @@ export default function Home() {
   const highlighted = twoTap && !about ? selected : actionFocused ? null : active;
   const visibleSelection = showingIntro ? null : highlighted;
 
+  const themeToggle = (
+    <button className="theme-toggle" type="button" aria-label={`Switch to ${nextTheme.toLowerCase()} mode`}
+      title={`Switch to ${nextTheme.toLowerCase()} mode`} onClick={() => adjust(options[0])}>
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+        strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        {nextTheme === "Light" ? (
+          <>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+          </>
+        ) : <path d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a8.8 8.8 0 1 0 10.8 10.8Z" />}
+      </svg>
+    </button>
+  );
+
   return (
     <div className="display" data-layout={prefs.layout} data-theme={prefs.theme} data-motion={prefs.motion}
       style={{ "--accent": accent, "--glow": palette.glow, "--highlight": palette.highlight } as React.CSSProperties}>
@@ -270,18 +285,7 @@ export default function Home() {
         data-contact={contact}
         data-long-preview={about}
       >
-        <button className="theme-toggle" type="button" aria-label={`Switch to ${nextTheme.toLowerCase()} mode`}
-          title={`Switch to ${nextTheme.toLowerCase()} mode`} onClick={() => adjust(options[0])}>
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
-            strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            {nextTheme === "Light" ? (
-              <>
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
-              </>
-            ) : <path d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a8.8 8.8 0 1 0 10.8 10.8Z" />}
-          </svg>
-        </button>
+        {!project && themeToggle}
         <div className="stone" aria-hidden="true" />
         <Cracks scale={quality} reducedMotion={reduced} accent={accent} />
         {prefs.particles === "On" && (
@@ -311,7 +315,12 @@ export default function Home() {
               <span><span aria-hidden="true">‹</span> {project ? page?.name : page ? section.name : "Menu"}</span>
             </button>
             <article key={slug ?? page?.name ?? section.name} ref={content} tabIndex={-1} aria-labelledby="page-title" data-picker={!project}>
-              {project ? <ProjectDetail project={project} /> : page ? (
+              {project ? (
+                <>
+                  <ProjectDetail project={project} />
+                  {themeToggle}
+                </>
+              ) : page ? (
                 <ProjectPicker group={page} path={categoryPath} initialSlug={lastProject[categoryPath]} />
               ) : (
                 <CategoryPicker groups={projectGroups} initial={origin} onSelect={selectItem} />

@@ -114,11 +114,6 @@ main::before, .home-backdrop::before {
 
 .cracks { z-index: -2; }
 .theme-toggle {
-  position: absolute;
-  z-index: 1;
-  bottom: max(0px, calc(5svh - 3rem));
-  left: 50%;
-  transform: translateX(-50%);
   display: grid;
   place-items: center;
   inline-size: 2.75rem;
@@ -126,20 +121,17 @@ main::before, .home-backdrop::before {
   padding: 0;
   color: var(--muted);
 }
+main > .theme-toggle {
+  position: absolute;
+  z-index: 1;
+  bottom: max(0px, calc(5svh - 3rem));
+  left: 50%;
+  transform: translateX(-50%);
+}
+article > .theme-toggle { margin: 2rem auto 0; }
 .theme-toggle:is(:hover, :focus-visible) { color: var(--accent); }
-main[data-view="detail"] article { bottom: max(3rem, 5svh); }
 @container (max-width: 900px) {
   .cracks { opacity: .65; }
-  main[data-view="detail"] article { bottom: 0; }
-  main[data-view="detail"] .theme-toggle {
-    left: auto;
-    right: .35rem;
-    bottom: max(.35rem, env(safe-area-inset-bottom));
-    transform: none;
-    border-radius: 50%;
-    background: light-dark(#efe4d2ed, #101011ed);
-    box-shadow: 0 1px 8px #0003;
-  }
 }
 
 main { --title-lift: clamp(1.5rem, 6dvh, 4.5rem); }
@@ -685,7 +677,10 @@ main::after {
   opacity: 0;
   transition: opacity .55s var(--ease);
 }
-main[data-view="detail"] { padding: 0; }
+main[data-view="detail"] {
+  --project-inset: 18%;
+  padding: 0;
+}
 main[data-view="detail"]::after { opacity: 1; }
 [data-view="detail"] header {
   text-align: left;
@@ -702,13 +697,37 @@ article {
   inset: var(--bar) 0 0;
   overflow: hidden auto;
   overscroll-behavior: contain;
-  padding: 0 18% 4rem;
+  padding: 0 var(--project-inset) 4rem;
   outline: none;
   scrollbar-color: color-mix(in srgb, var(--accent) 40%, transparent) transparent;
   scrollbar-width: thin;
 }
 article > * {
   animation: reveal .55s var(--ease);
+}
+article[data-picker="false"] {
+  --project-bottom-space: 4rem;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+  mask-image: linear-gradient(to bottom,
+    transparent, black 12px, black calc(100% - 27px),
+    transparent calc(100% - 3px), black calc(100% - 3px)
+  );
+}
+article[data-picker="false"] > * { flex-shrink: 0; }
+article[data-picker="false"] > .theme-toggle { margin-bottom: var(--project-bottom-space); }
+article[data-picker="false"]::after {
+  content: "";
+  display: block;
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  flex-shrink: 0;
+  height: 3px;
+  margin-top: auto;
+  background: #000;
+  pointer-events: none;
 }
 main > .back {
   position: absolute;
@@ -728,6 +747,7 @@ article[data-picker="true"] {
 article[data-picker="true"] > div { flex: none; }
 @container (width > 900px) {
   main[data-view="detail"] article[data-picker="true"] { bottom: calc(max(3rem, 5svh) + 2rem); }
+  article[data-picker="false"] { --project-bottom-space: max(.75rem, calc(5svh - 2.25rem)); }
 }
 article p { max-width: 60ch; }
 /* Decorative thumbnails already sit inside framed cards. */
@@ -929,7 +949,7 @@ article audio { border-radius: 999px; }
   .back { margin-top: .5rem; }
   main::after { mask-image: none; }
   main > .back { font-size: .62rem; letter-spacing: .13em; padding-left: .4rem; }
-  article { padding-inline: var(--gutter); }
+  main[data-view="detail"] { --project-inset: var(--gutter); }
   article[data-picker="true"] { padding-bottom: max(3.5rem, calc(3rem + env(safe-area-inset-bottom))); }
   /* Restore card focus at its final horizontal position. Cards animate individually. */
   article[data-picker="true"] > div { animation: none; }
