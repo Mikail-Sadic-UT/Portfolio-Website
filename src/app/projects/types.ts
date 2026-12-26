@@ -27,6 +27,7 @@ export type Project = {
   date?: string;
   planned?: boolean;
   subtitle: string;
+  status?: string;
   summary: string;
   cover?: StaticImageData;
   demo?: "globe" | "pass-fail" | "ray-tracer" | "vlsi" | "music";

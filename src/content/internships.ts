@@ -55,7 +55,7 @@ export const internships: ProjectGroup = {
       ],
     },
     {
-      title: "Underwater Acoustic Livestream",
+      title: "Synchronous Sonar Livestream",
       slug: "acoustic-livestream",
       date: "2025–2026",
       subtitle: "Applied Research Labs",

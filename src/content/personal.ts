@@ -19,7 +19,7 @@ export const personal: ProjectGroup = {
       links: { GitHub: "https://github.com/Mikail-Sadic-UT/Portfolio-Website" },
     },
     {
-      title: "FPV RC Car",
+      title: "FPV VR RC Car",
       slug: "fpv-rc-car",
       cover: carCover,
       model: { src: "/fpv-rc-car.glb", exposure: .33, credit: "Model by Austin Jia" },

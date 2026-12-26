@@ -1,6 +1,6 @@
 export const name = "Mikail Sadic";
 export const tagline = "Electrical & Computer Engineer";
-export const description = "Electrical and computer engineering portfolio of Mikail Sadic.";
+export const description = "Electrical and Computer Engineering Portfolio";
 
 export const menuDescriptions = {
   projects: "A few things I’ve made for school, work, and fun.",

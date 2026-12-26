@@ -9,9 +9,12 @@ const firaCode = localFont({
   weight: "300 700",
 });
 
+const title = `${name} | Portfolio`;
+
 export const metadata: Metadata = {
-  title: `${name} | Portfolio`,
+  title,
   description,
+  openGraph: { title, description },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

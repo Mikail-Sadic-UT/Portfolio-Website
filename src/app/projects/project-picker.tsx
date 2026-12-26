@@ -51,6 +51,7 @@ type Card = {
   key: string;
   href?: string;
   date?: string;
+  status?: string;
   subtitle: string;
   title: string;
   art?: ReactNode;
@@ -124,7 +125,12 @@ function Picker({ title, chapter, cards, portrait, initial, onSelect }: PickerPr
               }
             }}>
             {card.art && <span className={styles.frame}>{card.art}</span>}
-            {card.date && <span className={styles.date}>{card.date}</span>}
+            {(card.date || card.status) && (
+              <span className={styles.date}>
+                {card.date}
+                {card.status && <span className={styles.status}>{card.status}</span>}
+              </span>
+            )}
             <span className={styles.marker} aria-hidden="true"><Diamond /></span>
             <span className={styles.subtitle}>{card.subtitle}</span>
             <span className={styles.title}>{card.title}</span>
@@ -146,6 +152,7 @@ export function ProjectPicker({ group, path, initialSlug }: ProjectPickerProps) 
         key: project.slug,
         href: project.planned ? undefined : `#${path}/${project.slug}`,
         date: project.date,
+        status: project.status,
         subtitle: project.subtitle,
         title: project.title,
         art: !project.planned && <Cover project={project} />,
