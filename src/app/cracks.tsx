@@ -140,7 +140,6 @@ export function Cracks({ scale, reducedMotion, accent, preview }: CrackProps) {
     const observer = new ResizeObserver(resize);
     observer.observe(surface);
     reduced.addEventListener("change", resize);
-    resize();
     return () => {
       observer.disconnect();
       reduced.removeEventListener("change", resize);

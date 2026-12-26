@@ -72,6 +72,7 @@ export default function Home() {
   const palette = palettes[prefs.accent];
   const accent = palette[prefs.theme];
   const [intro, setIntro] = useState(true);
+  const [preparing, setPreparing] = useState(true);
   const pendingMenu = useRef<string | null>(null);
   const [active, setActive] = useState(0);
   const [menuSelections, setMenuSelections] = useState<Record<string, number>>({});
@@ -129,7 +130,6 @@ export default function Home() {
 
   useEffect(() => {
     if (!intro) return;
-    // An already-finished animation or reduced motion needs no waiting.
     const glow = menu.current?.parentElement?.getAnimations({ subtree: true })
       .find(animation => animation instanceof CSSAnimation && animation.animationName === "ignite");
     let cancelled = false;
@@ -140,7 +140,28 @@ export default function Home() {
       pendingMenu.current = null;
     }
     (glow?.finished ?? Promise.resolve()).then(finish, finish);
-    return () => { cancelled = true; };
+    if (!glow) return () => { cancelled = true; };
+
+    // Give the background canvases a paint before starting the desktop entrance.
+    const stone = new Image();
+    stone.src = "/stone.webp";
+    const codeFont = getComputedStyle(document.documentElement).getPropertyValue("--font-code");
+    let frame = 0;
+    const timeout = window.setTimeout(() => setPreparing(false), 1200);
+    Promise.allSettled([stone.decode(), document.fonts.load(`1rem ${codeFont}`)]).then(() => {
+      if (cancelled) return;
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => {
+          clearTimeout(timeout);
+          setPreparing(false);
+        });
+      });
+    });
+    return () => {
+      cancelled = true;
+      clearTimeout(timeout);
+      cancelAnimationFrame(frame);
+    };
   }, [intro]);
 
   useEffect(() => {
@@ -244,6 +265,7 @@ export default function Home() {
       <main style={previewDesktop ? { transform: `scale(${desktopScale})` } : undefined}
         data-view={projects ? "detail" : section ? "section" : "home"}
         data-intro={showingIntro}
+        data-preparing={preparing}
         data-settings={settings}
         data-contact={contact}
         data-long-preview={about}
