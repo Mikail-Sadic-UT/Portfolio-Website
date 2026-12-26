@@ -325,13 +325,23 @@ export function TransistorScene({ kind, inputs, onFlip, onZoom }: {
 }
 
 // Layouts drawn on a grid of diffusion contacts, with a poly gate halfway between each pair.
-export type Layer = "nwell" | "pwell" | "diffusion" | "poly" | "contact" | "metal";
-const layers: [Layer, string][] = [
-  ["metal", "Metal"], ["contact", "Contacts"], ["poly", "Poly"], ["diffusion", "Diffusion"], ["nwell", "N-well"], ["pwell", "P-well"],
+export type Layer = "nwell" | "pwell" | "pdiff" | "ndiff" | "poly" | "contact" | "metal";
+const layers: [Layer, string, string][] = [
+  ["metal", "Metal", styles.metalSwatch],
+  ["contact", "Contacts", styles.contactCut],
+  ["poly", "Poly", styles.polySwatch],
+  ["pdiff", "P+ diffusion", styles.pdiff],
+  ["ndiff", "N+ diffusion", styles.ndiff],
+  ["nwell", "N-well", styles.nwellSwatch],
+  ["pwell", "P-well", styles.pwellSwatch],
 ];
 const pitch = 80;
 const p = { top: 72, height: 62, middle: 103 };
 const n = { top: 208, height: 36, middle: 226 };
+const diffusion = [
+  { ...p, layer: "pdiff", name: "P+" },
+  { ...n, layer: "ndiff", name: "N+" },
+] as const;
 const outY = 184;
 
 type Layout = {
@@ -382,6 +392,7 @@ export function LayoutScene({ kind, inputs, hidden, onFlip, onLayer }: {
   const gateX = (input: number) => x(input) + pitch / 2;
   const left = start - 20, width = pitch * names.length + 40;
   const show = (layer: Layer) => !hidden.includes(layer);
+  const visibleDiffusion = diffusion.filter(strip => show(strip.layer));
   // The AOI's upper contacts step up and down so its two metal wires can pass each other.
   const contactY = (column: number) => kind !== "aoi" || column === 3 ? p.middle : column === 1 ? p.middle - 12 : p.middle + 12;
   const contacts = [
@@ -392,15 +403,15 @@ export function LayoutScene({ kind, inputs, hidden, onFlip, onLayer }: {
     <Canvas label={`Layout of ${gateNames[kind]}`}>
       {show("nwell") && <rect className={styles.nwell} x={left - 10} y="56" width={width + 20} height="92" />}
       {show("pwell") && <rect className={styles.pwell} x={left - 10} y="196" width={width + 20} height="62" />}
-      {show("diffusion") && [{ ...p, name: "P+", kind: styles.pdiff }, { ...n, name: "N+", kind: styles.ndiff }].map(({ top, height, name, kind }) => (
+      {visibleDiffusion.map(({ top, height, name, layer }) => (
         <g key={name}>
-          <rect className={kind} x={left} y={top} width={width} height={height} />
+          <rect className={styles[layer]} x={left} y={top} width={width} height={height} />
           <text className={styles.label} x={left + width + 24} y={top + height / 2}>{name}</text>
         </g>
       ))}
       {show("poly") && names.map((name, i) => <path key={name} className={styles.poly} d={`M${gateX(i)} 60V256`} />)}
-      {show("poly") && show("diffusion") && names.map((name, i) => [p, n].map(strip => {
-        const on = strip === p ? !inputs[i] : inputs[i];
+      {show("poly") && names.map((name, i) => visibleDiffusion.map(strip => {
+        const on = strip.layer === "pdiff" ? !inputs[i] : inputs[i];
         return <rect key={name + strip.top} className={styles.crossing} data-on={on} x={gateX(i) - 7} y={strip.top} width="14" height={strip.height} />;
       }))}
       {show("metal") && (
@@ -426,21 +437,16 @@ export function LayoutScene({ kind, inputs, hidden, onFlip, onLayer }: {
         </Hotspot>
       ))}
       <PinBox label="Out" value={gateOutput(kind, inputs)} x={478} y={outY} align="end" />
-      {layers.map(([layer, name], i) => (
-        <Hotspot key={layer} label={`${name} layer`} pressed={show(layer)} className={styles.layer} onPress={() => onLayer(layer)}>
-          <rect className={styles.target} x="10" y={58 + 36 * i} width="128" height="32" />
-          {layer === "diffusion" ? (
-            // Half of each color, since this toggles both.
-            <>
-              <path className={styles.pdiff} d={`M18 ${66 + 36 * i}h16l-16 16Z`} />
-              <path className={styles.ndiff} d={`M34 ${66 + 36 * i}v16h-16Z`} />
-            </>
-          ) : (
-            <rect className={styles[layer === "contact" ? "contactCut" : `${layer}Swatch`]} x="18" y={66 + 36 * i} width="16" height="16" />
-          )}
-          <text className={styles.label} x="42" y={74 + 36 * i} style={{ textAnchor: "start" }}>{name}</text>
-        </Hotspot>
-      ))}
+      {layers.map(([layer, name, swatch], i) => {
+        const y = 64 + 32 * i;
+        return (
+          <Hotspot key={layer} label={`${name} layer`} pressed={show(layer)} className={styles.layer} onPress={() => onLayer(layer)}>
+            <rect className={styles.target} x="10" y={y - 14} width="142" height="28" />
+            <rect className={swatch} x="18" y={y - 8} width="16" height="16" />
+            <text className={styles.label} x="42" y={y} style={{ textAnchor: "start" }}>{name}</text>
+          </Hotspot>
+        );
+      })}
     </Canvas>
   );
 }
