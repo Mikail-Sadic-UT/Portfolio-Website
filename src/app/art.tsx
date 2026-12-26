@@ -19,15 +19,26 @@ const angles = { up: 0, right: 90, down: 180, left: 270 };
 export function Saxophone() {
   return (
     <svg viewBox="0 0 216 160" fill="currentColor">
-      <path d="M5 53 23 40C46 9 58 -9 80 27L139 124C154 146 179 135 177 110
-        C186 142 153 159 134 130L77 29C59 -3 47 12 26 43Z" />
-      <path d="M64 22 126 129C144 160 178 152 190 129C182 154 143 165 123 131Z" />
-      <path d="M97 44 137 110C149 130 165 128 164 104Q161 72 132 55
-        C154 63 168 86 170 104C171 133 147 134 135 112Z" />
-      <path d="M182 121C184 91 169 70 180 45Q164 65 182 121Z" />
-      <ellipse cx="155" cy="48" rx="26" ry="5" transform="rotate(-12 155 48)"
-        fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="m74 53 4 1-1 4-4-1zm9 16 4 1-1 4-4-1zm9 16 4 1-1 4-4-1zm9 16 4 1-1 4-4-1z" />
+      <g transform="translate(78 32) rotate(-32)">
+        <path d="M-74 -14 -53 -16C-30 -12 3 -42 6 2L10 103
+          C11 127 38 124 40 100C39 128 8 129 7 103L3 2
+          C1 -36 -28 -9 -53 -12Z" />
+        <path d="M-6 0 -4 103C-4 132 37 136 45 107C41 137 -9 137 -7 103Z" />
+        <path d="M12 52 15 97C17 114 29 111 29 95C31 73 35 55 29 39
+          C39 54 34 75 31 95C30 114 14 116 13 97Z" />
+        <path d="M46 106C44 82 51 68 76 61C56 69 49 81 46 106Z" />
+        <ellipse cx="52" cy="50" rx="26" ry="4.5" transform="rotate(25 52 50)"
+          fill="none" stroke="currentColor" strokeWidth="1.7" />
+        <path d="M-3 28V51M-3 34 1 33M-3 40 1 39M-3 46 1.8 45
+          M4 74V98M4 80 0 79M4 87 0 86M4 94 -1 93"
+          fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
+        <circle cx="1" cy="33" r="2" />
+        <circle cx="1" cy="39" r="2" />
+        <circle cx="1.8" cy="45" r="2" />
+        <circle cy="79" r="2" />
+        <circle cy="86" r="2" />
+        <circle cx="-1" cy="93" r="2" />
+      </g>
     </svg>
   );
 }

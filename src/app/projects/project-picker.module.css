@@ -209,10 +209,10 @@
 }
 .art[data-art="music"] svg {
   position: absolute;
-  width: 42%;
-  height: 72%;
-  left: 54%;
-  top: 3%;
+  width: 50.6%;
+  height: 86.9%;
+  left: 49.7%;
+  top: 0;
   color: var(--highlight);
   filter: drop-shadow(0 1px 3px #000);
 }
