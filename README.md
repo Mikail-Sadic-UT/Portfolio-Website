@@ -1,32 +1,31 @@
 # Mikail Sadic’s portfolio
 
-## Editing the site
+[Explore the live site](https://mikail-sadic.vercel.app)
 
-Start in [src/content](src/content). Search that folder for a phrase from the page, or use the links below. The files are TypeScript, but most edits only need the text between quotes.
+I’m an electrical and computer engineering student at UT Austin. This site brings together my embedded systems projects, internship work, and music. I built interactive demos so you can try out some of the ideas behind the hardware and software.
 
-| What you want to change | File |
-| --- | --- |
-| Name, tagline, browser description, home menu, About, Contact and résumé link | [site.ts](src/content/site.ts) |
-| University chapter label and card order | [university.ts](src/content/university.ts) |
-| University writeups, demos and dropdowns | [POV Globe](src/content/university/pov-globe.ts) · [Ray Tracer](src/content/university/ray-tracer.ts) · [PCBs](src/content/university/pcbs.ts) · [VLSI](src/content/university/vlsi.ts) · [PASS//FAIL](src/content/university/pass-fail.ts) · [EMG Arm](src/content/university/emg-arm.ts) |
-| IBM and Applied Research Labs, including figures and captions | [internships.ts](src/content/internships.ts) |
-| RC car, website, Nixie meter and Personal card order | [personal.ts](src/content/personal.ts) |
-| Music intro, recordings, scores and performances | [music.ts](src/content/music.ts) |
+## Try a demo
 
-### Project fields
+- [POV Globe](https://mikail-sadic.vercel.app/#projects/university/pov-globe) — See how a spinning strip of LEDs draws a globe one column at a time.
+- [Ray Tracer](https://mikail-sadic.vercel.app/#projects/university/ray-tracer) — Follow a ray through glass, then switch to the bounding volume hierarchy to see which intersection tests the renderer can skip.
+- [Acoustic Livestream](https://mikail-sadic.vercel.app/#projects/internships/acoustic-livestream) — Explore how differences in arrival time across microphones help locate a sound at Lake Travis.
+- [Portfolio Website](https://mikail-sadic.vercel.app/#projects/personal/portfolio) — Pull apart the homepage layers or visit the original version of the site.
 
-- `summary` describes the project to screen readers on the Projects menu. It is not shown on screen.
-- The Projects menu builds each category card from its projects’ covers and titles, in order. Projects marked `planned` are listed without a cover.
-- `subtitle` and `date` appear on the card. Omit `date` to hide it. The project page uses `context` if present, otherwise `subtitle`.
-- `paragraphs` is the main writeup. Each quoted string is a separate paragraph. Keep the comma after each entry. Curly quotes like “this” work inside a string.
-- `sections` holds longer writeups. `parts` splits a long one into tabs, each with its own optional `sections`. `details` holds the expandable “How it works” text.
-- `planned: true` shows a placeholder card. Remove that line when the page is ready.
-- `slug` is the link address. Keep it stable when renaming a project. Category names also form part of the URL.
+## Run locally
 
-For PCB Design, the first board supplies the main heading and writeup. The others appear below it. Music tracks use separate titles and file paths so you can edit the title freely.
+The site uses Next.js, React, and TypeScript, with Three.js for the 3D models. I use Node.js 24 and npm for local development.
 
-## Preview and checks
+```sh
+npm ci
+npm run dev
+```
 
-Run `npm.cmd ci` on a fresh checkout, then `npm.cmd run dev`. Open [localhost:3000](http://localhost:3000) and save your edits to see them update. You can open a project directly, for example [POV Globe](http://localhost:3000/#projects/university/pov-globe). Refreshing returns to the home menu.
+Open [localhost:3000](http://localhost:3000). Use the arrow keys and Enter to navigate, or tap a menu item to preview it and tap again to open it.
 
-Before committing, run `npm.cmd run lint`, `npm.cmd run build` and `node --test tests/pass-fail.test.mjs`.
+## Checks
+
+```sh
+npm run lint
+node --test tests/*.test.mjs
+npm run build
+```
